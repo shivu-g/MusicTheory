@@ -4,7 +4,7 @@ html{scroll-behavior:smooth;scroll-padding-top:150px}
 .skip:focus{top:12px}
 
 /* ---------- sticky top bar: brand, metronome, section links ---------- */
-.topbar{position:sticky;top:0;z-index:20;background:rgba(31,31,34,.96);border-bottom:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.topbar{position:sticky;top:0;max-width:100%;overflow-x:clip;z-index:20;background:rgba(31,31,34,.96);border-bottom:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.28)}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.topbar{background:rgba(31,31,34,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}}
 .tb-in{max-width:1180px;margin:0 auto;padding:8px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
 .brand{font:800 1.1rem var(--display);color:var(--ink);text-decoration:none;white-space:nowrap}
@@ -36,7 +36,8 @@ html{scroll-behavior:smooth;scroll-padding-top:150px}
 @media (max-width:720px){
   .tb-in{padding:6px 10px;gap:6px 10px}
   .brand{font-size:.95rem}
-  .metro2{gap:5px 8px}
+  .tb-in>*{min-width:0;max-width:100%}
+  .metro2{gap:5px 8px;flex-basis:100%}
   .metro2 input[type=range]{display:none}
   .metro2 .lab{display:none}
   .tb-nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
@@ -76,7 +77,7 @@ html{scroll-behavior:smooth;scroll-padding-top:150px}
 .pianowrap{max-width:760px}
 
 /* ---------- scale finder ---------- */
-.sfres{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.sfres{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:8px}
 .sfr{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border-radius:12px;padding:8px 12px;text-align:left}
 .sfr span{font-weight:500;font-size:.8rem;color:var(--muted)}
 .sfr[aria-pressed="true"] span{color:var(--root-ink)}
@@ -87,7 +88,7 @@ html{scroll-behavior:smooth;scroll-padding-top:150px}
 .trin{width:100%;min-height:64px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:700 1.1rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical}
 .trin:focus-visible{outline:3px solid var(--perfect);outline-offset:2px}
 .trout{font:800 1.3rem var(--display);color:var(--gold);word-spacing:.3em}
-.trcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.trcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px}
 .trcard{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
 .trh{display:flex;align-items:baseline;gap:10px;font:800 1.15rem var(--display)}
 .trh span{color:var(--muted)}.trh i{font-style:normal;color:var(--muted)}.trh b{color:var(--gold)}
@@ -110,7 +111,7 @@ html{scroll-behavior:smooth;scroll-padding-top:150px}
 @media (max-width:560px){.caporow{grid-template-columns:80px 1fr}.caporow i{grid-column:1/-1}}
 
 /* ---------- learning ---------- */
-.learnlists{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.learnlists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px}
 .learnlists ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:3px}
 .learnlists a{color:var(--ink);text-decoration-color:var(--line);text-underline-offset:3px}
 .learnlists a:hover{color:var(--gold)}
