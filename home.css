@@ -136,3 +136,12 @@ html{scroll-behavior:smooth;scroll-padding-top:150px}
 .crumb a:hover{color:var(--gold)}
 .tooltitle{font:800 clamp(1.7rem,4.5vw,2.5rem)/1.1 var(--display);margin:0 0 4px}
 .toolpage{scroll-margin-top:150px}
+@media (max-width:560px){
+  .toolgrid{gap:10px}
+  .toolcard{flex-direction:row;align-items:center;gap:12px;padding:10px 34px 10px 10px}
+  .tcart,.tcwide .tcart{flex:0 0 92px;height:78px}
+  .tcart svg,.tcwide .tcart svg{width:84px;max-height:70px}
+  .tctext b{font-size:1.1rem}
+  .tctext span{font-size:.85rem;line-height:1.35}
+  .tcgo{top:50%;right:12px;transform:translateY(-50%)}
+}
