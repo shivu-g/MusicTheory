@@ -4,9 +4,9 @@ html{scroll-behavior:smooth;scroll-padding-top:150px}
 .skip:focus{top:12px}
 
 /* ---------- sticky top bar: brand, metronome, section links ---------- */
-.topbar{position:sticky;top:0;max-width:100%;overflow-x:clip;z-index:20;background:rgba(31,31,34,.96);border-bottom:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.topbar{display:block;position:sticky;top:0;z-index:20;background:rgba(31,31,34,.96);border-bottom:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.28)}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.topbar{background:rgba(31,31,34,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}}
-.tb-in{max-width:1180px;margin:0 auto;padding:8px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.tb-in{width:100%;max-width:1180px;margin:0 auto;padding:8px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
 .brand{font:800 1.1rem var(--display);color:var(--ink);text-decoration:none;white-space:nowrap}
 .brand i{font-style:normal;color:var(--gold)}
 .metro2{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;flex:1 1 560px}
