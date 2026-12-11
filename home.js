@@ -124,20 +124,23 @@ function fingerings(rootPc,iv,bassIv){
     if(ok){barre=b-a+1;fingers=1+fretted.filter(s=>fr[s]>fm).length}}}
   if(fingers>4)return;
   const maxF=fm+span,top=5-last;let inOpen=0;
-  if(maxF>=4)for(let s=first+1;s<last;s++)if(fr[s]===0&&fretted.some(q=>q<s)&&fretted.some(q=>q>s))inOpen++;
+  for(let s=first+1;s<last;s++)if(fr[s]===0&&fr[s-1]>0&&fr[s+1]>0&&(fr[s+1]>=3||maxF>=4))inOpen++;
   // lower is easier: fingers, stretch, barres, muted strings inside or on top, thin voicings and odd open strings all cost.
   // a muted string right above an open one is hard to damp, because no finger sits next to it
-  let sc=fingers+span*1.1+(barre>=4?1.6:barre>=2?.6:0)+inner*2.5+hardMute*1.5+top*.9+inOpen*1.2+Math.max(0,fm-7)*.12-opens*.35-played.length*.3+(span>=3?1.2:0)+(played.length<4?.8:0);
+  let sc=fingers+span*1.1+(barre>=4?1.6:barre>=2?.6:0)+inner*2.5+hardMute*1.5+top*.9+inOpen*1.5+Math.max(0,fm-7)*.12-opens*.35-played.length*.3+(span>=3?1.2:0)+(played.length<4?.8:0);
   if(opens&&maxF>5)sc+=2.5;
   if(barre&&barre<4&&fingers===fretted.length)barre=0;
-  const cat=barre>=4?'barre':opens?'open':'closed';
+  // open strings far up the neck are possible but rarely used, so they stay out of the shape lists
+  const cat=opens?(maxF<=5?'open':'high'):barre>=4?'barre':'closed';
   out.push({fr:fr.slice(),sc:+sc.toFixed(2),cat,label:sc<=3?'Easy':sc<=6.5?'Medium':'Hard',fingers,barre,fm,span,opens,played:played.length,bassS:first,midis:mid})}
  out.sort((a,b)=>a.sc-b.sc);fcache.set(key,out);return out}
 // the shape to show for a chord: easiest one with at least 4 strings, so it sounds full
-const easiest=(rootPc,iv,bassIv)=>{const l=fingerings(rootPc,iv,bassIv);return l.find(v=>v.played>=4)||l[0]||null};
+const easiest=(rootPc,iv,bassIv)=>{const l=fingerings(rootPc,iv,bassIv);const ok=l.filter(v=>v.cat!=='high');return ok.find(v=>v.played>=4)||ok[0]||l[0]||null};
+// the usual full shape (5 or 6 strings when there is a comfortable one), used for before/after and the capo table
+const standard=(rootPc,iv,bassIv)=>{const l=fingerings(rootPc,iv,bassIv),ok=l.filter(v=>v.cat!=='high');return ok.find(v=>v.played>=5&&v.label!=='Hard')||ok.find(v=>v.played>=4)||ok[0]||l[0]||null};
 // a short, varied list per category: one shape per neck position and bass string
 function pickShapes(list){const res={open:[],barre:[],closed:[]},seen=new Set();
- for(const v of list){const k=v.cat+'|'+(v.cat==='open'?v.bassS+'|'+v.played:v.fm+'|'+v.bassS);if(seen.has(k))continue;seen.add(k);if(res[v.cat].length<8)res[v.cat].push(v)}
+ for(const v of list){if(!res[v.cat])continue;const k=v.cat+'|'+(v.cat==='open'?v.bassS+'|'+v.played:v.fm+'|'+v.bassS);if(seen.has(k))continue;seen.add(k);if(res[v.cat].length<8)res[v.cat].push(v)}
  Object.values(res).forEach(a=>a.sort((x,y)=>x.fm-y.fm||x.sc-y.sc));return res}
 const fretStr=v=>v.fr.map(f=>f<0?'x':f).join(' ');
 function boxFor(v,rootPc,t,label,shiftPlay){const map={};t.iv.forEach(x=>map[mod12(x)]=x);
@@ -233,14 +236,14 @@ function sfRender(){if(!has('sfNotes'))return;const names=NAMESETS[SF.names];
   return `<button type="button" class="sfr${on?' on':''}" data-id="${id}" aria-pressed="${on}"><b>${esc(rn+' '+x.name)}</b><span>${x.extra?'+'+x.extra+' other note'+(x.extra>1?'s':''):'exact match'}</span></button>`}).join('')+'</div>'+
   (res.length>12?`<button type="button" class="pbtn" id="sfMore">${SF.all?'Show fewer':'Show all '+res.length}</button>`:'');
  const pk=res.find(x=>x.r+'|'+x.si===SF.pick)||res[0];sfDraw(pk);sfSave()}
-function sfDraw(x){if(!x){$('sfTitle').textContent='';$('sfInfo').textContent='';$('sfNeck').innerHTML='';$('sfPiano').innerHTML='';$('sfPlay').hidden=true;delete $('sfPlay').dataset.play;return}
+function sfDraw(x){if(!x){$('sfTitle').textContent='';$('sfInfo').textContent='';$('sfNeck').innerHTML='';$('sfPiano').innerHTML='';$('sfPlayBtn').hidden=true;delete $('sfPlayBtn').dataset.play;return}
  const names=NAMESETS[SF.names],rn=names[x.r],nn=scaleNames(rn,x.iv,names),dl=degLabels(x.iv);
  $('sfTitle').textContent=rn+' '+x.name;$('sfInfo').textContent='Notes: '+nn.join(' ')+'  ·  Degrees: '+dl.join(' ');
  const map={};x.iv.forEach((v,i)=>{const p=mod12(x.r+v);map[v]=[dl[i],v===0?'root':sSel.has(p)?'go':'perfect']});
  neck('sfNeck',scaleDots(x.r,map,null,15),rn+' '+x.name+' on the fretboard',{frets:15});
  const pm={};x.iv.concat([12]).forEach((v,i)=>{const m=48+x.r+v;const lab=i===x.iv.length?dl[0]:dl[i];pm[m]=[lab,v%12===0?'root':sSel.has(mod12(x.r+v))?'go':'perfect']});
  keys('sfPiano',pm,48,Math.max(71,48+x.r+12),rn+' '+x.name);
- $('sfPlay').hidden=false;$('sfPlay').dataset.play='m:'+x.iv.concat([12]).map(v=>48+x.r+v).join(',')}
+ $('sfPlayBtn').hidden=false;$('sfPlayBtn').dataset.play='m:'+x.iv.concat([12]).map(v=>48+x.r+v).join(',')}
 function initScales(){if(!has('sfNotes'))return;
  $('sfOut').addEventListener('click',e=>{const b=e.target.closest('.sfr');if(b){SF.pick=b.dataset.id;sfRender();return}if(e.target.closest('#sfMore')){SF.all=!SF.all;sfRender()}});
  $('sfKeys').addEventListener('click',e=>{const k=e.target.closest('[data-pc]');if(!k)return;const p=+k.dataset.pc;sSel.has(p)?sSel.delete(p):sSel.add(p);SF.pick=null;sfRender()});
@@ -273,11 +276,11 @@ const FLATMAJ=new Set([5,10,3,8,1,6]);// F B♭ E♭ A♭ D♭ G♭ use flats
 function namesForKey(majPc){return FLATMAJ.has(majPc)?FLN:[2,4,6,9,11].includes(majPc)?SHN:NOTES}
 const KEYMAJ=['C','D♭','D','E♭','E','F','F♯','G','A♭','A','B♭','B'],KEYMIN=['C','C♯','D','E♭','E','F','F♯','G','G♯','A','B♭','B'];
 function chordName(c,shift,names){if(c.bad)return c.raw;const r=names[mod12(c.pc+shift)];return r+c.suf+(c.bass>=0?'/'+names[mod12(c.bass+shift)]:'')}
-function bestFor(pc,t,bassPc){const bi=bassPc>=0?t.iv.findIndex(x=>mod12(x)===mod12(bassPc-pc)):-1;let v=bi>0?easiest(pc,t.iv,t.iv[bi]):null;return v||easiest(pc,t.iv,0)}
+function bestFor(pc,t,bassPc){const bi=bassPc>=0?t.iv.findIndex(x=>mod12(x)===mod12(bassPc-pc)):-1;let v=bi>0?standard(pc,t.iv,t.iv[bi]):null;return v||standard(pc,t.iv,0)}
 // simpler chords to try when a shape gets hard: each drops colour notes but keeps the chord's job
 const SIMPLER={maj9:['maj7','maj'],'9':['7'],m9:['m7','m'],'69':['6','maj'],add9:['maj'],madd9:['m'],'7b9':['7'],'7s9':['7'],'7sus4':['7','sus4'],mmaj7:['m'],maj7:['maj'],m7:['m'],'6':['maj'],m6:['m'],'7':['maj'],dim7:['dim'],sus2:['maj'],sus4:['maj']};
 function easierWays(pc,t,cur){const out=[];if(!cur||cur.label==='Easy')return out;
- const alt=fingerings(pc,t.iv,0).find(v=>v.barre<4&&v.sc<cur.sc-.8);if(alt)out.push({kind:'shape',v:alt,t,pc});
+ const l=fingerings(pc,t.iv,0),fit=v=>v.barre<4&&v.cat!=='high'&&v.sc<cur.sc-.8,alt=l.find(v=>fit(v)&&v.played>=4)||l.find(v=>fit(v)&&v.played>=3);if(alt)out.push({kind:'shape',v:alt,t,pc});
  for(const id of SIMPLER[t.id]||[]){const tt=CTX[id],v=easiest(pc,tt.iv,0);if(v&&v.sc<cur.sc-1&&(!alt||v.sc<alt.sc)){out.push({kind:'chord',v,t:tt,pc});break}}
  return out}
 const TR=Object.assign({txt:'G D Em C',shift:0,capo:null},store.get('gtm-home-tr',{}));
@@ -375,7 +378,7 @@ function initNav(){const links=[...document.querySelectorAll('.tb-nav a[href^="#
  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-45% 0px -50% 0px'});
  links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)})}
 
-window.GTHome={fingerings,easiest,pickShapes,parseChords,detectKey,matchScales,pianoVoicing,toneNames,capoTable,easierWays,CT,CTX,fretStr,meters:METERS,level:i=>level(i),setMeter:id=>{MT.meter=id;mUi()},setSub:s=>{MT.sub=s;mUi()}};
+window.GTHome={fingerings,easiest,standard,pickShapes,parseChords,detectKey,matchScales,pianoVoicing,toneNames,capoTable,easierWays,CT,CTX,fretStr,meters:METERS,level:i=>level(i),setMeter:id=>{MT.meter=id;mUi()},setSub:s=>{MT.sub=s;mUi()}};
 function init(){initMetro();initChords();initScales();initTranspose();initCircle();initNav()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
