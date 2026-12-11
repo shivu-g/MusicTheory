@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chord finder · Guitar Theory Maps</title>
+<meta name="description" content="Chord finder for guitar and piano: 12 roots, 24 chord types, inversions, open, barre and closed shapes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="home.css?v=7">
+<meta name="theme-color" content="#1f1f22">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body data-home="1" data-tool="1">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar" id="top">
+  <div class="tb-in">
+    <a class="brand" href="index.html">Guitar Theory <i>Maps</i></a>
+    <div class="metro2" role="group" aria-label="Metronome">
+      <button type="button" class="mplay" id="mPlay" aria-pressed="false" aria-label="Start the metronome">▶</button>
+      <div class="mbpm">
+        <button type="button" id="mDn5" aria-label="5 bpm slower">−5</button><button type="button" id="mDn" aria-label="1 bpm slower">−</button>
+        <input type="number" id="mBpm" min="30" max="260" inputmode="numeric" aria-label="Tempo in beats per minute">
+        <button type="button" id="mUp" aria-label="1 bpm faster">+</button><button type="button" id="mUp5" aria-label="5 bpm faster">+5</button>
+        <span class="munit" id="mUnit">bpm</span>
+      </div>
+      <input type="range" id="mSlide" min="30" max="260" aria-label="Tempo slider">
+      <span class="lab">Time</span><select id="mMeter" aria-label="Time signature"></select>
+      <span class="lab">Clicks</span><select id="mSub" aria-label="Clicks per beat"></select>
+      <button type="button" id="mAcc" aria-pressed="true" title="Louder click on beat 1 and on each group">Accent</button>
+      <button type="button" id="mTap" title="Tap this button in time to set the tempo">Tap</button>
+      <span class="mdots" id="mDots" aria-hidden="true"></span><span class="mcount" id="mCount" aria-live="off"></span>
+    </div>
+    <nav class="tb-nav" aria-label="Pages">
+      <a href="index.html">Home</a><a href="chord-finder.html" class="on" aria-current="page">Chord finder</a><a href="scale-finder.html">Scale finder</a><a href="transposer.html">Transposer &amp; capo</a><a href="circle-of-fifths.html">Circle of fifths</a><a href="learning.html">Learning</a><a href="tools.html">All 15 tools</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<p class="crumb"><a href="index.html">← All tools</a></p>
+<section class="toolsec toolpage" id="chords">
+  <h1 class="tooltitle">Chord finder</h1>
+  <p class="sub">Pick a root and a chord type. You get the notes, every comfortable guitar shape (open, barre and closed), the shape on the whole neck, and the chord on the piano. Pick an inversion to put another chord tone in the bass.</p>
+  <div class="card">
+    <div class="ctl"><div class="grp"><span class="lab">Root</span><span class="grp" id="cfRoot"></span></div><div class="grp"><span class="lab">Names</span><span class="grp" id="cfNames"></span></div></div>
+    <div class="ctl"><div class="grp"><span class="lab">Chord</span><span class="grp" id="cfType"></span></div></div>
+    <div class="ctl"><div class="grp"><span class="lab">Bass</span><span class="grp" id="cfInv"></span></div></div>
+    <div class="cfhead"><span class="big-sym" id="cfSym"></span><span class="meta"><b id="cfFull"></b><span class="sub" id="cfNotes"></span></span></div>
+    <h3>Guitar shapes</h3>
+    <p class="cap">Numbers read low E to high e, x = don’t play that string. Click a shape to hear it and see it on the neck below. Easy, Medium and Hard are a rough guide based on fingers, stretch and barres.</p>
+    <div id="cfShapes"></div>
+    <div class="scroll"><div id="cfNeck" style="min-width:720px"></div></div>
+    <p class="cap" id="cfSel"></p>
+    <h3>Piano</h3>
+    <div class="scroll"><div class="pianowrap" id="cfPiano" style="min-width:420px"></div></div>
+    <div class="ctl" id="cfPPlay"></div>
+  </div>
+</section>
+<div class="legend"><span><i class="sw" style="background:var(--root)"></i>Root</span><span><i class="sw" style="background:var(--perfect)"></i>Perfect 4th / 5th</span><span><i class="sw" style="background:var(--major)"></i>Major interval</span><span><i class="sw" style="background:var(--minor)"></i>Minor interval</span><span><i class="sw" style="background:var(--tritone)"></i>Tritone / altered</span></div>
+
+<footer>Guitar Theory Maps · <a href="index.html">Home</a> · <a href="learning.html">Learning</a> · <a href="tools.html">All 15 tools</a> · <a href="#top">Back to top</a></footer>
+</main>
+<script src="common.js"></script>
+<script src="neck.js"></script>
+<script src="home.js?v=5"></script>
+</body>
+</html>

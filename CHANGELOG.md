@@ -1,5 +1,11 @@
 # Changelog
 
+## Home page of tool blocks
+
+- `index.html` is now a simple page of blocks: Chord finder, Scale finder, Transposer & capo, Circle of fifths, Learning and All 15 tools, each with a small picture. Each block opens the tool on its own page: `chord-finder.html`, `scale-finder.html`, `transposer.html`, `circle-of-fifths.html`, `learning.html`.
+- The sticky metronome is on the home page and every tool page, and its top bar links all of them with the current page marked. Tempo and settings are kept between pages.
+- `scripts/verify.js` checks the home blocks and each tool page.
+
 ## Tools-first home page
 
 - `index.html` is now the home page for daily practice: a sticky top bar with a metronome (2/4 to 12/8 including 5/4, 5/8, 7/8 and compound meters with grouped accents, clicks per beat, tap tempo, space bar to start and stop), then Chord finder, Scale finder, Chord transposer and capo helper, Circle of fifths, and Learning last. New files `home.js` and `home.css`.

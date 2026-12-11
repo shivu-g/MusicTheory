@@ -2,7 +2,7 @@
 
 An interactive visual study guide to music theory for guitar, with a piano reference beside every fretboard and clickable sound throughout.
 
-The home page (`index.html`) is tools first: a metronome with time signatures stays at the top while you scroll, then a chord finder (guitar shapes and piano, open, barre and closed shapes, inversions), a scale finder, a chord transposer with a capo helper, and the circle of fifths. The lessons are in the last section. The course overview that used to be the landing page is now `learn.html`.
+The home page (`index.html`) is a simple page of blocks, one per tool. Each block opens the tool on its own page: `chord-finder.html` (guitar shapes and piano, open, barre and closed shapes, inversions), `scale-finder.html`, `transposer.html` (chord transposer with a capo helper), `circle-of-fifths.html`, and `learning.html` (all the lessons by instrument). A metronome with time signatures stays at the top of the home page and every tool page; its tempo and settings are remembered between pages. All tool code is in `home.js` and `home.css`; when you change either, bump the `?v=` number in the pages that load them. The course overview that used to be the landing page is now `learn.html`.
 
 Thirteen chapters (102 lessons) in four Modules, plus an interactive Toolkit of fifteen tools (chord library, scale-degree ear trainer, circle of fifths and eight calculators). One page per chapter.
 
@@ -34,7 +34,7 @@ Each chapter ends with a checkpoint; ticks are saved in your browser (`localStor
 Open `index.html` (tools) or `learn.html` (course) in any browser, or host the folder with GitHub Pages. Keep all the files together in one folder. No build step.
 
 ## Checking the site
-`node scripts/verify.js` serves the folder locally and tests every page (home, course, hubs, lessons, chapters, toolkit) in headless Chrome (needs `puppeteer-core` and Chrome; set `CHROME` to the browser path if not at a standard location).
+`node scripts/verify.js` serves the folder locally and tests every page (home, tool pages, course, hubs, lessons, chapters, toolkit) in headless Chrome (needs `puppeteer-core` and Chrome; set `CHROME` to the browser path if not at a standard location).
 
 ## Tracks and the agent loop
 

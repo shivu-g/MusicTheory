@@ -9,7 +9,8 @@
    - every table-of-contents link points at a section on the same page; sections and numbers run 1..N in order
    - the pager and the top-bar Prev/Next links go to the right neighbouring file
    - every checkpoint turns into tick boxes with a progress pill
-   - home page (index.html): sticky metronome with time signatures, tool sections in order with Learning last,
+   - home page (index.html): sticky metronome with time signatures, one block per tool page in order with Learning last
+   - tool pages (chord-finder, scale-finder, transposer, circle-of-fifths, learning): sticky metronome, the tool itself,
      chord finder shapes (C x32010, F 133211, D xx0232, Bm x24432), scale finder, transposer + capo helper, circle of fifths */
 const http = require('http'), fs = require('fs'), path = require('path');
 const puppeteer = require('puppeteer-core');
@@ -17,14 +18,15 @@ const ROOT = path.resolve(__dirname, '..');
 const HUBS = ['core', 'guitar', 'keyboard', 'drums'];
 const KLESSONS = [1, 2, 3, 4, 5, 6].map(n => 'keyboard-' + n);
 const DLESSONS = [1, 2, 3, 4, 5, 6].map(n => 'drums-' + n);
-const PAGES = ['index', 'learn', ...HUBS, ...KLESSONS, ...DLESSONS, ...Array.from({ length: 13 }, (_, i) => 'chapter-' + (i + 1)), 'tools'];
+const TOOLPAGES = ['chord-finder', 'scale-finder', 'transposer', 'circle-of-fifths', 'learning'];
+const PAGES = ['index', ...TOOLPAGES, 'learn', ...HUBS, ...KLESSONS, ...DLESSONS, ...Array.from({ length: 13 }, (_, i) => 'chapter-' + (i + 1)), 'tools'];
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg' };
 const srv = http.createServer((q, r) => {
   const p = path.join(ROOT, decodeURIComponent(q.url.split('?')[0]));
   fs.readFile(p, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream' }); r.end(d); });
 }).listen(0);
 // runs inside the home page before anything is clicked
-function homeChecks() {
+function homeChecks(name) {
   const out = [], $ = id => document.getElementById(id), click = el => el && el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
   const bar = document.querySelector('header.topbar');
   if (!bar || getComputedStyle(bar).position !== 'sticky') out.push('metronome bar is not sticky');
@@ -36,25 +38,39 @@ function homeChecks() {
   if ($('mDots').querySelectorAll('i').length !== 7) out.push('7/8 does not show 7 beat dots');
   click($('mPlay')); if ($('mPlay').getAttribute('aria-pressed') !== 'false') out.push('metronome does not stop');
   $('mMeter').value = '4/4'; $('mMeter').dispatchEvent(new Event('change'));
-  const order = [...document.querySelectorAll('main > section')].map(s => s.id).join(',');
-  if (order !== 'chords,scales,transpose,circle,learn') out.push('sections are in the wrong order: ' + order);
+  const nav = [...bar.querySelectorAll('nav a')].map(a => a.getAttribute('href'));
+  ['index.html', 'chord-finder.html', 'scale-finder.html', 'transposer.html', 'circle-of-fifths.html', 'learning.html', 'tools.html'].forEach(h => { if (!nav.includes(h)) out.push('top bar has no link to ' + h); });
+  const cur = bar.querySelector('nav a[aria-current="page"]');
+  if (!cur || cur.getAttribute('href') !== name + '.html') out.push('top bar does not mark this page');
+  if (name === 'index') {
+    const cards = [...document.querySelectorAll('main .toolcard')].map(a => a.getAttribute('href')).join(',');
+    if (cards !== 'chord-finder.html,scale-finder.html,transposer.html,circle-of-fifths.html,learning.html,tools.html') out.push('home blocks are wrong: ' + cards);
+    if (document.querySelector('main section')) out.push('home page still holds a full tool');
+    return out;
+  }
   const H = window.GTHome; if (!H) { out.push('GTHome missing'); return out; }
-  const has = (pc, id, fr, b) => H.fingerings(pc, H.CTX[id].iv, b || 0).some(v => H.fretStr(v) === fr);
-  [[0, 'maj', 'x 3 2 0 1 0'], [5, 'maj', '1 3 3 2 1 1'], [2, 'maj', 'x x 0 2 3 2'], [11, 'm', 'x 2 4 4 3 2'], [7, '7', '3 2 0 0 0 1'], [2, 'maj', '2 x 0 2 3 2', 4]]
-    .forEach(([pc, id, fr, b]) => { if (!has(pc, id, fr, b)) out.push('chord finder misses shape ' + fr + ' for ' + pc + id); });
-  if (H.easiest(0, H.CTX.maj.iv, 0) && H.fretStr(H.easiest(0, H.CTX.maj.iv, 0)) !== 'x 3 2 0 1 0') out.push('easiest C is not x32010');
-  for (let r = 0; r < 12; r++) H.CT.forEach(c => { if (!H.fingerings(r, c[4], 0).length) out.push('no guitar shape for ' + r + c[0]); });
-  if ($('cfRoot').children.length !== 12) out.push('chord finder does not show 12 roots');
-  if ($('cfType').children.length < 20) out.push('chord finder shows too few chord types');
-  if (!document.querySelector('#cfShapes .shcard svg')) out.push('chord finder shows no shapes');
-  if (!$('cfPiano').querySelector('svg')) out.push('chord finder has no piano');
-  const k = H.detectKey(H.parseChords('Bb Eb F Gm')); if (k.pc !== 10 || k.minor) out.push('key of Bb Eb F Gm is not B♭ major');
-  if (H.capoTable(H.parseChords('Bb Eb F Gm'), 0).best.cp !== 3) out.push('capo helper does not pick capo 3 for Bb Eb F Gm');
-  if (H.matchScales(new Set([9, 0, 2, 4, 7]), 9)[0].name !== 'Minor pentatonic') out.push('scale finder does not find A minor pentatonic');
-  if (!document.querySelector('#sfOut .sfr')) out.push('scale finder shows no results');
-  if ($('capoRows').children.length !== 10) out.push('capo helper should list capo 0 to 9');
-  if ($('cfSvg').querySelectorAll('.cfn').length !== 24) out.push('circle of fifths should have 24 keys');
-  ['core.html', 'guitar.html', 'keyboard.html', 'drums.html', 'learn.html', 'tools.html'].forEach(h => { if (!document.querySelector('#learn a[href="' + h + '"]')) out.push('learning section has no link to ' + h); });
+  if (name === 'chord-finder') {
+    const has = (pc, id, fr, b) => H.fingerings(pc, H.CTX[id].iv, b || 0).some(v => H.fretStr(v) === fr);
+    [[0, 'maj', 'x 3 2 0 1 0'], [5, 'maj', '1 3 3 2 1 1'], [2, 'maj', 'x x 0 2 3 2'], [11, 'm', 'x 2 4 4 3 2'], [7, '7', '3 2 0 0 0 1'], [2, 'maj', '2 x 0 2 3 2', 4]]
+      .forEach(([pc, id, fr, b]) => { if (!has(pc, id, fr, b)) out.push('chord finder misses shape ' + fr + ' for ' + pc + id); });
+    if (H.easiest(0, H.CTX.maj.iv, 0) && H.fretStr(H.easiest(0, H.CTX.maj.iv, 0)) !== 'x 3 2 0 1 0') out.push('easiest C is not x32010');
+    for (let r = 0; r < 12; r++) H.CT.forEach(c => { if (!H.fingerings(r, c[4], 0).length) out.push('no guitar shape for ' + r + c[0]); });
+    if ($('cfRoot').children.length !== 12) out.push('chord finder does not show 12 roots');
+    if ($('cfType').children.length < 20) out.push('chord finder shows too few chord types');
+    if (!document.querySelector('#cfShapes .shcard svg')) out.push('chord finder shows no shapes');
+    if (!$('cfPiano').querySelector('svg')) out.push('chord finder has no piano');
+  }
+  if (name === 'scale-finder') {
+    if (H.matchScales(new Set([9, 0, 2, 4, 7]), 9)[0].name !== 'Minor pentatonic') out.push('scale finder does not find A minor pentatonic');
+    if (!document.querySelector('#sfOut .sfr')) out.push('scale finder shows no results');
+  }
+  if (name === 'transposer') {
+    const k = H.detectKey(H.parseChords('Bb Eb F Gm')); if (k.pc !== 10 || k.minor) out.push('key of Bb Eb F Gm is not B♭ major');
+    if (H.capoTable(H.parseChords('Bb Eb F Gm'), 0).best.cp !== 3) out.push('capo helper does not pick capo 3 for Bb Eb F Gm');
+    if ($('capoRows').children.length !== 10) out.push('capo helper should list capo 0 to 9');
+  }
+  if (name === 'circle-of-fifths' && $('cfSvg').querySelectorAll('.cfn').length !== 24) out.push('circle of fifths should have 24 keys');
+  if (name === 'learning') ['core.html', 'guitar.html', 'keyboard.html', 'drums.html', 'learn.html', 'tools.html'].forEach(h => { if (!document.querySelector('#learn a[href="' + h + '"]')) out.push('learning page has no link to ' + h); });
   return out;
 }
 const LOOP_IDS = ['pPlay', 'diaPlay', 'mkPlay', 'sfPlay', 'mvPlay', 'vlPlay', 'slPlay', 'pdPlay'];
@@ -73,7 +89,7 @@ const LOOP_IDS = ['pPlay', 'diaPlay', 'mkPlay', 'sfPlay', 'mvPlay', 'vlPlay', 's
     });
     await pg.goto(`http://localhost:${port}/${name}.html`, { waitUntil: 'domcontentloaded' });
     await new Promise(r => setTimeout(r, 500));
-    if (name === 'index') problems.push(...await pg.evaluate(homeChecks));
+    if (name === 'index' || TOOLPAGES.includes(name)) problems.push(...await pg.evaluate(homeChecks, name));
     await pg.evaluate(() => {
       const sel = 'main button,main .snd,main [data-play],.loop-btn';
       for (let pass = 0; pass < 2; pass++) {
@@ -82,7 +98,7 @@ const LOOP_IDS = ['pPlay', 'diaPlay', 'mkPlay', 'sfPlay', 'mvPlay', 'vlPlay', 's
       }
     });
     await new Promise(r => setTimeout(r, 300));
-    const r = await pg.evaluate((name, LOOP_IDS, HUBS) => {
+    const r = await pg.evaluate((name, LOOP_IDS, HUBS, TOOLPAGES) => {
       const KL = /^(keyboard|drums)-\d$/.test(name), DR = /^drums-\d$/.test(name);
       const out = [];
       const nulls = [...new Set(window.__nulls)].filter(id => !LOOP_IDS.includes(id));
@@ -96,7 +112,7 @@ const LOOP_IDS = ['pPlay', 'diaPlay', 'mkPlay', 'sfPlay', 'mvPlay', 'vlPlay', 's
         const nv = [...document.querySelectorAll('nav[aria-label="Guide"] a')].map(a => a.getAttribute('href'));
         const hub = DR ? 'drums.html' : 'keyboard.html';
         if (!nv.includes(hub)) out.push('top bar is missing hub link ' + hub);
-      } else if (name === 'index') {
+      } else if (name === 'index' || TOOLPAGES.includes(name)) {
         // checked before the click pass, in homeChecks
       } else if (name !== 'learn' && !HUBS.includes(name)) {
         const secs = [...document.querySelectorAll('section[id^="lesson-"]')];
@@ -136,7 +152,7 @@ const LOOP_IDS = ['pPlay', 'diaPlay', 'mkPlay', 'sfPlay', 'mvPlay', 'vlPlay', 's
         if (!document.querySelector('a[href="index.html"]')) out.push('course page has no link to Home');
       }
       return out;
-    }, name, LOOP_IDS, HUBS);
+    }, name, LOOP_IDS, HUBS, TOOLPAGES);
     problems.push(...r);
     if (name === 'index' || HUBS.includes(name) || /^(keyboard|drums)-\d$/.test(name)) {
       const hs = await pg.evaluate(() => [...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href')).filter(h => !/^(https?:|#|mailto:)/.test(h)));
