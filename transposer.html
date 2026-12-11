@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="home.css?v=8">
+<link rel="stylesheet" href="home.css?v=9">
 <meta name="theme-color" content="#1f1f22">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -27,15 +27,12 @@
         <span class="munit" id="mUnit">bpm</span>
       </div>
       <input type="range" id="mSlide" min="30" max="260" aria-label="Tempo slider">
-      <span class="lab">Time</span><select id="mMeter" aria-label="Time signature"></select>
+      <span class="lab">Time</span><div class="msig" id="mSig" role="group" aria-label="Time signature"><div class="msrow"><button type="button" id="mTopDn" aria-label="Fewer beats in a bar">−</button><b id="mTop" title="Beats in a bar">4</b><button type="button" id="mTopUp" aria-label="More beats in a bar">+</button></div><div class="msrow"><button type="button" id="mBotDn" aria-label="Longer note gets the beat">−</button><b id="mBot" title="The note that gets the beat">4</b><button type="button" id="mBotUp" aria-label="Shorter note gets the beat">+</button></div></div>
       <span class="lab">Clicks</span><select id="mSub" aria-label="Clicks per beat"></select>
       <button type="button" id="mAcc" aria-pressed="true" title="Louder click on beat 1 and on each group">Accent</button>
       <button type="button" id="mTap" title="Tap this button in time to set the tempo">Tap</button>
       <span class="mdots" id="mDots" aria-hidden="true"></span><span class="mcount" id="mCount" aria-live="off"></span>
     </div>
-    <nav class="tb-nav" aria-label="Pages">
-      <a href="index.html">Home</a><a href="chord-finder.html">Chord finder</a><a href="scale-finder.html">Scale finder</a><a href="transposer.html" class="on" aria-current="page">Transposer &amp; capo</a><a href="circle-of-fifths.html">Circle of fifths</a><a href="learning.html">Learning</a><a href="tools.html">All 15 tools</a>
-    </nav>
   </div>
 </header>
 
@@ -65,6 +62,6 @@
 </main>
 <script src="common.js"></script>
 <script src="neck.js"></script>
-<script src="home.js?v=5"></script>
+<script src="home.js?v=6"></script>
 </body>
 </html>

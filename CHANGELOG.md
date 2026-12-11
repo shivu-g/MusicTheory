@@ -1,5 +1,11 @@
 # Changelog
 
+## Simpler top bar, two-number time signature
+
+- The row of page links under the metronome is gone. Pages are reached from the home blocks, and each tool page has "← All tools" above its title.
+- The time signature drop-down is replaced by two numbers stacked like a real time signature, each with − and +: the top number is beats in a bar (1 to 16), the bottom is the note that gets the beat (2, 4, 8 or 16). Groupings and accents are worked out from the pair (6/8, 9/8, 12/8 as groups of three; 5/8, 7/8 and longer odd meters in twos and threes). Old saved settings are carried over.
+- `scripts/verify.js` checks the picker range, 7/8 and 6/8 dots, and that the top bar has no link row.
+
 ## Home page of tool blocks
 
 - `index.html` is now a simple page of blocks: Chord finder, Scale finder, Transposer & capo, Circle of fifths, Learning and All 15 tools, each with a small picture. Each block opens the tool on its own page: `chord-finder.html`, `scale-finder.html`, `transposer.html`, `circle-of-fifths.html`, `learning.html`.

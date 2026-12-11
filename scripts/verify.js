@@ -31,17 +31,19 @@ function homeChecks(name) {
   const bar = document.querySelector('header.topbar');
   if (!bar || getComputedStyle(bar).position !== 'sticky') out.push('metronome bar is not sticky');
   if (!bar || !bar.contains($('mPlay'))) out.push('metronome is not in the top bar');
-  const meters = $('mMeter') ? [...$('mMeter').options].map(o => o.value) : [];
-  ['2/4', '3/4', '4/4', '5/4', '6/8', '7/8', '12/8'].forEach(m => { if (!meters.includes(m)) out.push('time signature missing: ' + m); });
+  if ($('mMeter') || document.querySelector('.topbar select[aria-label="Time signature"]')) out.push('time signature is still a drop-down');
+  const sig = () => $('mTop').textContent + '/' + $('mBot').textContent;
+  const go = (id, n) => { for (let i = 0; i < n; i++) click($(id)); };
+  go('mTopDn', 20); go('mBotDn', 5); if (sig() !== '1/2') out.push('time signature does not go down to 1/2: ' + sig());
+  go('mTopUp', 30); go('mBotUp', 5); if (sig() !== '16/16') out.push('time signature does not go up to 16/16: ' + sig());
+  go('mTopDn', 9); go('mBotDn', 1); if (sig() !== '7/8') out.push('could not pick 7/8: ' + sig());
   click($('mPlay')); if ($('mPlay').getAttribute('aria-pressed') !== 'true') out.push('metronome does not start');
-  $('mMeter').value = '7/8'; $('mMeter').dispatchEvent(new Event('change'));
   if ($('mDots').querySelectorAll('i').length !== 7) out.push('7/8 does not show 7 beat dots');
   click($('mPlay')); if ($('mPlay').getAttribute('aria-pressed') !== 'false') out.push('metronome does not stop');
-  $('mMeter').value = '4/4'; $('mMeter').dispatchEvent(new Event('change'));
-  const nav = [...bar.querySelectorAll('nav a')].map(a => a.getAttribute('href'));
-  ['index.html', 'chord-finder.html', 'scale-finder.html', 'transposer.html', 'circle-of-fifths.html', 'learning.html', 'tools.html'].forEach(h => { if (!nav.includes(h)) out.push('top bar has no link to ' + h); });
-  const cur = bar.querySelector('nav a[aria-current="page"]');
-  if (!cur || cur.getAttribute('href') !== name + '.html') out.push('top bar does not mark this page');
+  go('mTopDn', 1); if (sig() !== '6/8' || $('mDots').querySelectorAll('.mgrp').length !== 2) out.push('6/8 should show 2 groups of 3');
+  go('mTopDn', 2); go('mBotDn', 1); if (sig() !== '4/4') out.push('could not get back to 4/4: ' + sig());
+  if (bar.querySelector('nav')) out.push('top bar still has the row of page links');
+  if (name !== 'index' && !document.querySelector('main a[href="index.html"]')) out.push('tool page has no way back home');
   if (name === 'index') {
     const cards = [...document.querySelectorAll('main .toolcard')].map(a => a.getAttribute('href')).join(',');
     if (cards !== 'chord-finder.html,scale-finder.html,transposer.html,circle-of-fifths.html,learning.html,tools.html') out.push('home blocks are wrong: ' + cards);

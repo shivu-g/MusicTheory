@@ -15,15 +15,20 @@ const has=id=>!!document.getElementById(id);
    1. Metronome (sticky top bar). Web Audio look-ahead scheduler, so the
    click stays steady even when the page is busy.
    ===================================================================== */
-// n pulses per bar, g = accent groups, per = pulses per bpm beat, eighth = the bpm counts eighth notes
-const METERS=[
- {id:'2/4',n:2,g:[2],per:1},{id:'3/4',n:3,g:[3],per:1},{id:'4/4',n:4,g:[4],per:1},{id:'5/4',n:5,g:[3,2],per:1},
- {id:'6/4',n:6,g:[3,3],per:1},{id:'7/4',n:7,g:[4,3],per:1},{id:'5/8',n:5,g:[3,2],per:1,eighth:true},
- {id:'6/8',n:6,g:[3,3],per:3},{id:'7/8',n:7,g:[2,2,3],per:1,eighth:true},{id:'9/8',n:9,g:[3,3,3],per:3},{id:'12/8',n:12,g:[3,3,3,3],per:3}];
+// The time signature is two numbers the user picks: MT.top (beats in a bar) over MT.bot (the note that gets the beat).
+// meter() turns them into n pulses per bar, g = accent groups, per = pulses per bpm beat, eighth = the bpm counts the bottom note
+const TOPS=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],BOTS=[2,4,8,16];
 const SUBS=[[1,'♩ Beats'],[2,'♫ Eighths'],[3,'Triplets'],[4,'Sixteenths']];
-const MT=Object.assign({bpm:100,meter:'4/4',sub:1,acc:true},store.get('gtm-home-metro',{}));
-MT.bpm=Math.max(30,Math.min(260,+MT.bpm||100));if(!METERS.some(m=>m.id===MT.meter))MT.meter='4/4';
-const meter=()=>METERS.find(m=>m.id===MT.meter);
+function groups(n,small){if(n<=4)return[n];if(n===5)return[3,2];if(n===6)return[3,3];if(n===7)return small?[2,2,3]:[4,3];
+ const g=[];let r=n;while(r>0){if(r===4){g.push(2,2);r=0}else if(r===2){g.push(2);r=0}else{g.push(3);r-=3}}return g}
+function meterOf(top,bot){const small=bot>=8;
+ if(small&&top%3===0&&top>3)return{id:top+'/'+bot,n:top,g:Array(top/3).fill(3),per:3};
+ return{id:top+'/'+bot,n:top,g:groups(top,small),per:1,eighth:small}}
+const MT=Object.assign({bpm:100,top:4,bot:4,sub:1,acc:true},store.get('gtm-home-metro',{}));
+if(typeof MT.meter==='string'&&/^\d+\/\d+$/.test(MT.meter)&&!store.get('gtm-home-metro',{}).top){const [t,b]=MT.meter.split('/').map(Number);MT.top=t;MT.bot=b}
+delete MT.meter;
+MT.bpm=Math.max(30,Math.min(260,+MT.bpm||100));if(!TOPS.includes(+MT.top))MT.top=4;if(!BOTS.includes(+MT.bot))MT.bot=4;MT.top=+MT.top;MT.bot=+MT.bot;
+const meter=()=>meterOf(MT.top,MT.bot);
 const subsOn=()=>{const m=meter();return m.per>1||m.eighth?1:MT.sub};
 const perBar=()=>meter().n*subsOn();
 const tickDur=()=>{const m=meter();return 60/MT.bpm/m.per/subsOn()};
@@ -43,13 +48,12 @@ function light(i){const s=subsOn(),el=document.getElementById('mDots');if(!el)re
  if(i>=0&&i%s)return;const p=i<0?-1:i/s;el.querySelectorAll('i').forEach(d=>d.classList.toggle('on',+d.dataset.p===p));
  const n=document.getElementById('mCount');if(n)n.textContent=p<0?'':String(p+1)}
 function mUi(){if(!has('mPlay'))return;const b=$('mPlay');b.textContent=running?'■':'▶';b.setAttribute('aria-pressed',String(running));b.setAttribute('aria-label',running?'Stop the metronome':'Start the metronome');
- if(document.activeElement!==$('mBpm'))$('mBpm').value=MT.bpm;$('mSlide').value=MT.bpm;$('mMeter').value=MT.meter;$('mSub').value=String(MT.sub);
+ if(document.activeElement!==$('mBpm'))$('mBpm').value=MT.bpm;$('mSlide').value=MT.bpm;$('mTop').textContent=MT.top;$('mBot').textContent=MT.bot;$('mSig').setAttribute('aria-label','Time signature '+MT.top+' over '+MT.bot);$('mTopDn').disabled=MT.top<=TOPS[0];$('mTopUp').disabled=MT.top>=TOPS[TOPS.length-1];$('mBotDn').disabled=MT.bot<=BOTS[0];$('mBotUp').disabled=MT.bot>=BOTS[BOTS.length-1];$('mSub').value=String(MT.sub);
  const m=meter();$('mSub').disabled=m.per>1||!!m.eighth;$('mAcc').setAttribute('aria-pressed',String(MT.acc));
- $('mUnit').textContent=m.per>1?'bpm ♩.':m.eighth?'bpm ♪':'bpm';
- if($('mDots').dataset.meter!==MT.meter){$('mDots').innerHTML=dotsHtml();$('mDots').dataset.meter=MT.meter}}
+ $('mUnit').textContent=m.per>1?'bpm ♩.':m.eighth?(MT.bot===16?'bpm ♬':'bpm ♪'):MT.bot===2?'bpm ½':'bpm';
+ if($('mDots').dataset.meter!==m.id){$('mDots').innerHTML=dotsHtml();$('mDots').dataset.meter=m.id}}
 const taps=[];
 function initMetro(){if(!has('mPlay'))return;
- $('mMeter').innerHTML=METERS.map(m=>`<option value="${m.id}">${m.id}</option>`).join('');
  $('mSub').innerHTML=SUBS.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
  $('mPlay').onclick=()=>running?mStop():mStart();
  $('mDn').onclick=()=>setBpm(MT.bpm-1);$('mUp').onclick=()=>setBpm(MT.bpm+1);
@@ -57,7 +61,11 @@ function initMetro(){if(!has('mPlay'))return;
  $('mBpm').addEventListener('change',e=>setBpm(e.target.value));
  $('mBpm').addEventListener('keydown',e=>{if(e.key==='Enter'){setBpm(e.target.value);e.target.blur()}});
  $('mSlide').addEventListener('input',e=>setBpm(e.target.value));
- $('mMeter').addEventListener('change',e=>{MT.meter=e.target.value;mSave();const was=running;if(was)mStop();mUi();if(was)mStart()});
+ const setSig=(t,b)=>{MT.top=t;MT.bot=b;mSave();const was=running;if(was)mStop();mUi();if(was)mStart()};
+ const stepIn=(list,v,d)=>list[Math.max(0,Math.min(list.length-1,list.indexOf(v)+d))];
+ $('mTopDn').onclick=()=>setSig(stepIn(TOPS,MT.top,-1),MT.bot);$('mTopUp').onclick=()=>setSig(stepIn(TOPS,MT.top,1),MT.bot);
+ $('mBotDn').onclick=()=>setSig(MT.top,stepIn(BOTS,MT.bot,-1));$('mBotUp').onclick=()=>setSig(MT.top,stepIn(BOTS,MT.bot,1));
+
  $('mSub').addEventListener('change',e=>{MT.sub=+e.target.value;mSave();const was=running;if(was)mStop();mUi();if(was)mStart()});
  $('mAcc').onclick=()=>{MT.acc=!MT.acc;mSave();mUi()};
  $('mTap').onclick=()=>{const t=performance.now();if(taps.length&&t-taps[taps.length-1]>2000)taps.length=0;taps.push(t);if(taps.length>5)taps.shift();
@@ -378,7 +386,7 @@ function initNav(){const links=[...document.querySelectorAll('.tb-nav a[href^="#
  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-45% 0px -50% 0px'});
  links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)})}
 
-window.GTHome={fingerings,easiest,standard,pickShapes,parseChords,detectKey,matchScales,pianoVoicing,toneNames,capoTable,easierWays,CT,CTX,fretStr,meters:METERS,level:i=>level(i),setMeter:id=>{MT.meter=id;mUi()},setSub:s=>{MT.sub=s;mUi()}};
+window.GTHome={fingerings,easiest,standard,pickShapes,parseChords,detectKey,matchScales,pianoVoicing,toneNames,capoTable,easierWays,CT,CTX,fretStr,meterOf,level:i=>level(i),setMeter:(t,b)=>{MT.top=t;MT.bot=b;mUi()},setSub:s=>{MT.sub=s;mUi()}};
 function init(){initMetro();initChords();initScales();initTranspose();initCircle();initNav()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
