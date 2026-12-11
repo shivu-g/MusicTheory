@@ -137,7 +137,7 @@ function fingerings(rootPc,iv,bassIv){
 // the shape to show for a chord: easiest one with at least 4 strings, so it sounds full
 const easiest=(rootPc,iv,bassIv)=>{const l=fingerings(rootPc,iv,bassIv);const ok=l.filter(v=>v.cat!=='high');return ok.find(v=>v.played>=4)||ok[0]||l[0]||null};
 // the usual full shape (5 or 6 strings when there is a comfortable one), used for before/after and the capo table
-const standard=(rootPc,iv,bassIv)=>{const l=fingerings(rootPc,iv,bassIv),ok=l.filter(v=>v.cat!=='high');return ok.find(v=>v.played>=5&&v.label!=='Hard')||ok.find(v=>v.played>=4)||ok[0]||l[0]||null};
+const standard=(rootPc,iv,bassIv)=>{const l=fingerings(rootPc,iv,bassIv),ok=l.filter(v=>v.cat!=='high');const b4=ok.find(v=>v.played>=4),b5=ok.find(v=>v.played>=5&&v.label!=='Hard');return (b5&&(!b4||b5.sc<=b4.sc+1.5)?b5:b4)||ok[0]||l[0]||null};
 // a short, varied list per category: one shape per neck position and bass string
 function pickShapes(list){const res={open:[],barre:[],closed:[]},seen=new Set();
  for(const v of list){if(!res[v.cat])continue;const k=v.cat+'|'+(v.cat==='open'?v.bassS+'|'+v.played:v.fm+'|'+v.bassS);if(seen.has(k))continue;seen.add(k);if(res[v.cat].length<8)res[v.cat].push(v)}
