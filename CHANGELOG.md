@@ -1,5 +1,13 @@
 # Changelog
 
+## Tools-first home page
+
+- `index.html` is now the home page for daily practice: a sticky top bar with a metronome (2/4 to 12/8 including 5/4, 5/8, 7/8 and compound meters with grouped accents, clicks per beat, tap tempo, space bar to start and stop), then Chord finder, Scale finder, Chord transposer and capo helper, Circle of fifths, and Learning last. New files `home.js` and `home.css`.
+- Chord finder: 12 roots, 24 chord types, bass note / inversion row, notes and formula, every playable guitar shape found by a fretboard search and grouped as open, barre and closed (movable) with an easy/medium/hard guide, the chosen shape on the full neck, and the exact voicing on a piano.
+- Scale finder: pick notes on buttons or piano keys, optional home note; matches from 27 scales on all 12 roots, closest first, shown on the neck and piano.
+- Transposer and capo helper: type or add chords, key is detected, move to any key or by half steps; each chord shows its shape before and after, and when the new shape is hard an easier shape or a simpler chord is suggested. The capo table lists the shapes for capo 0 to 9 that keep the new key, with the easiest marked.
+- The old landing page moved to `learn.html` (course overview). Every page's top bar now has Home and All chapters (`learn.html`). `scripts/verify.js` checks the new home page and the course page.
+
 ## Drums lessons D4-D6
 
 - New pages `drums-4.html` (Basic grooves: hi-hat/snare/kick groove builder on 16 sixteenth steps or 12 triplet steps, presets for rock, kick variation, four on the floor, sixteenth hi-hat, half-time, ghost funk, shuffle, half-time shuffle, 12/8 rock; snare has an off/ghost/normal cycle), `drums-5.html` (Fills: five starter fills played after three bars of groove, with sticking and drum per note, crash and kick on the landing), `drums-6.html` (Syncopation grid with a locked kick anchor and a weak-position meter, tresillo and son clave 3-2/2-3 presets, and a polyrhythm player for 3:2, 4:3, 5:4).

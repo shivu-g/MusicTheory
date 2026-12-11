@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Verifies all pages (index, hubs, chapter-1..13, tools) in headless Chrome.
+/* Verifies all pages (home, course overview, hubs, lessons, chapter-1..13, tools) in headless Chrome.
    Usage:  npm i puppeteer-core   (once, anywhere on NODE_PATH)
            CHROME=/usr/bin/google-chrome node scripts/verify.js
    Checks per page:
@@ -8,19 +8,55 @@
    - no duplicate element ids
    - every table-of-contents link points at a section on the same page; sections and numbers run 1..N in order
    - the pager and the top-bar Prev/Next links go to the right neighbouring file
-   - every checkpoint turns into tick boxes with a progress pill */
+   - every checkpoint turns into tick boxes with a progress pill
+   - home page (index.html): sticky metronome with time signatures, tool sections in order with Learning last,
+     chord finder shapes (C x32010, F 133211, D xx0232, Bm x24432), scale finder, transposer + capo helper, circle of fifths */
 const http = require('http'), fs = require('fs'), path = require('path');
 const puppeteer = require('puppeteer-core');
 const ROOT = path.resolve(__dirname, '..');
 const HUBS = ['core', 'guitar', 'keyboard', 'drums'];
 const KLESSONS = [1, 2, 3, 4, 5, 6].map(n => 'keyboard-' + n);
 const DLESSONS = [1, 2, 3, 4, 5, 6].map(n => 'drums-' + n);
-const PAGES = ['index', ...HUBS, ...KLESSONS, ...DLESSONS, ...Array.from({ length: 13 }, (_, i) => 'chapter-' + (i + 1)), 'tools'];
+const PAGES = ['index', 'learn', ...HUBS, ...KLESSONS, ...DLESSONS, ...Array.from({ length: 13 }, (_, i) => 'chapter-' + (i + 1)), 'tools'];
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg' };
 const srv = http.createServer((q, r) => {
   const p = path.join(ROOT, decodeURIComponent(q.url.split('?')[0]));
   fs.readFile(p, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream' }); r.end(d); });
 }).listen(0);
+// runs inside the home page before anything is clicked
+function homeChecks() {
+  const out = [], $ = id => document.getElementById(id), click = el => el && el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+  const bar = document.querySelector('header.topbar');
+  if (!bar || getComputedStyle(bar).position !== 'sticky') out.push('metronome bar is not sticky');
+  if (!bar || !bar.contains($('mPlay'))) out.push('metronome is not in the top bar');
+  const meters = $('mMeter') ? [...$('mMeter').options].map(o => o.value) : [];
+  ['2/4', '3/4', '4/4', '5/4', '6/8', '7/8', '12/8'].forEach(m => { if (!meters.includes(m)) out.push('time signature missing: ' + m); });
+  click($('mPlay')); if ($('mPlay').getAttribute('aria-pressed') !== 'true') out.push('metronome does not start');
+  $('mMeter').value = '7/8'; $('mMeter').dispatchEvent(new Event('change'));
+  if ($('mDots').querySelectorAll('i').length !== 7) out.push('7/8 does not show 7 beat dots');
+  click($('mPlay')); if ($('mPlay').getAttribute('aria-pressed') !== 'false') out.push('metronome does not stop');
+  $('mMeter').value = '4/4'; $('mMeter').dispatchEvent(new Event('change'));
+  const order = [...document.querySelectorAll('main > section')].map(s => s.id).join(',');
+  if (order !== 'chords,scales,transpose,circle,learn') out.push('sections are in the wrong order: ' + order);
+  const H = window.GTHome; if (!H) { out.push('GTHome missing'); return out; }
+  const has = (pc, id, fr, b) => H.fingerings(pc, H.CTX[id].iv, b || 0).some(v => H.fretStr(v) === fr);
+  [[0, 'maj', 'x 3 2 0 1 0'], [5, 'maj', '1 3 3 2 1 1'], [2, 'maj', 'x x 0 2 3 2'], [11, 'm', 'x 2 4 4 3 2'], [7, '7', '3 2 0 0 0 1'], [2, 'maj', '2 x 0 2 3 2', 4]]
+    .forEach(([pc, id, fr, b]) => { if (!has(pc, id, fr, b)) out.push('chord finder misses shape ' + fr + ' for ' + pc + id); });
+  if (H.easiest(0, H.CTX.maj.iv, 0) && H.fretStr(H.easiest(0, H.CTX.maj.iv, 0)) !== 'x 3 2 0 1 0') out.push('easiest C is not x32010');
+  for (let r = 0; r < 12; r++) H.CT.forEach(c => { if (!H.fingerings(r, c[4], 0).length) out.push('no guitar shape for ' + r + c[0]); });
+  if ($('cfRoot').children.length !== 12) out.push('chord finder does not show 12 roots');
+  if ($('cfType').children.length < 20) out.push('chord finder shows too few chord types');
+  if (!document.querySelector('#cfShapes .shcard svg')) out.push('chord finder shows no shapes');
+  if (!$('cfPiano').querySelector('svg')) out.push('chord finder has no piano');
+  const k = H.detectKey(H.parseChords('Bb Eb F Gm')); if (k.pc !== 10 || k.minor) out.push('key of Bb Eb F Gm is not B♭ major');
+  if (H.capoTable(H.parseChords('Bb Eb F Gm'), 0).best.cp !== 3) out.push('capo helper does not pick capo 3 for Bb Eb F Gm');
+  if (H.matchScales(new Set([9, 0, 2, 4, 7]), 9)[0].name !== 'Minor pentatonic') out.push('scale finder does not find A minor pentatonic');
+  if (!document.querySelector('#sfOut .sfr')) out.push('scale finder shows no results');
+  if ($('capoRows').children.length !== 10) out.push('capo helper should list capo 0 to 9');
+  if ($('cfSvg').querySelectorAll('.cfn').length !== 24) out.push('circle of fifths should have 24 keys');
+  ['core.html', 'guitar.html', 'keyboard.html', 'drums.html', 'learn.html', 'tools.html'].forEach(h => { if (!document.querySelector('#learn a[href="' + h + '"]')) out.push('learning section has no link to ' + h); });
+  return out;
+}
 const LOOP_IDS = ['pPlay', 'diaPlay', 'mkPlay', 'sfPlay', 'mvPlay', 'vlPlay', 'slPlay', 'pdPlay'];
 (async () => {
   const port = srv.address().port;
@@ -37,6 +73,7 @@ const LOOP_IDS = ['pPlay', 'diaPlay', 'mkPlay', 'sfPlay', 'mvPlay', 'vlPlay', 's
     });
     await pg.goto(`http://localhost:${port}/${name}.html`, { waitUntil: 'domcontentloaded' });
     await new Promise(r => setTimeout(r, 500));
+    if (name === 'index') problems.push(...await pg.evaluate(homeChecks));
     await pg.evaluate(() => {
       const sel = 'main button,main .snd,main [data-play],.loop-btn';
       for (let pass = 0; pass < 2; pass++) {
@@ -59,7 +96,9 @@ const LOOP_IDS = ['pPlay', 'diaPlay', 'mkPlay', 'sfPlay', 'mvPlay', 'vlPlay', 's
         const nv = [...document.querySelectorAll('nav[aria-label="Guide"] a')].map(a => a.getAttribute('href'));
         const hub = DR ? 'drums.html' : 'keyboard.html';
         if (!nv.includes(hub)) out.push('top bar is missing hub link ' + hub);
-      } else if (name !== 'index' && !HUBS.includes(name)) {
+      } else if (name === 'index') {
+        // checked before the click pass, in homeChecks
+      } else if (name !== 'learn' && !HUBS.includes(name)) {
         const secs = [...document.querySelectorAll('section[id^="lesson-"]')];
         secs.forEach((s, i) => {
           if (s.id !== 'lesson-' + (i + 1)) out.push(`section ${i + 1} has id ${s.id}`);
@@ -70,12 +109,12 @@ const LOOP_IDS = ['pPlay', 'diaPlay', 'mkPlay', 'sfPlay', 'mvPlay', 'vlPlay', 's
         links.forEach((a, i) => { const h = a.getAttribute('href'); if (!document.querySelector(h) || h !== '#lesson-' + (i + 1)) out.push('toc link ' + h + ' is wrong'); });
         [...document.querySelectorAll('ol.toc .n')].forEach((n, i) => { if (n.textContent !== String(i + 1)) out.push('toc number ' + n.textContent + ' at position ' + (i + 1)); });
         const m = name.match(/chapter-(\d+)/), n = m ? +m[1] : 14;
-        const prev = n === 1 ? 'index.html' : n === 14 ? 'chapter-13.html' : `chapter-${n - 1}.html`;
-        const next = n === 13 ? 'tools.html' : n === 14 ? 'index.html' : `chapter-${n + 1}.html`;
+        const prev = n === 1 ? 'learn.html' : n === 14 ? 'chapter-13.html' : `chapter-${n - 1}.html`;
+        const next = n === 13 ? 'tools.html' : n === 14 ? 'learn.html' : `chapter-${n + 1}.html`;
         const pg = [...document.querySelectorAll('.pager a')].map(a => a.getAttribute('href'));
         if (pg[0] !== prev || pg[1] !== next) out.push(`pager goes to ${pg.join(', ')} but should go to ${prev}, ${next}`);
         const nav = [...document.querySelectorAll('nav[aria-label="Guide"] a')].map(a => a.getAttribute('href'));
-        if (!nav.includes('index.html') || !nav.includes('tools.html')) out.push('top bar is missing All chapters or Tools');
+        if (!nav.includes('index.html') || !nav.includes('learn.html') || !nav.includes('tools.html')) out.push('top bar is missing Home, All chapters or Tools');
         if (n > 1 && n < 14 && !nav.includes(prev)) out.push('top bar is missing Prev');
         if (n < 14 && !nav.includes(next)) out.push('top bar is missing Next');
         if (n < 14) {
@@ -89,22 +128,24 @@ const LOOP_IDS = ['pPlay', 'diaPlay', 'mkPlay', 'sfPlay', 'mvPlay', 'vlPlay', 's
         }
       } else if (HUBS.includes(name)) {
         if (!document.querySelector('.hubcard')) out.push('hub has no cards');
+        if (!document.querySelector('nav a[href="index.html"]')) out.push('hub top bar has no Home link');
       } else {
         document.querySelectorAll('.lesson a').forEach(a => { const [f, h] = a.getAttribute('href').split('#'); if (!/^chapter-\d+\.html$/.test(f) || !/^lesson-\d+$/.test(h)) out.push('bad lesson link ' + a.getAttribute('href')); });
-        if (document.querySelectorAll('.chap').length !== 13) out.push('index should list 13 chapters, has ' + document.querySelectorAll('.chap').length);
-        if (document.querySelectorAll('.group').length !== 5) out.push('index should show 4 modules + Module V');
+        if (document.querySelectorAll('.chap').length !== 13) out.push('course page should list 13 chapters, has ' + document.querySelectorAll('.chap').length);
+        if (document.querySelectorAll('.group').length !== 5) out.push('course page should show 4 modules + Module V');
+        if (!document.querySelector('a[href="index.html"]')) out.push('course page has no link to Home');
       }
       return out;
     }, name, LOOP_IDS, HUBS);
     problems.push(...r);
-    if (HUBS.includes(name) || /^(keyboard|drums)-\d$/.test(name)) {
+    if (name === 'index' || HUBS.includes(name) || /^(keyboard|drums)-\d$/.test(name)) {
       const hs = await pg.evaluate(() => [...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href')).filter(h => !/^(https?:|#|mailto:)/.test(h)));
       for (const h of [...new Set(hs)]) { const [f, id] = h.split('#'); if (!fs.existsSync(path.join(ROOT, f)) || (id && !fs.readFileSync(path.join(ROOT, f), 'utf8').includes(`id="${id}"`))) problems.push('hub link goes nowhere: ' + h); }
     }
-    // index links must point at real lessons in the target files
-    if (name === 'index') {
+    // course page links must point at real lessons in the target files
+    if (name === 'learn') {
       const hrefs = await pg.evaluate(() => [...document.querySelectorAll('a[href*=".html#lesson-"]')].map(a => a.getAttribute('href')));
-      for (const h of [...new Set(hrefs)]) { const [f, id] = h.split('#'); if (!fs.readFileSync(path.join(ROOT, f), 'utf8').includes(`<section id="${id}"`)) problems.push('index link goes nowhere: ' + h); }
+      for (const h of [...new Set(hrefs)]) { const [f, id] = h.split('#'); if (!fs.readFileSync(path.join(ROOT, f), 'utf8').includes(`<section id="${id}"`)) problems.push('course link goes nowhere: ' + h); }
       const miss = await pg.evaluate(() => [...document.querySelectorAll('.dd a, .toolnote a')].map(a => a.getAttribute('href')));
       for (const h of miss) { const [f, id] = h.split('#'); if (!fs.existsSync(path.join(ROOT, f)) || (id && !fs.readFileSync(path.join(ROOT, f), 'utf8').includes(`id="${id}"`))) problems.push('menu link goes nowhere: ' + h); }
     }
