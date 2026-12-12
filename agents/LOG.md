@@ -82,3 +82,7 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 ## Cycle M (02:05 UTC)
 - Found live: Am7 listed 5 0 5 5 5 0 as the first open shape and the classic x 0 2 0 1 0 was missing; C7 showed x 3 5 3 5 0 as easiest.
 - Fix: open strings with fretted notes at fret 5 now cost as much as higher ones, and thin 3-string shapes sort after fuller ones. Checked with a node script over 49 common chords: Am7 x02010, C7 x32310, G7 320001, Dsus4 xx0233.
+
+## Cycle N (02:15 UTC)
+- Checked chapter 5 live at phone width: every lesson has its quiz, checkpoint ticks and a pager. No layout problems.
+- Chapter 13 now ends with "You've finished the course": a short plan for using the theory on real songs (transposer, Practice page, guide tones, checkpoints), and the last pager goes to the Practice page instead of the old tools list.
