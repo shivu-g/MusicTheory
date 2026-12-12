@@ -66,6 +66,16 @@ main{max-width:1120px;margin:0 auto;padding:22px 14px 56px}
 .shapes.lefty .cd .l{display:block}
 .dg svg{width:100%;max-width:210px;height:auto;margin:0 auto}
 .fr{text-align:center;word-spacing:.35em;font-variant-numeric:tabular-nums}
+.g-str,.g-fret{fill:none;stroke:var(--cd-line)}
+.g-fret{stroke-width:1.4}
+.g-nut{fill:var(--cd-nut)}
+.g-dot{fill:var(--cd-dot)}
+.g-root{fill:var(--cd-root)}
+.g-mark{fill:none;stroke:var(--cd-txt);stroke-width:1.8;stroke-linecap:round}
+.g-oroot{fill:none;stroke:var(--cd-root);stroke-width:2.6}
+.g-txt{fill:var(--cd-txt);font-size:10.5px;font-weight:700}
+.g-lab{fill:var(--cd-txt);font-size:11px;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 body{font-family:var(--fb);background:var(--bg);color:var(--ink);font-size:1rem;line-height:1.5}
 .top{background:var(--top-bg,var(--bg));color:var(--top-ink,var(--ink));border-bottom:var(--top-bd,1px solid var(--line))}
