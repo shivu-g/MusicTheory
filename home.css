@@ -326,3 +326,15 @@ body[data-home] .cfc{cursor:pointer}body[data-home] .cfc:focus-visible{outline:n
 .copylink{font:inherit;font-size:.9rem;font-weight:700;color:var(--muted);background:none;border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
 .copylink:hover{color:var(--ink);border-color:var(--muted)}
 .copylink:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* tuning notes on the Practice page */
+.tune{margin:4px 0 22px;padding:16px;border:1px solid #3a4743;border-radius:14px;background:#222d2a}
+.tune h2{font:600 1.35rem/1.1 'Barlow Condensed',sans-serif;margin:0 0 6px;color:#d9caa2}
+.tune p{margin:0 0 12px;color:#a7b1ab;font-size:.95rem;line-height:1.4}
+.tunerow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:12px}
+.tpeg{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0 8px;border-radius:999px 999px 12px 12px;border:1px solid #4a5753;background:#2b3935;color:#ede6d6;cursor:pointer}
+.tpeg b{font:700 1.5rem/1 'Barlow Condensed',sans-serif}.tpeg span{font-size:.72rem;color:#a7b1ab}
+.tpeg[aria-pressed=true]{background:#d9caa2;color:#1b2422;border-color:#d9caa2}.tpeg[aria-pressed=true] span{color:#3b3527}
+.tunekeep{padding:8px 14px;border-radius:999px;border:1px solid #4a5753;background:transparent;color:#ede6d6;font-weight:700;cursor:pointer}
+.tunekeep[aria-pressed=true]{background:#46b5a8;border-color:#46b5a8;color:#10201d}
+.tpeg:focus-visible,.tunekeep:focus-visible{outline:2px solid #d9caa2;outline-offset:2px}

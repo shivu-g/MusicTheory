@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=8">
-<link rel="stylesheet" href="home.css?v=21">
+<link rel="stylesheet" href="home.css?v=22">
 <meta name="theme-color" content="#1c2422">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -46,6 +46,12 @@
 <section class="toolsec toolpage" id="practice" aria-labelledby="ptitle">
   <h1 class="tooltitle" id="ptitle">Practice</h1>
   <p class="sub">Ten-minute drills, in the order the chapters teach them. Turn your sound on, pick one and go. Each drill keeps score until you leave the page.</p>
+  <div class="tune" role="group" aria-labelledby="tuneH">
+   <h2 id="tuneH">Tune up first</h2>
+   <p>Tap a string to hear the note it should sound. Turn on Keep ringing to hear it again every few seconds while you turn the peg.</p>
+   <div class="tunerow"><button type="button" class="tpeg" data-m="40" aria-pressed="false" aria-label="Low E string, E2"><b>E</b><span>E2</span></button><button type="button" class="tpeg" data-m="45" aria-pressed="false" aria-label="A string, A2"><b>A</b><span>A2</span></button><button type="button" class="tpeg" data-m="50" aria-pressed="false" aria-label="D string, D3"><b>D</b><span>D3</span></button><button type="button" class="tpeg" data-m="55" aria-pressed="false" aria-label="G string, G3"><b>G</b><span>G3</span></button><button type="button" class="tpeg" data-m="59" aria-pressed="false" aria-label="B string, B3"><b>B</b><span>B3</span></button><button type="button" class="tpeg" data-m="64" aria-pressed="false" aria-label="High e string, E4"><b>e</b><span>E4</span></button></div>
+   <button type="button" class="tunekeep" aria-pressed="false">Keep ringing</button>
+  </div>
   <div class="pr-pick" role="group" aria-label="Choose a drill">
    <div class="pr-stage lv-beg"><h2>First steps</h2><div class="pr-chips">
     <button type="button" class="pr-chip" data-d="dNote" data-fn="noteDrill"><b>Name the note</b><span>Find any note on the two bass strings.</span><em>From chapter 1</em></button>
@@ -87,6 +93,17 @@ document.querySelector('.pr-pick').addEventListener('click',e=>{const b=e.target
  const s=fresh.querySelector('.dstart');if(s)s.click();
  const ch=b.querySelector('em').textContent.replace('From chapter ','');more.hidden=false;more.innerHTML='Want the why behind it? <a href="chapter-'+ch+'.html">Read chapter '+ch+'</a>.';
  fresh.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+})();
+</script>
+<script>
+(function(){const pegs=[...document.querySelectorAll('.tpeg')],keep=document.querySelector('.tunekeep');let cur=null,timer=null;
+ const ring=()=>{if(cur!=null)tone(cur,0,2.6)};
+ const loop=()=>{clearInterval(timer);timer=null;if(keep.getAttribute('aria-pressed')==='true'&&cur!=null)timer=setInterval(ring,2800)};
+ pegs.forEach(b=>b.addEventListener('click',()=>{const m=+b.dataset.m,same=cur===m&&b.getAttribute('aria-pressed')==='true';
+  if(same&&timer){cur=null;pegs.forEach(x=>x.setAttribute('aria-pressed','false'));loop();return}
+  cur=m;pegs.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));ring();loop()}));
+ keep.addEventListener('click',()=>{const on=keep.getAttribute('aria-pressed')!=='true';keep.setAttribute('aria-pressed',String(on));loop()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){keep.setAttribute('aria-pressed','false');loop()}});
 })();
 </script>
 </body>
