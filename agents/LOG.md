@@ -72,6 +72,6 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Circle of fifths: key name, key signature and a tap-to-hear home chord in the middle of the wheel. Checked live (C major, F minor).
 - Left-handed view: switch in the chord finder (saved on the device) mirrors chord boxes and neck diagrams on every page, labels stay readable. Checked live on D/F♯; mirrored neck now scrolls to the nut on phones.
 
-## Cycle L (01:57 UTC)
+## Cycle L (01:53 UTC)
 - Home Learning block now shows course progress from the lesson ticks (chapter in progress, chapters done, step bars filled). Checked live after ticking 2 checks in chapter 1.
 - Chord finder links: the address bar now carries the chord (?chord=Bbmaj7), so sharing the page opens the same chord. Checked live.
