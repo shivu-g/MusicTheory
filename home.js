@@ -425,6 +425,8 @@ function render(){
    if(isRoot){fill='var(--root)';stroke='var(--root)';tc='var(--root-ink)'}
    else if(inK){const f=mn&&D.has(p)&&!m.has(p)?'var(--tritone)':mn?'var(--minor)':'var(--major)';fill=f;stroke=f;tc='#14120f'}
    s+='<g class="cfn" tabindex="0" role="button" data-i="'+i+'" data-m="'+(mn?1:0)+'" aria-label="'+lbl+(mn?' minor':' major')+(dimHere?', the diminished chord '+lbl+'° in this key':'')+(isRoot?', selected':'')+'"><circle cx="'+x+'" cy="'+y+'" r="'+(mn?19:25)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(isRoot?3:1.5)+'"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="'+(mn?13:16)+'" font-weight="700" fill="'+tc+'">'+lbl+(mn?(dimHere?'°':'m'):'')+'</text></g>'})});
+ {const mj=key.minor?mod12(tonicPc()+3):tonicPc(),si=RING.findIndex(r=>r[1]===mj),ss=si===0?'no ♯ or ♭':si<6?si+' ♯':si===6?'6 ♯ or 6 ♭':(12-si)+' ♭',kn=tonicName()+(key.minor?' minor':' major');
+  s+='<g class="cfc" role="button" tabindex="0" aria-label="Play the home chord of '+kn+'"><circle cx="'+cx+'" cy="'+cy+'" r="'+(R2-32)+'" fill="transparent"/><text x="'+cx+'" y="'+(cy+4)+'" text-anchor="middle" font-size="44" font-weight="700" fill="var(--ink)" style="font-family:\'Barlow Condensed\',sans-serif">'+tonicName()+(key.minor?'m':'')+'</text><text x="'+cx+'" y="'+(cy+30)+'" text-anchor="middle" font-size="14" fill="var(--muted)">'+(key.minor?'minor':'major')+' · '+ss+'</text><text x="'+cx+'" y="'+(cy+50)+'" text-anchor="middle" font-size="12" fill="var(--muted)">tap to hear</text></g>'}
  $('cfSvg').innerHTML=s+'</svg>';
  const t=tonicName()+(key.minor?' minor':' major');$('cfTitle').textContent='Key of '+t;$('cfSig').innerHTML='<b>Key signature:</b> '+sig()+'.';
  const relI=key.minor?RING[key.i][0]+' major':MINR[key.i]+' minor';$('cfRel').innerHTML='<b>Relative '+(key.minor?'major':'minor')+':</b> '+relI+'. Same notes, different home.';
@@ -437,8 +439,9 @@ const PROG_MAJ=[['pop',[0,4,5,3],'the most used pop order'],['three chord',[0,3,
 const PROG_MIN=[['epic',[0,5,2,6],'film and rock'],['minor three',[0,3,4,0],'minor blues feel'],['descending',[0,6,5,6],'falls step by step'],['andalusian',[0,6,5,4],'flamenco sound']];
 function playProg(cs){cs.forEach((c,k)=>{const t0=k*1.05;c.midi.forEach((x,j)=>tone(x,t0+.035*j,1.2))})}
 function pick(g){key={i:+g.dataset.i,minor:g.dataset.m==='1'};render();const c=chords()[0];tone(c.midi[0],0,1.1);c.midi.slice(1).forEach((x,k)=>tone(x,.03*(k+1),1.4))}
-$('cfSvg').addEventListener('click',e=>{const g=e.target.closest('.cfn');if(g)pick(g)});
-$('cfSvg').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest('.cfn');if(!g)return;e.preventDefault();pick(g);const f=document.querySelector('#cfSvg .cfn[data-i="'+key.i+'"][data-m="'+(key.minor?1:0)+'"]');if(f)f.focus()});
+const home=()=>{const c=chords()[0];tone(c.midi[0],0,1.1);c.midi.slice(1).forEach((x,k)=>tone(x,.03*(k+1),1.4))};
+$('cfSvg').addEventListener('click',e=>{const g=e.target.closest('.cfn');if(g)pick(g);else if(e.target.closest('.cfc'))home()});
+$('cfSvg').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;if(e.target.closest('.cfc')){e.preventDefault();home();return}const g=e.target.closest('.cfn');if(!g)return;e.preventDefault();pick(g);const f=document.querySelector('#cfSvg .cfn[data-i="'+key.i+'"][data-m="'+(key.minor?1:0)+'"]');if(f)f.focus()});
 $('cfProgs')&&$('cfProgs').addEventListener('click',e=>{const b=e.target.closest('[data-prog]');if(!b)return;const P=key.minor?PROG_MIN:PROG_MAJ,ch=chords();playProg(P[+b.dataset.prog][1].map(d=>ch[d]))});
 $('cfScale').onclick=()=>{const sc=key.minor?MINS:MAJS,b=48+tonicPc();play('m:'+sc.concat([12]).map(x=>b+x).join(','))};
 render()}
