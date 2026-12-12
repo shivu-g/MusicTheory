@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=3">
-<link rel="stylesheet" href="home.css?v=14">
+<link rel="stylesheet" href="home.css?v=15">
 <meta name="theme-color" content="#1c2422">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -44,51 +44,53 @@
 <p class="crumb"><a href="index.html">All tools</a></p>
 <section class="toolsec toolpage" id="learn">
   <h1 class="tooltitle">Learning</h1>
-  <p class="sub">All the lessons, by instrument. Start with Core if you are new, then pick your instrument.</p>
-  <div class="hubgrid">
-    <a class="hubcard" href="core.html"><span class="eyebrow">Start here</span><h3>Core</h3><p>Notes, tuning and intervals. The ideas every instrument shares.</p></a>
-    <a class="hubcard" href="guitar.html"><span class="eyebrow">Track</span><h3>Guitar</h3><p>Chapters 2 to 13: rhythm, keys, chords across the neck, the blues, jazz harmony and lines.</p></a>
-    <a class="hubcard" href="keyboard.html"><span class="eyebrow">Track</span><h3>Keyboard</h3><p>Six lessons: the layout, scale fingering, inversions, voicings, comping and chord charts.</p></a>
-    <a class="hubcard" href="drums.html"><span class="eyebrow">Track</span><h3>Drums</h3><p>Six lessons: pulse, time signatures, rudiments, grooves, fills and syncopation.</p></a>
-    <a class="hubcard" href="learn.html"><span class="eyebrow">Overview</span><h3>The full course</h3><p>All 13 chapters in four modules, with the chord explorer and the course map.</p></a>
-    <a class="hubcard" href="tools.html"><span class="eyebrow">Reference</span><h3>The full toolkit</h3><p>All 15 tools, including the harmonizer, voicing builders, ear trainer and chord library.</p></a>
+  <p class="sub">One path from your first note to jazz harmony. Each chapter ends with a checklist, and ticking it fills in your progress here.</p>
+  <p class="pathnext" id="pathNext" hidden></p>
+  <ol class="path">
+    <li class="stage lv-beg"><div class="stagehd"><h2>First steps</h2><p>Where everyone starts. No theory needed.</p></div><ol class="stops">
+      <li><a class="stop" href="chapter-1.html" data-ch="ch1" data-total="5"><span class="fretno">1</span><span class="stoptx"><b>Notes, tuning and intervals</b><span>Name any note on the neck and hear the distance between two notes.</span></span><span class="meter" aria-hidden="true"><i></i></span><span class="stopst"></span></a></li>
+      <li><a class="stop" href="chapter-2.html" data-ch="ch2" data-total="5"><span class="fretno">2</span><span class="stoptx"><b>Rhythm, time and feel</b><span>Count beats and bars, and play steadily with the metronome.</span></span><span class="meter" aria-hidden="true"><i></i></span><span class="stopst"></span></a></li>
+      <li><a class="stop" href="chapter-3.html" data-ch="ch3" data-total="5"><span class="fretno">3</span><span class="stoptx"><b>The major scale, keys and triads</b><span>Build a major scale in any key and the chords that belong to it.</span></span><span class="meter" aria-hidden="true"><i></i></span><span class="stopst"></span></a></li>
+    </ol></li>
+    <li class="stage lv-mid"><div class="stagehd"><h2>Around the neck</h2><p>Turn what you know into shapes you can play anywhere.</p></div><ol class="stops">
+      <li><a class="stop" href="chapter-4.html" data-ch="ch4" data-total="4"><span class="fretno">4</span><span class="stoptx"><b>Chords across the neck</b><span>Play open chords, barre chords and the five CAGED shapes.</span></span><span class="meter" aria-hidden="true"><i></i></span><span class="stopst"></span></a></li>
+      <li><a class="stop" href="chapter-5.html" data-ch="ch5" data-total="6"><span class="fretno">5</span><span class="stoptx"><b>Chord function and progressions</b><span>Know why progressions move the way they do, in major and minor keys.</span></span><span class="meter" aria-hidden="true"><i></i></span><span class="stopst"></span></a></li>
+      <li><a class="stop" href="chapter-6.html" data-ch="ch6" data-total="6"><span class="fretno">6</span><span class="stoptx"><b>Pentatonics, positions and the blues</b><span>Solo over a 12-bar blues with pentatonic boxes and arpeggios.</span></span><span class="meter" aria-hidden="true"><i></i></span><span class="stopst"></span></a></li>
+    </ol></li>
+    <li class="stage lv-up"><div class="stagehd"><h2>Real music</h2><p>Hear it, voice it, and change it.</p></div><ol class="stops">
+      <li><a class="stop" href="chapter-7.html" data-ch="ch7" data-total="5"><span class="fretno">7</span><span class="stoptx"><b>Ear training and real songs</b><span>Work out chords and melodies of real songs by ear.</span></span><span class="meter" aria-hidden="true"><i></i></span><span class="stopst"></span></a></li>
+      <li><a class="stop" href="chapter-8.html" data-ch="ch8" data-total="5"><span class="fretno">8</span><span class="stoptx"><b>Seventh chords and voice leading</b><span>Play shell voicings and move between chords smoothly.</span></span><span class="meter" aria-hidden="true"><i></i></span><span class="stopst"></span></a></li>
+      <li><a class="stop" href="chapter-9.html" data-ch="ch9" data-total="5"><span class="fretno">9</span><span class="stoptx"><b>Substitution and borrowed chords</b><span>Swap and borrow chords to make a progression sound richer.</span></span><span class="meter" aria-hidden="true"><i></i></span><span class="stopst"></span></a></li>
+    </ol></li>
+    <li class="stage lv-adv"><div class="stagehd"><h2>Deep theory</h2><p>The technical end: modes, altered harmony and jazz lines.</p></div><ol class="stops">
+      <li><a class="stop" href="chapter-10.html" data-ch="ch10" data-total="5"><span class="fretno">10</span><span class="stoptx"><b>Modal harmony and chord scales</b><span>Write in a mode and pick the right scale for any chord.</span></span><span class="meter" aria-hidden="true"><i></i></span><span class="stopst"></span></a></li>
+      <li><a class="stop" href="chapter-11.html" data-ch="ch11" data-total="5"><span class="fretno">11</span><span class="stoptx"><b>Altered harmony and symmetrical scales</b><span>Use melodic minor, altered, diminished and whole-tone sounds.</span></span><span class="meter" aria-hidden="true"><i></i></span><span class="stopst"></span></a></li>
+      <li><a class="stop" href="chapter-12.html" data-ch="ch12" data-total="5"><span class="fretno">12</span><span class="stoptx"><b>Target tones, phrasing and practice</b><span>Shape solos around chord tones and plan your practice.</span></span><span class="meter" aria-hidden="true"><i></i></span><span class="stopst"></span></a></li>
+      <li><a class="stop" href="chapter-13.html" data-ch="ch13" data-total="3"><span class="fretno">13</span><span class="stoptx"><b>The jazz line workshop</b><span>Build bebop-style lines through ii V I changes.</span></span><span class="meter" aria-hidden="true"><i></i></span><span class="stopst"></span></a></li>
+    </ol></li>
+  </ol>
+  <div class="sidetracks">
+    <div class="track"><h2>Keyboard</h2><p>Six short lessons for piano players. Do chapter 1 first.</p><div class="tchips">
+      <a href="keyboard-1.html">Keys and layout</a><a href="keyboard-2.html">Scale fingering</a><a href="keyboard-3.html">Triads and inversions</a><a href="keyboard-4.html">Rootless voicings</a><a href="keyboard-5.html">Comping patterns</a><a href="keyboard-6.html">Chord charts</a></div></div>
+    <div class="track"><h2>Drums</h2><p>Six lessons on time and groove. They pair well with chapter 2.</p><div class="tchips">
+      <a href="drums-1.html">Pulse and subdivisions</a><a href="drums-2.html">Time signatures</a><a href="drums-3.html">Rudiments</a><a href="drums-4.html">Basic grooves</a><a href="drums-5.html">Fills</a><a href="drums-6.html">Syncopation</a></div></div>
   </div>
-  <div class="card learnlists">
-    <div><h3>Guitar course chapters</h3><ol>
-          <li><a href="chapter-1.html">1. Notes, Tuning and Intervals</a></li>
-          <li><a href="chapter-2.html">2. Rhythm, Time and Feel</a></li>
-          <li><a href="chapter-3.html">3. The Major Scale, Keys and Triads</a></li>
-          <li><a href="chapter-4.html">4. Chords Across the Neck: Open, CAGED and Barres</a></li>
-          <li><a href="chapter-5.html">5. Chord Function, Progressions and Minor Keys</a></li>
-          <li><a href="chapter-6.html">6. Pentatonics, Scale Positions and The Blues</a></li>
-          <li><a href="chapter-7.html">7. Ear Training and Real Songs</a></li>
-          <li><a href="chapter-8.html">8. Seventh Chords, Shells and Voice Leading</a></li>
-          <li><a href="chapter-9.html">9. Substitution and Borrowed Chords</a></li>
-          <li><a href="chapter-10.html">10. Modal Harmony and Chord Scales</a></li>
-          <li><a href="chapter-11.html">11. Altered Harmony, Melodic Minor and Symmetrical Scales</a></li>
-          <li><a href="chapter-12.html">12. Making Music: Target Tones, Phrasing and Practice</a></li>
-          <li><a href="chapter-13.html">13. The Jazz Line Workshop</a></li>
-        </ol></div>
-    <div><h3>Keyboard lessons</h3><ol>
-          <li><a href="keyboard-1.html">K1. Keys and layout</a></li>
-          <li><a href="keyboard-2.html">K2. Major scale fingering</a></li>
-          <li><a href="keyboard-3.html">K3. Triads and inversions</a></li>
-          <li><a href="keyboard-4.html">K4. Seventh chords and rootless voicings</a></li>
-          <li><a href="keyboard-5.html">K5. Comping patterns</a></li>
-          <li><a href="keyboard-6.html">K6. Reading chord charts</a></li>
-        </ol><h3 style="margin-top:14px">Drum lessons</h3><ol>
-          <li><a href="drums-1.html">D1. Pulse and subdivisions</a></li>
-          <li><a href="drums-2.html">D2. Time signatures</a></li>
-          <li><a href="drums-3.html">D3. Rudiments</a></li>
-          <li><a href="drums-4.html">D4. Basic grooves</a></li>
-          <li><a href="drums-5.html">D5. Fills</a></li>
-          <li><a href="drums-6.html">D6. Syncopation and polyrhythm</a></li>
-        </ol></div>
-  </div>
+  <p class="pathmore"><a href="learn.html">The full course page</a> has the chord explorer and the course map. <a href="tools.html">More tools</a> has the ear trainer, chord library and voicing builders.</p>
 </section>
 
 <footer class="foot"><a href="index.html">All tools</a><a href="learning.html">Learning</a><a href="tools.html">More tools</a><a href="#top">Back to top</a></footer>
 </main>
+<script>
+(function(){let st={};try{st=JSON.parse(localStorage.getItem('gtm_progress_v2')||'{}')||{}}catch(e){}
+let next=null;document.querySelectorAll('.stop').forEach(a=>{const ch=a.dataset.ch,tot=+a.dataset.total;let n=0;for(let i=0;i<tot;i++)if(st[ch+'-'+i])n++;
+ a.querySelector('.meter i').style.width=(tot?n/tot*100:0)+'%';const s=a.querySelector('.stopst');
+ if(n>=tot&&tot){a.classList.add('done');s.textContent='Done'}else if(n){s.textContent=n+' of '+tot}
+ if(!next&&!(n>=tot&&tot))next=a});
+ if(next){next.classList.add('next');const t=next.querySelector('.stopst');if(!t.textContent)t.textContent='Start here';
+  const anyDone=[...document.querySelectorAll('.stop')].some(a=>a.classList.contains('done')||/of/.test(a.querySelector('.stopst').textContent));
+  const p=document.getElementById('pathNext');if(anyDone){p.hidden=false;p.innerHTML='Pick up where you left off: <a href="'+next.getAttribute('href')+'">chapter '+next.querySelector('.fretno').textContent+', '+next.querySelector('b').textContent.toLowerCase()+'</a>.'}}
+})();
+</script>
 <script src="common.js?v=13"></script>
 <script src="neck.js"></script>
 <script src="home.js?v=10"></script>
