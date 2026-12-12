@@ -12,7 +12,9 @@ let cfg=Object.assign({},DEF);
 const slots=()=>document.querySelectorAll('.metro');
 slots().forEach(s=>{s.innerHTML='<span class="lab">Metronome</span><button type="button" class="pbtn mt" aria-label="Start or stop the metronome">▶</button><button type="button" class="pbtn md" aria-label="Slower by 5">−</button><b class="mb"></b><button type="button" class="pbtn mu" aria-label="Faster by 5">+</button><i class="mdot" aria-hidden="true"></i>'});
 function show(){slots().forEach(s=>{s.querySelector('.mb').textContent=bpm+' bpm';s.querySelector('.mt').textContent=timer?'■':'▶'})}
-function ac(){ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();return ctx}
+// share the page's audio context from common.js when there is one, so the phone unlock (silent switch, first tap) covers the clicks too
+function ac(){if(!ctx){ctx=(typeof window.ctx==='function'&&window.ctx())||new (window.AudioContext||window.webkitAudioContext)()}if(ctx.state==='suspended'){try{const p=ctx.resume();if(p&&p.catch)p.catch(()=>{})}catch(e){}}return ctx}
+const out=()=>(typeof AUD!=='undefined'&&AUD.bus&&AUD.bus.context===ctx)?AUD.bus:ctx.destination;
 let nbuf;
 // small drum synth: name is kick, snare, hat, ohat, tom1, tom2, floor, crash or rim; vol 0 to 1
 function hit(name,vol){try{const c=ac(),t=c.currentTime+.005,v=Math.max(.02,vol==null?1:vol);
@@ -29,18 +31,21 @@ function hit(name,vol){try{const c=ac(),t=c.currentTime+.005,v=Math.max(.02,vol=
  else if(name==='floor')tone(108,66,.7,.28);
  else if(name==='crash')nz(3500,.35,.9);
  else if(name==='rim')tone(1800,1700,.35,.05)}catch(e){}}
-function click(lv,freq){try{ac();const t=ctx.currentTime+.01,o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=freq||(lv>1?1600:lv===1?1250:1050);g.gain.setValueAtTime(lv===0?.2:.3,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.07)}catch(e){}}
+function click(lv,freq,at){try{ac();const t=at||ctx.currentTime+.01,o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=freq||(lv>1?1600:lv===1?1250:1050);g.gain.setValueAtTime(lv===0?.45:.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(g);g.connect(out());o.start(t);o.stop(t+.08)}catch(e){}}
 function flash(lv){document.querySelectorAll('.mdot').forEach(d=>{d.style.background=lv>1?'var(--tritone)':'var(--go)';setTimeout(()=>d.style.background='',90)})}
-function step(){const i=tick%cfg.n,lv=cfg.level(i);
- if(!cfg.audible||cfg.audible(i))click(lv,cfg.freq&&cfg.freq(i));
- flash(lv);if(cfg.onTick)cfg.onTick(i);tick++}
-function stop(){clearInterval(timer);timer=null;show();if(cfg.onState)cfg.onState(false)}
-function start(){tick=0;step();timer=setInterval(step,60000/bpm/cfg.sub);show();if(cfg.onState)cfg.onState(true)}
+// clicks are booked a little ahead on the audio clock, so they stay steady even when the page is busy
+let next=0;const pend=new Set();
+function schedule(){const c=ac();while(next<c.currentTime+.12){const i=tick%cfg.n,lv=cfg.level(i),at=next;
+  if(!cfg.audible||cfg.audible(i))click(lv,cfg.freq&&cfg.freq(i),at);
+  const id=setTimeout(()=>{pend.delete(id);flash(lv);if(cfg.onTick)cfg.onTick(i)},Math.max(0,(at-c.currentTime)*1000));pend.add(id);
+  tick++;next+=60/bpm/cfg.sub}}
+function stop(){clearInterval(timer);timer=null;pend.forEach(clearTimeout);pend.clear();try{if(typeof releaseAudio==='function')releaseAudio()}catch(e){}show();if(cfg.onState)cfg.onState(false)}
+function start(){try{if(typeof unlockAudio==='function')unlockAudio(true)}catch(e){}tick=0;const c=ac();next=c.currentTime+.06;schedule();timer=setInterval(schedule,25);show();if(cfg.onState)cfg.onState(true)}
 function setBpm(v){bpm=Math.max(40,Math.min(220,v));try{localStorage.setItem('gtm-bpm',bpm)}catch(e){}if(timer){stop();start()}else show()}
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('.metro'))return;if(t.closest('.mt'))timer?stop():start();else if(t.closest('.md'))setBpm(bpm-5);else if(t.closest('.mu'))setBpm(bpm+5)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer)stop()});
 window.GTMetro={
- set(c){const was=!!timer;if(was){clearInterval(timer);timer=null}cfg=Object.assign({},DEF,c);if(was)start();else show()},
+ set(c){const was=!!timer;if(was){clearInterval(timer);timer=null;pend.forEach(clearTimeout);pend.clear()}cfg=Object.assign({},DEF,c);if(was)start();else show()},
  hit,running:()=>!!timer,start:()=>{if(!timer)start()},stop:()=>{if(timer)stop()},bpm:()=>bpm};
 show();
 })();

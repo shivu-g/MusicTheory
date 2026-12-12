@@ -153,6 +153,6 @@ drawSP();
  $('ocGrid').innerHTML=OC.map(([n,fr])=>{const dots=shapeDots(fr,0,pcOf(n[0])),first=fr.findIndex(f=>f!=null),ms=dots.slice().sort((a,b)=>a.s-b.s).map(d=>LOWM[d.s]+d.f);
   return '<div class="shape">'+box(dots,n+' open chord')+'<b>'+n+(n.length>1?' (minor)':' (major)')+'</b><span>Strum from the '+SNM[first]+' string '+PB(BOTH(ms),'Play '+n)+'</span></div>'}).join('')})();
 </script>
-<script src="metro.js"></script>
+<script src="metro.js?v=2"></script>
 </body>
 </html>
