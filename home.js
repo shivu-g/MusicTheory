@@ -33,6 +33,8 @@ const subsOn=()=>{const m=meter();return m.per>1||m.eighth?1:MT.sub};
 const perBar=()=>meter().n*subsOn();
 const tickDur=()=>{const m=meter();return 60/MT.bpm/m.per/subsOn()};
 function level(i){const s=subsOn();if(i%s)return -1;const p=i/s;if(p===0)return MT.acc?2:0;let c=0;for(const g of meter().g){if(p===c)return MT.acc?1:0;c+=g}return 0}
+// speed trainer: raise the tempo by RAMP.step bpm every RAMP.bars bars while it plays (off on each page load)
+const RAMP={step:0,bars:4},RAMPS=[0,2,5];
 let running=false,nextT=0,tickI=0,timerId=null,rafId=0;const queue=[];
 let NOISE=null;
 function noiseBuf(c){if(NOISE&&NOISE.sampleRate===c.sampleRate)return NOISE;const n=Math.floor(c.sampleRate*.03),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);NOISE=b;return b}
@@ -46,7 +48,7 @@ function clickAt(t,lv){try{const c=ctx(),out=AUD.bus||c.destination,o=c.createOs
 const MCOUNT={n:0};
 // look further ahead while the page is in the background, where timers fire about once a second
 const ahead=()=>document.hidden?2.2:.12;
-function sched(){let c;try{c=ctx()}catch(e){return}if(c.state!=='running')return;if(nextT<c.currentTime)nextT=c.currentTime+.03;while(nextT<c.currentTime+ahead()){const i=tickI%perBar();clickAt(nextT,level(i));queue.push({t:nextT,i});nextT+=tickDur();tickI++}}
+function sched(){let c;try{c=ctx()}catch(e){return}if(c.state!=='running')return;if(nextT<c.currentTime)nextT=c.currentTime+.03;while(nextT<c.currentTime+ahead()){const i=tickI%perBar();if(RAMP.step&&i===0&&tickI>0&&(tickI/perBar())%RAMP.bars===0&&MT.bpm<260){MT.bpm=Math.min(260,MT.bpm+RAMP.step);mSave();setTimeout(mUi,0)}clickAt(nextT,level(i));queue.push({t:nextT,i});nextT+=tickDur();tickI++}}
 function frame(){if(!running)return;let c;try{c=ctx()}catch(e){return}while(queue.length&&queue[0].t<=c.currentTime){const q=queue.shift();light(q.i)}rafId=requestAnimationFrame(frame)}
 let wake=null,hinted=false;
 function wakeOn(){try{if(navigator.wakeLock&&!wake)navigator.wakeLock.request('screen').then(w=>{wake=w;w.addEventListener('release',()=>{wake=null})}).catch(()=>{})}catch(e){}}
@@ -89,6 +91,7 @@ function initMetro(){if(!has('mPlay'))return;
 
  $('mSub').addEventListener('change',e=>{MT.sub=+e.target.value;mSave();const was=running;if(was)mStop();mUi();if(was)mStart()});
  $('mAcc').onclick=()=>{MT.acc=!MT.acc;mSave();mUi()};
+ if(has('mRamp')){const rl=()=>{const b=$('mRamp');b.setAttribute('aria-pressed',String(!!RAMP.step));b.textContent=RAMP.step?'Speed up +'+RAMP.step+' every 4 bars':'Speed up: off'};rl();$('mRamp').onclick=()=>{RAMP.step=RAMPS[(RAMPS.indexOf(RAMP.step)+1)%RAMPS.length];rl()}}
  $('mTap').onclick=()=>{const t=performance.now();if(taps.length&&t-taps[taps.length-1]>2000)taps.length=0;taps.push(t);if(taps.length>5)taps.shift();
   if(taps.length>=2){const d=(taps[taps.length-1]-taps[0])/(taps.length-1);setBpm(60000/d)}};
  document.addEventListener('keydown',e=>{if(e.code!=='Space'&&e.key!==' ')return;const t=e.target,tag=t&&t.tagName;
