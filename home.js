@@ -245,6 +245,13 @@ function initChords(){if(!has('cfShapes'))return;
  $('cfShapes').addEventListener('click',e=>{const c=e.target.closest('.shcard');if(!c)return;CF.sel=c.dataset.fr;
   if(!e.target.closest('[data-play]')){const svg=c.querySelector('[data-play]');if(svg)play(svg.dataset.play)}
   document.querySelectorAll('#cfShapes .shcard').forEach(b=>b.classList.toggle('on',b===c));cfRenderNeckOnly()});
+ if(has('cfNameF'))$('cfNameF').addEventListener('submit',e=>{e.preventDefault();const v=$('cfName').value.trim(),msg=$('cfNameMsg');if(!v){msg.textContent='';return}
+  const c=parseChords(v)[0];if(!c||c.bad){msg.textContent='I could not read that. Try C, F#m, Bb7, Cmaj7 or D/F#.';return}
+  CF.r=c.pc;CF.t=c.t.id;CF.sel=null;if(c.flat)CF.names=2;else if(/#|♯/.test(c.raw))CF.names=1;
+  const bi=c.bass>=0?mod12(c.bass-c.pc):0;CF.b=c.t.iv.some(x=>x<12&&x===bi)?bi:0;
+  msg.textContent=c.bass>=0&&!CF.b?'That bass note is not in the chord, so it shows the chord in root position.':'';
+  if(CTX[CF.t]&&!$('cfType').querySelector('[data-t="'+CF.t+'"]'))$('cfMoreT').setAttribute('aria-expanded','true');
+  cfRender();const w=easiest(CF.r,CTX[CF.t].iv,CF.b);if(w)play(BOTH(w.midis))});
  cfRender()}
 function cfRenderNeckOnly(){const keep=CF.sel;const y=window.scrollY;cfRender();CF.sel=keep;window.scrollTo(0,y)}
 

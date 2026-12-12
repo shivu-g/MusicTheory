@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=8">
-<link rel="stylesheet" href="home.css?v=17">
+<link rel="stylesheet" href="home.css?v=18">
 <meta name="theme-color" content="#1c2422">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -51,6 +51,7 @@
     <div class="pickrow"><span class="lab">Chord</span><div class="types"><span class="grp chips" id="cfType"></span><span class="grp chips" id="cfTypeMore" hidden></span><button type="button" class="moretog" id="cfMoreT" aria-expanded="false">More chords</button></div></div>
     <div class="pickrow"><span class="lab">Lowest note</span><span class="grp chips" id="cfInv"></span></div>
     <div class="pickrow small"><span class="lab">Spell notes as</span><span class="grp seg" id="cfNames"></span></div>
+    <div class="pickrow small"><span class="lab">Or type it</span><form id="cfNameF" class="cfname"><input id="cfName" type="text" placeholder="F#m7, Bb, D/F#" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" aria-label="Type a chord name"><button type="submit">Show</button><span id="cfNameMsg" class="cap" role="status"></span></form></div>
   </div>
   <div class="readout"><span class="big-sym" id="cfSym"></span><span class="meta"><b id="cfFull"></b><span class="sub" id="cfNotes"></span></span><div class="ctl plays" id="cfPPlay"></div></div>
   <h2 class="sec">Guitar shapes</h2>
@@ -67,6 +68,6 @@
 </main>
 <script src="common.js?v=13"></script>
 <script src="neck.js"></script>
-<script src="home.js?v=17"></script>
+<script src="home.js?v=18"></script>
 </body>
 </html>
