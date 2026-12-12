@@ -148,6 +148,8 @@
 <footer>Guitar Theory Maps · Chapter 12: Making Music: Target Tones, Phrasing and Practice</footer>
 </main>
 <script src="common.js?v=13"></script>
+<script src="quiz-data/chapter-12.js?v=1"></script>
+<script src="learn.js?v=3"></script>
 <script src="neck.js"></script>
 <script>
 // from old chapter 7, lessons 1, 2, 3, 4, 6, 7, 8
@@ -187,7 +189,7 @@ function drawLn(){const L=LN[Ln.ex],key=(L.minor?RMIN:RMAJ)[Ln.key],kp=pcOf(key)
  $('lnInfo').textContent=L.d+' Dark chips are the targets; red chips are chromatic approach notes.';$('lnPlay').dataset.play='mmm:'+L.bars.map(bar=>bar.map(o=>b+o).join(',')).join('|')}
 drawLn();
 const TENS=['R','♭9','9','♯9','3','11','♯11','5','♭13','13','♭7','7'],MP=[0,2,4,7,9],mP=[0,3,5,7,10];
-const PS=[['maj7',[0,4,7,11],[['Major pentatonic on the root',0,MP,'The safe choice. No 7th and no 4th.'],['Major pentatonic on the 5th',7,MP,'Adds the major 7th and the 9th.'],['Major pentatonic on the 2nd',2,MP,'Adds the ♯11 for a Lydian sound.']]],['m7',[0,3,7,10],[['Minor pentatonic on the root',0,mP,'The safe choice.'],['Minor pentatonic on the 5th',7,mP,'Adds the 9th.'],['Minor pentatonic on the 2nd',2,mP,'Adds the 9th and the 13th for a Dorian sound.']]],['7',[0,4,7,10],[['Major pentatonic on the root',0,MP,'Plain and bright; no 7th.'],['Minor pentatonic on the 5th',7,mP,'A suspended sound with the 9th and 11th.'],['Major pentatonic a tritone away',6,MP,'Every note is an altered tension. Use it just before the chord resolves.']]]];
+const PS=[['maj7',[0,4,7,11],[['Major pentatonic on the root',0,MP,'The safe choice. No 7th and no 4th.'],['Major pentatonic on the 5th',7,MP,'Adds the major 7th and the 9th.'],['Major pentatonic on the 2nd',2,MP,'Adds the ♯11 for a Lydian sound.']]],['m7',[0,3,7,10],[['Minor pentatonic on the root',0,mP,'The safe choice.'],['Minor pentatonic on the 5th',7,mP,'Adds the 9th.'],['Minor pentatonic on the 2nd',2,mP,'Adds the 9th and the 13th for a Dorian sound.']]],['7',[0,4,7,10],[['Major pentatonic on the root',0,MP,'Plain and bright; no 7th.'],['Minor pentatonic on the 5th',7,mP,'A suspended sound with the 9th and 11th.'],['Major pentatonic a tritone away',6,MP,'Gives the ♭9, ♯9, ♯11 and ♭13, plus the ♭7. Use it just before the chord resolves.']]]];
 let Pn={root:0,t:0};
 function drawPn(){const r=RMAJ[Pn.root],pc=pcOf(r),[q,iv,rows]=PS[Pn.t],b=48+pc;btns('pnsRoot',RMAJ,Pn.root,i=>{Pn.root=i;drawPn()});btns('pnsType',PS.map(x=>r+x[0]),Pn.t,i=>{Pn.t=i;drawPn()});
  $('pnsOut').innerHTML='<div class="crow lhead"><span>Play</span><span>What it gives you</span><span>Hear</span></div>'+rows.map(([n,off,sc,d])=>{const pr=mod12(pc+off);return `<div class="crow"><b>${RMAJ[pr]} ${sc===MP?'major':'minor'} pentatonic<span class="cap" style="display:block;font-weight:500">${n}</span></b><span>${sc.map(x=>tens(mod12(off+x),iv)).join(' · ')}<span class="cap" style="display:block">${d}</span></span><span>${PB('cm:'+iv.map(x=>b+x).join(',')+'|'+sc.concat(12).map(x=>60+pr+x-(pr>6?12:0)).join(','),'Play chord then scale')}</span></div>`}).join('')}

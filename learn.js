@@ -59,5 +59,7 @@ const EAR=[[3,'Minor 3rd','dark and sweet'],[4,'Major 3rd','bright and sweet'],[
 function earDrill(id){drill(id,()=>{const pick=EAR[Math.floor(Math.random()*EAR.length)],lo=55+Math.floor(Math.random()*8),names=EAR.map(x=>x[1]);
  return{q:'Listen to two notes, one after the other. How far apart are they?',o:names,a:names.indexOf(pick[1]),why:`A ${pick[1].toLowerCase()} is ${pick[0]} half steps: ${pick[2]}.`,play:()=>{try{tone(lo,0,.9);tone(lo+pick[0],.75,1.2)}catch(e){}}}},'Hear the interval')}
 
-window.GTLearn={tapBoard,quiz,drill,noteDrill,earDrill};
+function auto(){const Q=window.GTQ;if(!Q)return;Object.entries(Q).forEach(([sec,qs])=>{const s=document.getElementById(sec);if(!s||!qs||!qs.length)return;const d=document.createElement('div');d.className='quiz';d.id='q-'+sec;s.appendChild(d);quiz(d.id,qs)})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',auto);else auto();
+window.GTLearn={tapBoard,quiz,drill,noteDrill,earDrill,auto};
 })();
