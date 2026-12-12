@@ -71,6 +71,26 @@ function triadDrill(id){drill(id,()=>{const k=rnd(Object.keys(KEYS)),sc=KEYS[k].
  const o=[ans,...wrong.filter(x=>x!==ans)].slice(0,4).sort(()=>Math.random()-.5);
  return{q:`In <b>${k} major</b>, which chord is <b>${ROM[d]}</b>?`,o,a:o.indexOf(ans),why:`The chords of ${k} major are ${ch.map((c,i)=>ROM[i]+' '+c).join(', ')}. Major on I, IV and V; minor on ii, iii and vi; diminished on vii°.`}},'Chords in a key')}
 
+/* chord jobs (ch5) */
+const JOB=['Home (tonic)','Away (subdominant)','Home (tonic)','Away (subdominant)','Tension (dominant)','Home (tonic)','Tension (dominant)'];
+function funcDrill(id){drill(id,()=>{const k=rnd(Object.keys(KEYS)),sc=KEYS[k].split(' '),d=Math.floor(Math.random()*7),c=sc[d]+QS[d],o=['Home (tonic)','Away (subdominant)','Tension (dominant)'];
+ return{q:`In <b>${k} major</b>, what job does <b>${c}</b> do?`,o,a:o.indexOf(JOB[d]),why:`${c} is the ${ROM[d]} chord. I, iii and vi feel like home; ii and IV move away; V and vii° create tension.`}},'Chord jobs')}
+/* missing pentatonic note (ch6) */
+const PENT={A:'A C D E G',E:'E G A B D',D:'D F G A C',G:'G B♭ C D F',C:'C E♭ F G B♭',B:'B D E F♯ A'};
+const PF=['root','minor 3rd','4th','5th','minor 7th'];
+function pentaDrill(id){drill(id,()=>{const k=rnd(Object.keys(PENT)),sc=PENT[k].split(' '),d=1+Math.floor(Math.random()*4),ans=sc[d],all='C C♯ D E♭ E F F♯ G A♭ A B♭ B'.split(' ');
+ const o=pickN(all.filter(x=>!sc.includes(x)||x===ans),4,ans);
+ return{q:`Fill the gap in <b>${k} minor pentatonic</b>: ${sc.map((n,i)=>i===d?'<b>_</b>':n).join(' ')}`,o,a:o.indexOf(ans),why:`Minor pentatonic is root, minor 3rd, 4th, 5th and minor 7th. The gap is the ${PF[d]}, ${ans}.`}},'Pentatonic gaps')}
+/* seventh chord spelling (ch8) */
+const SEV={C:['C E G B','C E G B♭','C E♭ G B♭','C E♭ G♭ B♭'],G:['G B D F♯','G B D F','G B♭ D F','G B♭ D♭ F'],D:['D F♯ A C♯','D F♯ A C','D F A C','D F A♭ C'],A:['A C♯ E G♯','A C♯ E G','A C E G','A C E♭ G'],E:['E G♯ B D♯','E G♯ B D','E G B D','E G B♭ D']};
+const SQ=['maj7','7','m7','m7♭5'],SF=['1 3 5 7','1 3 5 ♭7','1 ♭3 5 ♭7','1 ♭3 ♭5 ♭7'];
+function seventhDrill(id){drill(id,()=>{const r=rnd(Object.keys(SEV)),q=Math.floor(Math.random()*4),o=SEV[r].slice().sort(()=>Math.random()-.5),ans=SEV[r][q];
+ return{q:`Which notes make <b>${r}${SQ[q]}</b>?`,o,a:o.indexOf(ans),why:`${SQ[q]} is ${SF[q]}, so ${r}${SQ[q]} is ${ans}.`,play:()=>{try{const base={C:48,G:43,D:50,A:45,E:52}[r],iv=[[0,4,7,11],[0,4,7,10],[0,3,7,10],[0,3,6,10]][q];iv.forEach((x,i)=>tone(base+x,i*.28,1.6))}catch(e){}}}},'Spell the seventh chord')}
+/* parent key of a mode (ch10) */
+const MODES=['Ionian','Dorian','Phrygian','Lydian','Mixolydian','Aeolian','Locrian'];
+function modeDrill(id){drill(id,()=>{const ks=Object.keys(KEYS),k=rnd(ks),sc=KEYS[k].split(' '),d=1+Math.floor(Math.random()*6),o=pickN(ks,4,k);
+ return{q:`<b>${sc[d]} ${MODES[d]}</b> uses the notes of which major scale?`,o:o.map(x=>x+' major'),a:o.indexOf(k),why:`${MODES[d]} starts on the ${ORD[d]} note of its parent major scale, and ${sc[d]} is the ${ORD[d]} note of ${k} major (${sc.join(' ')}).`}},'Find the parent key')}
+
 // rhythm reading: 8 eighth-note slots, hear one, pick the grid
 const RH=[[1,0,1,0,1,0,1,0],[1,1,1,1,1,1,1,1],[1,0,0,0,1,0,0,0],[1,0,1,1,1,0,1,1],[1,1,1,0,1,1,1,0],[1,0,0,1,0,0,1,0],[0,1,0,1,0,1,0,1],[1,0,1,0,0,1,1,0],[1,1,0,1,1,0,1,0],[1,0,0,1,1,0,1,0]];
 const CNT=['1','&','2','&','3','&','4','&'];
@@ -87,5 +107,5 @@ function rhythmDrill(id){const box=el(id);if(!box)return;let score=0,tries=0,cur
  box.innerHTML='<div class="qhead"><b>Read the rhythm</b></div><p class="qq">Hear a one-bar rhythm and pick the grid that shows it. Turn your sound on.</p><button type="button" class="go dstart">Start</button>'}
 function auto(){const Q=window.GTQ;if(!Q)return;Object.entries(Q).forEach(([sec,qs])=>{const s=document.getElementById(sec);if(!s||!qs||!qs.length)return;const d=document.createElement('div');d.className='quiz';d.id='q-'+sec;s.appendChild(d);quiz(d.id,qs)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',auto);else auto();
-window.GTLearn={tapBoard,quiz,drill,noteDrill,earDrill,rhythmDrill,keyDrill,triadDrill,auto};
+window.GTLearn={tapBoard,quiz,drill,noteDrill,earDrill,rhythmDrill,keyDrill,triadDrill,funcDrill,pentaDrill,seventhDrill,modeDrill,auto};
 })();
