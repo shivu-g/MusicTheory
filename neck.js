@@ -3,9 +3,12 @@ const $=id=>document.getElementById(id);
 const IVL=['R','♭2','2','♭3','3','4','♭5','5','♭6','6','♭7','7'],SNM=['E','A','D','G','B','e'];
 const mod12=x=>((x%12)+12)%12;
 const famOf=iv=>iv===0?'root':FAM[iv];
+// left-handed view: mirror a diagram left to right but keep its text readable. Set by the "Left-handed" switch (localStorage gtm-lefty).
+const LEFTY=()=>{try{return localStorage.getItem('gtm-lefty')==='1'}catch(e){return false}};
+function lefty(inner,W){if(!LEFTY())return inner;return '<g transform="translate('+W+',0) scale(-1,1)">'+inner.replace(/<text x="([\d.]+)"/g,(m,x)=>'<text transform="translate('+(2*x)+',0) scale(-1,1)" x="'+x+'"')+'</g>'}
 // full neck. dots: {s:lowIndex 0-5, f:fret, txt, fam, dim}
 function neck(id,dots,label,o={}){const n=o.frets||15,x0=60,fw=792/n,y0=28,sh=32;
- let s=`<svg viewBox="0 0 880 230" role="img" aria-label="${label}"><rect x="${x0}" y="${y0-12}" width="${fw*n}" height="${sh*5+24}" rx="4" fill="var(--wood)"/>`;
+ const open=`<svg viewBox="0 0 880 230" role="img" aria-label="${label}">`;let s=`<rect x="${x0}" y="${y0-12}" width="${fw*n}" height="${sh*5+24}" rx="4" fill="var(--wood)"/>`;
  if(o.win){const a=Math.max(o.win[0],1);s+=`<rect x="${x0+(a-1)*fw}" y="${y0-12}" width="${(o.win[1]-a+1)*fw}" height="${sh*5+24}" fill="var(--go)" opacity=".2"/>`}
  [3,5,7,9,15,17].filter(f=>f<=n).forEach(f=>s+=`<circle cx="${x0+(f-.5)*fw}" cy="${y0+sh*2.5}" r="5" fill="var(--line)"/>`);
  if(n>=12)s+=`<circle cx="${x0+11.5*fw}" cy="${y0+sh*1.5}" r="5" fill="var(--line)"/><circle cx="${x0+11.5*fw}" cy="${y0+sh*3.5}" r="5" fill="var(--line)"/>`;
@@ -13,17 +16,17 @@ function neck(id,dots,label,o={}){const n=o.frets||15,x0=60,fw=792/n,y0=28,sh=32
   if(f)s+=`<text x="${x0+(f-.5)*fw}" y="222" text-anchor="middle" font-size="12" font-weight="600" fill="var(--muted)">${f}</text>`}
  for(let i=0;i<6;i++)s+=`<line x1="${x0}" y1="${y0+i*sh}" x2="${x0+n*fw}" y2="${y0+i*sh}" stroke="var(--string)" stroke-width="${1+i*.45}"/>`;
  dots.slice().sort((a,b)=>(b.dim?1:0)-(a.dim?1:0)).forEach(d=>{const x=d.f?x0+(d.f-.5)*fw:x0-28,y=y0+(5-d.s)*sh,g=dot(x,y,d.txt,d.fam,d.dim?9.5:13,LOWM[d.s]+d.f);s+=d.dim?`<g opacity=".32">${g}</g>`:g});
- $(id).innerHTML=s+'</svg>'}
+ $(id).innerHTML=open+lefty(s,880)+'</svg>'}
 // chord box, nut to the left, low E at the bottom. dots: {s,f,txt,fam}; unused strings are marked x
 function box(dots,label){const fr=dots.map(d=>d.f),fretted=fr.filter(f=>f>0),mx=Math.max(...fr),start=mx<=4?1:Math.min(...fretted),cols=Math.max(4,mx-start+1),fw=26,sy=15,x0=34,y0=10,W=x0+cols*fw+8;
  const ms=dots.slice().sort((a,b)=>a.s-b.s).map(d=>LOWM[d.s]+d.f);
- let s=`<svg class="snd" data-play="${BOTH(ms)}" viewBox="0 0 ${W} ${y0+5*sy+26}" role="img" aria-label="${label||'Chord shape'}. Click to hear.">`;
+ const open=`<svg class="snd" data-play="${BOTH(ms)}" viewBox="0 0 ${W} ${y0+5*sy+26}" role="img" aria-label="${label||'Chord shape'}. Click to hear.">`;let s='';
  for(let i=0;i<=cols;i++)s+=`<line x1="${x0+i*fw}" y1="${y0}" x2="${x0+i*fw}" y2="${y0+5*sy}" stroke="${i===0&&start===1?'var(--ink)':'var(--string)'}" stroke-width="${i===0&&start===1?4:1.2}"/>`;
  for(let i=0;i<6;i++){const y=y0+(5-i)*sy,d=dots.find(q=>q.s===i);s+=`<line x1="${x0}" y1="${y}" x2="${x0+cols*fw}" y2="${y}" stroke="var(--string)" stroke-width="${2.4-i*.3}"/><text x="7" y="${y+4}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--muted)">${SNM[i]}</text>`;
   if(!d)s+=`<text x="22" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--tritone)">×</text>`}
  dots.forEach(d=>{const x=d.f===0?22:x0+(d.f-start+.5)*fw,y=y0+(5-d.s)*sy;s+=`<circle cx="${x}" cy="${y}" r="${d.f===0?6.5:8.5}" fill="${col(d.fam)}"/><text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="${d.f===0?7:d.txt.length>1?8:10}" font-weight="700" fill="${d.fam==='root'?'var(--root-ink)':'#fff'}">${d.txt}</text>`});
  s+=`<text x="${x0+fw/2}" y="${y0+5*sy+19}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">${start>1?'fret '+start:'fret 1'}</text>`;
- return s+'</svg>'}
+ return open+lefty(s,W)+'</svg>'}
 // the five open-chord shapes (frets low E to high e, null = not played)
 const CAGED=[{n:'C',pc:0,M:[null,3,2,0,1,0],m:[null,3,1,0,1,null],w:[0,3]},{n:'A',pc:9,M:[null,0,2,2,2,0],m:[null,0,2,2,1,0],w:[-1,3]},{n:'G',pc:7,M:[3,2,0,0,0,3],m:[3,1,0,0,3,3],w:[-1,3]},{n:'E',pc:4,M:[0,2,2,1,0,0],m:[0,2,2,0,0,0],w:[-1,2]},{n:'D',pc:2,M:[null,null,0,2,3,2],m:[null,null,0,2,3,1],w:[-1,3]}];
 const shapeShift=(sh,rootPc)=>mod12(rootPc-sh.pc);

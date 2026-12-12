@@ -245,6 +245,7 @@ function initChords(){if(!has('cfShapes'))return;
  $('cfShapes').addEventListener('click',e=>{const c=e.target.closest('.shcard');if(!c)return;CF.sel=c.dataset.fr;
   if(!e.target.closest('[data-play]')){const svg=c.querySelector('[data-play]');if(svg)play(svg.dataset.play)}
   document.querySelectorAll('#cfShapes .shcard').forEach(b=>b.classList.toggle('on',b===c));cfRenderNeckOnly()});
+ if(has('cfLefty')){const lb=$('cfLefty'),lu=()=>lb.setAttribute('aria-pressed',LEFTY()?'true':'false');lu();lb.onclick=()=>{try{localStorage.setItem('gtm-lefty',LEFTY()?'0':'1')}catch(e){}lu();cfRender()}}
  if(has('cfNameF'))$('cfNameF').addEventListener('submit',e=>{e.preventDefault();const v=$('cfName').value.trim(),msg=$('cfNameMsg');if(!v){msg.textContent='';return}
   const c=parseChords(v)[0];if(!c||c.bad){msg.textContent='I could not read that. Try C, F#m, Bb7, Cmaj7 or D/F#.';return}
   CF.r=c.pc;CF.t=c.t.id;CF.sel=null;if(c.flat)CF.names=2;else if(/#|♯/.test(c.raw))CF.names=1;
