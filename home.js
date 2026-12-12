@@ -454,6 +454,13 @@ function initNav(){const links=[...document.querySelectorAll('.tb-nav a[href^="#
 
 window.GTHome={metroClicks:()=>MCOUNT.n,metroRunning:()=>running,fingerings,easiest,standard,pickShapes,parseChords,detectKey,matchScales,pianoVoicing,toneNames,capoTable,easierWays,CT,CTX,fretStr,meterOf,level:i=>level(i),setMeter:(t,b)=>{MT.top=t;MT.bot=b;mUi()},setSub:s=>{MT.sub=s;mUi()}};
 function audioDebug(){if(location.hash!=='#audiodebug')return;const d=document.createElement('div');d.id='audioDebug';d.style.cssText='position:fixed;left:8px;bottom:8px;z-index:99;background:#000;color:#0f0;font:12px monospace;padding:6px 8px;border-radius:6px';document.body.appendChild(d);setInterval(()=>{d.textContent='audio:'+(typeof ac!=='undefined'&&ac?ac.state+' t='+ac.currentTime.toFixed(2):'none')+' clicks:'+MCOUNT.n+' running:'+running+' session:'+(navigator.audioSession?navigator.audioSession.type:'n/a')},250)}
-function init(){audioDebug();initMetro();initChords();initScales();initTranspose();initCircle();initNav()}
+/* ---------- home: show course progress on the Learning block ---------- */
+function initBook(){const b=document.querySelector('a.book'),st=b&&b.querySelector('.steps');if(!st)return;let P={};try{P=JSON.parse(localStorage.getItem('gtm_progress_v2')||'{}')||{}}catch(e){}
+ const T=[5,5,5,4,6,6,5,5,5,5,5,5,3],cnt=T.map((t,c)=>{let n=0;for(let i=0;i<t;i++)if(P['ch'+(c+1)+'-'+i])n++;return n});if(!cnt.some(n=>n))return;
+ st.classList.add('live');[...st.children].forEach((i,c)=>{i.className=cnt[c]>=T[c]?'on':cnt[c]?'half':''});
+ const nx=cnt.findIndex((n,c)=>n<T[c]),sp=b.querySelector('span:not(.steps)'),done=cnt.filter((n,c)=>n>=T[c]).length;
+ if(sp)sp.textContent=nx<0?'All 13 chapters done. Revisit any chapter or keep drilling on the Practice page.':done+' of 13 chapters done. Next up: chapter '+(nx+1)+'.';
+}
+function init(){audioDebug();initBook();initMetro();initChords();initScales();initTranspose();initCircle();initNav()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

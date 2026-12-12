@@ -320,3 +320,5 @@ body[data-home] .cfname input{flex:1 1 140px;min-width:0;background:#0f1514;colo
 .cfname .cap{flex-basis:100%}
 .cfname .cap:empty{display:none}
 body[data-home] .cfc{cursor:pointer}body[data-home] .cfc:focus-visible{outline:none}body[data-home] .cfc:focus-visible circle{stroke:var(--ink);stroke-width:2;stroke-dasharray:4 4}
+
+.book .steps.live i:nth-child(-n+3){background:#bfae84}.book .steps.live i.on{background:#7d6b42}.book .steps.live i.half{background:linear-gradient(90deg,#7d6b42 50%,#bfae84 50%)}
