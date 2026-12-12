@@ -46,8 +46,8 @@ function homeChecks(name) {
   if (bar.querySelector('nav')) out.push('top bar still has the row of page links');
   if (name !== 'index' && !document.querySelector('main a[href="index.html"]')) out.push('tool page has no way back home');
   if (name === 'index') {
-    const cards = [...document.querySelectorAll('main .pedal, main .book, main .drawer')].map(a => a.getAttribute('href')).join(',');
-    if (cards !== 'chord-finder.html,scale-finder.html,transposer.html,circle-of-fifths.html,learning.html,tools.html') out.push('home blocks are wrong: ' + cards);
+    const cards = [...document.querySelectorAll('main .sg-tile, main .book')].map(a => a.getAttribute('href')).join(',');
+    if (cards !== 'chord-finder.html,scale-finder.html,transposer.html,circle-of-fifths.html,ear-trainer.html,arpeggios.html,scale-harmonizer.html,practice.html,learning.html') out.push('home blocks are wrong: ' + cards);
     if (document.querySelector('main section')) out.push('home page still holds a full tool');
     return out;
   }
@@ -73,7 +73,7 @@ function homeChecks(name) {
     if ($('capoRows').children.length !== 10) out.push('capo helper should list capo 0 to 9');
   }
   if (name === 'circle-of-fifths' && $('cfSvg').querySelectorAll('.cfn').length !== 24) out.push('circle of fifths should have 24 keys');
-  if (name === 'learning') ['core.html', 'guitar.html', 'keyboard.html', 'drums.html', 'learn.html', 'tools.html'].forEach(h => { if (!document.querySelector('#learn a[href="' + h + '"]')) out.push('learning page has no link to ' + h); });
+  if (name === 'learning') ['core.html', 'guitar.html', 'keyboard.html', 'drums.html', 'learn.html', 'index.html'].forEach(h => { if (!document.querySelector('#learn a[href="' + h + '"]')) out.push('learning page has no link to ' + h); });
   return out;
 }
 const LOOP_IDS = ['pPlay', 'diaPlay', 'mkPlay', 'sfPlay', 'mvPlay', 'vlPlay', 'slPlay', 'pdPlay'];
