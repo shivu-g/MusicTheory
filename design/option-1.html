@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Boutique · Fret &amp; Key design preview</title>
+<title>Soft studio, Fret &amp; Key design preview</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#2a1d15">
+<meta name="theme-color" content="#f7f8fb">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -40,7 +40,7 @@ svg{display:block}
 main{max-width:1120px;margin:0 auto;padding:22px 14px 56px}
 .board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:12px}
 @media (min-width:760px){.board{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.pedal{display:flex;flex-direction:column;text-decoration:none;min-width:0;position:relative}
+.tile{display:flex;flex-direction:column;text-decoration:none;min-width:0;position:relative}
 .ico{width:auto;max-width:100%}
 .kb{position:relative;height:62px;max-width:420px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .kb .wr{display:flex;height:100%;gap:2px}
@@ -66,83 +66,71 @@ main{max-width:1120px;margin:0 auto;padding:22px 14px 56px}
 .shapes.lefty .cd .l{display:block}
 .dg svg{width:100%;max-width:210px;height:auto;margin:0 auto}
 .fr{text-align:center;word-spacing:.35em;font-variant-numeric:tabular-nums}
-.g-str,.g-fret{fill:none;stroke:var(--cd-line)}
-.g-fret{stroke-width:1.4}
-.g-nut{fill:var(--cd-nut)}
-.g-dot{fill:var(--cd-dot)}
-.g-root{fill:var(--cd-root)}
-.g-mark{fill:none;stroke:var(--cd-txt);stroke-width:1.8;stroke-linecap:round}
-.g-oroot{fill:none;stroke:var(--cd-root);stroke-width:2.6}
-.g-txt{fill:var(--cd-txt);font-size:10.5px;font-weight:700}
-.g-lab{fill:var(--cd-txt);font-size:11px;font-weight:700}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-:root{--wood:#3b2a1f;--wood-d:#2a1d15;--ink:#fbf1e2;--muted:#e0cfb6;--mari:#f4b532;--mint:#63cfae;--tom:#ef5b46;--sky:#69aef0;--dark:#2a1a10;--cd-line:#6b5643;--cd-nut:#2a1a10;--cd-dot:#2a1a10;--cd-root:#d8412d;--cd-txt:#2a1a10}
-body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);font-size:1rem;line-height:1.5;
- background:repeating-linear-gradient(97deg,rgba(0,0,0,.07) 0 2px,transparent 2px 11px,rgba(255,255,255,.025) 11px 13px,transparent 13px 23px),linear-gradient(180deg,#43301f,#35261b 60%,#3b2a1f)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--mari);outline-offset:3px}
-.top{background:var(--wood-d);box-shadow:0 4px 0 #1d140e}
-.word{font-family:Shrikhand,serif;font-size:1.35rem;color:var(--mari);line-height:1.1;padding-top:3px}
-.play{width:44px;height:44px;border-radius:50%;border:0;background:var(--mari);color:var(--dark);box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
-.play[aria-pressed="true"]{background:var(--tom);color:#fff}
-.top[data-beat="1"] .play{box-shadow:0 0 0 3px #1d140e,0 0 0 5px var(--tom)}
-.tempo button{width:32px;height:32px;border-radius:50%;border:2px solid #6b5643;background:none;font-size:1.15rem;color:var(--ink)}
-.bpmwin{display:flex;align-items:baseline;gap:3px;padding:0 4px}
-.tempo output{font-weight:800;font-size:1.4rem}
-.unit{font-size:.8rem;color:var(--muted)}
-.sig{border:2px solid #6b5643;border-radius:10px;background:none;font-weight:800;font-size:.9rem;min-height:40px}
-.lights i{width:9px;height:9px;border-radius:50%;background:#4a3527}
-.lights i.on{background:var(--mari);box-shadow:0 0 8px var(--mari)}
-.lights i:first-child.on{background:var(--tom);box-shadow:0 0 8px var(--tom)}
-.intro{max-width:36rem;margin-bottom:20px}
-h1{font-family:Shrikhand,serif;font-weight:400;font-size:clamp(2.3rem,8vw,4rem);line-height:1.02;color:var(--ink)}
-.lede{color:var(--muted);margin-top:10px;font-size:1.05rem}
-.board{gap:14px}
-@media (min-width:760px){.board{gap:22px}}
-.pedal{--p:var(--mari);align-items:center;gap:9px;padding:16px 12px 14px;border-radius:16px 16px 22px 22px;color:var(--dark);text-align:center;
- background:radial-gradient(circle at 28% 18%,rgba(255,255,255,.28),transparent 42%),radial-gradient(rgba(0,0,0,.09) 1px,transparent 1.6px) 0 0/5px 5px,var(--p);
- box-shadow:inset 0 -9px 0 rgba(0,0,0,.14),inset 0 2px 0 rgba(255,255,255,.35),0 6px 0 #1d140e,0 12px 20px rgba(0,0,0,.35);transition:transform .12s}
-.pedal:hover{transform:translateY(-3px)}
-.pedal:active{transform:translateY(3px)}
-.p-mint{--p:var(--mint)}.p-tom{--p:var(--tom)}.p-sky{--p:var(--sky)}
-.led{position:absolute;top:13px;right:14px;width:9px;height:9px;border-radius:50%;background:#7a2318;box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
-.led.lit,.pedal:hover .led,.pedal:focus-visible .led{background:#ff4b36;box-shadow:0 0 9px #ff4b36}
-.knobs{display:flex;gap:12px}
-.knobs i{position:relative;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fffaf0,#e9d9bd);box-shadow:0 2px 0 rgba(0,0,0,.3)}
-.knobs i::after{content:"";position:absolute;left:50%;top:2px;width:2px;height:8px;margin-left:-1px;background:var(--dark);border-radius:1px;transform-origin:50% 9px}
-.knobs i:nth-child(1)::after{transform:rotate(-50deg)}.knobs i:nth-child(3)::after{transform:rotate(60deg)}
-.plate{display:grid;place-items:center;width:84%;height:70px;border-radius:50%/44%;background:#fff6e6;border:2.5px solid var(--dark);color:var(--dark)}
-.plate .ico{height:44px}
-.ico-t{font-family:Shrikhand,serif}
-.name{font-family:Shrikhand,serif;font-weight:400;font-size:1.4rem;line-height:1.05}
-.what{font-size:.84rem;line-height:1.35;font-weight:500}
-.stomp{margin-top:auto;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff,#b9b4aa 55%,#77736b);box-shadow:0 3px 0 rgba(0,0,0,.35)}
-@media (max-width:520px){.pedal{padding:13px 9px 12px;gap:7px}.knobs{gap:8px}.knobs i{width:17px;height:17px}.knobs i::after{height:6px;top:2px;transform-origin:50% 6.5px}.plate{height:56px}.plate .ico{height:34px}.name{font-size:1.15rem}.what{font-size:.76rem}.stomp{width:30px;height:30px}}
-.cf{margin-top:44px;display:flex;flex-direction:column;gap:16px}
-h2{font-family:Shrikhand,serif;font-weight:400;font-size:clamp(1.8rem,6vw,2.6rem);line-height:1.05}
+
+body{font-family:var(--fb);background:var(--bg);color:var(--ink);font-size:1rem;line-height:1.5}
+.top{background:var(--top-bg,var(--bg));color:var(--top-ink,var(--ink));border-bottom:var(--top-bd,1px solid var(--line))}
+.word{font-family:var(--fd);font-weight:var(--wd,800);font-size:1.3rem;letter-spacing:var(--ls-d,0);line-height:1.1}
+.play{width:42px;height:42px;border-radius:var(--r-btn,50%);border:0;background:var(--acc);color:var(--acc-ink)}
+.tempo button{width:34px;height:34px;border-radius:var(--r-btn,50%);border:1px solid var(--tline,var(--line));background:none;font-size:1.15rem}
+.bpmwin{display:flex;align-items:baseline;gap:2px;padding:0 3px}
+.tempo output{font-family:var(--fn,var(--fb));font-weight:700;font-size:1.15rem}
+.unit{font-size:.7rem;color:var(--tmuted,var(--muted))}
+.sig{border:1px solid var(--tline,var(--line));border-radius:var(--r-sm,10px);background:none;font-weight:700;font-size:.85rem;min-height:40px;font-family:var(--fn,var(--fb))}
+.lights i{width:8px;height:8px;border-radius:50%;background:var(--tline,var(--line))}
+.lights i.on{background:var(--acc)}
+.intro{max-width:38rem;margin-bottom:22px}
+.intro h1{font-family:var(--fd);font-weight:var(--wd,800);font-size:clamp(2.1rem,8vw,3.5rem);line-height:1.04;letter-spacing:var(--ls-d,-.02em)}
+.lede{color:var(--muted);margin-top:10px;max-width:34rem}
+.tile{background:var(--surface);border:var(--tile-bd,1px solid var(--line));border-radius:var(--r,18px);padding:16px;gap:8px;color:inherit}
+.plate{color:var(--acc)}
+.ico{height:40px}
+.name{font-family:var(--fd);font-size:1.15rem;font-weight:var(--wd,800);line-height:1.15;overflow-wrap:anywhere}
+.what{font-size:.86rem;color:var(--muted);line-height:1.4}
+.beat{position:absolute;top:14px;right:14px;width:8px;height:8px;border-radius:50%;background:var(--line)}
+.beat.lit{background:var(--acc)}
+.cf{margin-top:48px;display:flex;flex-direction:column;gap:16px}
+.cf-head h2{font-family:var(--fd);font-size:1.6rem;font-weight:var(--wd,800);letter-spacing:var(--ls-d,0);line-height:1.1}
 .cf-sub{color:var(--muted);margin-top:4px}
-.cf-panel{background:#4a3627;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:14px;box-shadow:inset 0 2px 0 rgba(255,255,255,.06),0 4px 0 #241911}
-.kb button.w{background:#fff6e6;color:#5a4636;border-radius:3px 3px 9px 9px;box-shadow:inset 0 -5px 0 #e3cfb0}
-.kb button.b{background:#1f150e;color:#e0cfb6;border-radius:0 0 6px 6px;box-shadow:inset 0 -4px 0 #3a2a1f}
-.kb button[aria-pressed="true"]{background:var(--mari);color:var(--dark);box-shadow:inset 0 -5px 0 rgba(0,0,0,.18)}
+.cf-panel{background:var(--surface);border:var(--tile-bd,1px solid var(--line));border-radius:var(--r,18px);padding:14px;display:flex;flex-direction:column;gap:14px}
+.kb button.w{background:var(--key-w,#fff);color:var(--key-wi,#333);border-radius:0 0 var(--r-key,7px) var(--r-key,7px);box-shadow:inset 0 0 0 1px var(--key-line,var(--line))}
+.kb button.b{background:var(--key-b,#1c1c22);color:var(--key-bi,#eee);border-radius:0 0 5px 5px}
+.kb button[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);box-shadow:none}
 .cf-row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between}
-.types button{min-height:38px;padding:5px 13px;border-radius:999px;border:2px solid #7a6450;background:none;font-weight:700;font-size:.92rem}
-.types button[aria-pressed="true"]{background:var(--mint);border-color:var(--mint);color:var(--dark)}
-.more{color:var(--mari);font-weight:700;text-underline-offset:4px;text-decoration-thickness:2px}
-.ic{width:40px;height:40px;border-radius:50%;border:2px solid #7a6450;background:none;font-size:1.25rem;font-weight:800}
-.ic[aria-pressed="true"]{background:var(--ink);color:var(--dark);border-color:var(--ink)}
-.sym{font-family:Shrikhand,serif;font-size:3.6rem;line-height:1;color:var(--mari)}
-.readout .meta b{font-size:1.25rem}.readout .meta span{color:var(--muted)}
-.cd{background:#fffaf1;color:var(--dark);border-radius:16px;padding:12px 12px 10px;box-shadow:0 5px 0 #1d140e}
+.chips button{border:1px solid var(--line);background:none;border-radius:var(--r-chip,999px);padding:6px 13px;font-size:.9rem;font-weight:600;min-height:38px}
+.chips button[aria-pressed="true"]{background:var(--on-bg,var(--ink));color:var(--on-ink,var(--bg));border-color:var(--on-bg,var(--ink))}
+.more{color:var(--link,var(--acc));font-weight:700;text-underline-offset:4px;text-decoration-thickness:2px}
+.ic{width:40px;height:40px;border-radius:var(--r-btn,50%);border:1px solid var(--line);background:none;font-size:1.2rem;font-weight:800}
+.ic[aria-pressed="true"]{background:var(--on-bg,var(--ink));color:var(--on-ink,var(--bg));border-color:var(--on-bg,var(--ink))}
+.readout .sym{font-family:var(--fd);font-size:3.2rem;font-weight:var(--wd,800);line-height:1}
+.readout .meta b{font-size:1.15rem}
+.readout .meta span{color:var(--muted)}
+.cd{background:var(--cd-bg,var(--surface));color:var(--cd-ink,var(--ink));border:var(--tile-bd,1px solid var(--line));border-radius:var(--r,18px);padding:12px}
 .cd figcaption b{font-size:1rem}
-.dif{font-size:.78rem;font-weight:800;padding:2px 9px;border-radius:999px}
-.dif.easy{background:var(--mint)}.dif.medium{background:var(--mari)}
-.fr{font-weight:700;color:#5a4636}
+.dif{font-size:.76rem;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--dif-bg,var(--line));color:var(--dif-ink,inherit)}
+.dif.easy{background:var(--acc);color:var(--acc-ink)}
+.fr{font-family:var(--fn,var(--fb));color:var(--cd-muted,var(--muted));font-size:.9rem}
 .more-shapes{align-self:flex-start}
-.foot{margin-top:40px;color:var(--muted);font-size:.92rem}
-.top[data-beat] .play{box-shadow:0 0 0 3px #1d140e,0 0 0 5px var(--mari)}
-.top[data-beat="1"] .play{box-shadow:0 0 0 3px #1d140e,0 0 0 5px var(--tom)}
+.foot{margin-top:40px;color:var(--muted);font-size:.9rem}
+:focus-visible{outline:3px solid var(--focus,var(--acc));outline-offset:2px}
+
+:root{--bg:#f7f8fb;--ink:#1d2433;--muted:#5b6475;--surface:#fff;--line:#e2e5ee;--acc:#3b5bfd;--acc-ink:#fff;--fb:Onest,system-ui,sans-serif;--fd:Onest,system-ui,sans-serif;--r:22px;--r-sm:12px;--on-bg:#3b5bfd;--on-ink:#fff;--cd-line:#c9cedb;--cd-nut:#1d2433;--cd-dot:#1d2433;--cd-root:#3b5bfd;--cd-txt:#1d2433;--key-line:#d9dde7}
+.top{background:rgba(247,248,251,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.word{font-weight:800}
+.tempo button,.sig{background:#fff}
+.tile{border:0;padding:18px;gap:10px;box-shadow:0 1px 2px rgba(29,36,51,.05)}
+.plate{width:58px;height:58px;border-radius:18px;background:#fff;display:grid;place-items:center;margin-bottom:4px}
+.ico{height:32px}
+.t1{background:#e7ecff}.t1 .plate{color:#3b5bfd}
+.t2{background:#def5ec}.t2 .plate{color:#128a63}
+.t3{background:#ffe9df}.t3 .plate{color:#d2502a}
+.t4{background:#f1e6ff}.t4 .plate{color:#7b3fd6}
+.beat{top:18px;right:18px;background:rgba(29,36,51,.12)}
+.cf-panel{box-shadow:0 1px 2px rgba(29,36,51,.05);border:0}
+.cd{border:0;box-shadow:0 1px 2px rgba(29,36,51,.05)}
+.readout .sym{color:#3b5bfd}
 </style>
 </head>
+<body>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top" data-fk-metro>
@@ -160,10 +148,10 @@ h2{font-family:Shrikhand,serif;font-weight:400;font-size:clamp(1.8rem,6vw,2.6rem
 <section class="home" aria-labelledby="h-tools">
  <div class="intro"><h1 id="h-tools">Pick a tool and play</h1><p class="lede">Four tools for working out chords, scales and keys. The metronome stays at the top of every page.</p></div>
  <nav class="board" aria-label="Tools">
-  <a class="pedal p-mari" href="../chord-finder.html"><span class="led" aria-hidden="true" data-fk-beatlight="1"></span><span class="knobs" aria-hidden="true"><i></i><i></i><i></i></span><span class="plate"><svg class="ico" viewBox="0 0 70 60" aria-hidden="true"><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="10" y1="8" x2="60" y2="8" stroke-width="4.5"/><line x1="10" y1="20" x2="60" y2="20" opacity=".7"/><line x1="10" y1="32" x2="60" y2="32" opacity=".7"/><line x1="10" y1="44" x2="60" y2="44" opacity=".7"/><g opacity=".7"><line x1="10" y1="8" x2="10" y2="54"/><line x1="20" y1="8" x2="20" y2="54"/><line x1="30" y1="8" x2="30" y2="54"/><line x1="40" y1="8" x2="40" y2="54"/><line x1="50" y1="8" x2="50" y2="54"/><line x1="60" y1="8" x2="60" y2="54"/></g></g><g fill="currentColor"><circle cx="20" cy="38" r="5"/><circle cx="30" cy="26" r="5"/><circle cx="50" cy="14" r="5"/></g></svg></span><b class="name">Chord finder</b><span class="what">Any chord, every way to play it on guitar and piano.</span><span class="stomp" aria-hidden="true"></span></a>
-  <a class="pedal p-mint" href="../scale-finder.html"><span class="led" aria-hidden="true" data-fk-beatlight="2"></span><span class="knobs" aria-hidden="true"><i></i><i></i><i></i></span><span class="plate"><svg class="ico" viewBox="0 0 84 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" opacity=".75"><rect x="4" y="6" width="76" height="48" rx="3"/><line x1="15" y1="6" x2="15" y2="54"/><line x1="26" y1="6" x2="26" y2="54"/><line x1="37" y1="6" x2="37" y2="54"/><line x1="48" y1="6" x2="48" y2="54"/><line x1="59" y1="6" x2="59" y2="54"/><line x1="70" y1="6" x2="70" y2="54"/></g><g fill="currentColor"><rect x="11" y="6" width="7" height="28"/><rect x="22" y="6" width="7" height="28"/><rect x="44" y="6" width="7" height="28"/><rect x="55" y="6" width="7" height="28"/><rect x="66" y="6" width="7" height="28"/><circle cx="9.5" cy="46" r="3.6"/><circle cx="31.5" cy="46" r="3.6"/><circle cx="42.5" cy="46" r="3.6"/><circle cx="64.5" cy="46" r="3.6"/></g></svg></span><b class="name">Scale finder</b><span class="what">Tap the notes you hear. See which scales they fit.</span><span class="stomp" aria-hidden="true"></span></a>
-  <a class="pedal p-tom" href="../transposer.html"><span class="led" aria-hidden="true" data-fk-beatlight="3"></span><span class="knobs" aria-hidden="true"><i></i><i></i><i></i></span><span class="plate"><svg class="ico" viewBox="0 0 84 60" aria-hidden="true"><text class="ico-t" x="10" y="46" font-size="30" fill="currentColor" opacity=".55">G</text><text class="ico-t" x="54" y="30" font-size="30" fill="currentColor">A</text><path d="M32 42l16-14m-11 0h11v11" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="51" width="72" height="5" rx="2.5" fill="currentColor"/></svg></span><b class="name">Transposer &amp; capo</b><span class="what">Move a song to a new key and find the easiest capo.</span><span class="stomp" aria-hidden="true"></span></a>
-  <a class="pedal p-sky" href="../circle-of-fifths.html"><span class="led" aria-hidden="true" data-fk-beatlight="4"></span><span class="knobs" aria-hidden="true"><i></i><i></i><i></i></span><span class="plate"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="2.2" opacity=".75"/><circle cx="32" cy="32" r="13" fill="none" stroke="currentColor" stroke-width="1.8" opacity=".6"/><g fill="currentColor"><circle cx="32" cy="11" r="4.4"/><circle cx="42.5" cy="13.8" r="2.6"/><circle cx="50.2" cy="21.5" r="2.6"/><circle cx="53" cy="32" r="2.6"/><circle cx="50.2" cy="42.5" r="2.6"/><circle cx="42.5" cy="50.2" r="2.6"/><circle cx="32" cy="53" r="2.6"/><circle cx="21.5" cy="50.2" r="2.6"/><circle cx="13.8" cy="42.5" r="2.6"/><circle cx="11" cy="32" r="2.6"/><circle cx="13.8" cy="21.5" r="2.6"/><circle cx="21.5" cy="13.8" r="2.6"/></g></svg></span><b class="name">Circle of fifths</b><span class="what">Keys, their chords and how they connect.</span><span class="stomp" aria-hidden="true"></span></a>
+  <a class="tile t1" href="../chord-finder.html"><span class="beat" aria-hidden="true" data-fk-beatlight="1"></span><span class="plate"><svg class="ico" viewBox="0 0 70 60" aria-hidden="true"><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="10" y1="8" x2="60" y2="8" stroke-width="4.5"/><line x1="10" y1="20" x2="60" y2="20" opacity=".7"/><line x1="10" y1="32" x2="60" y2="32" opacity=".7"/><line x1="10" y1="44" x2="60" y2="44" opacity=".7"/><g opacity=".7"><line x1="10" y1="8" x2="10" y2="54"/><line x1="20" y1="8" x2="20" y2="54"/><line x1="30" y1="8" x2="30" y2="54"/><line x1="40" y1="8" x2="40" y2="54"/><line x1="50" y1="8" x2="50" y2="54"/><line x1="60" y1="8" x2="60" y2="54"/></g></g><g fill="currentColor"><circle cx="20" cy="38" r="5"/><circle cx="30" cy="26" r="5"/><circle cx="50" cy="14" r="5"/></g></svg></span><b class="name">Chord finder</b><span class="what">Any chord, every way to play it on guitar and piano.</span></a>
+  <a class="tile t2" href="../scale-finder.html"><span class="beat" aria-hidden="true" data-fk-beatlight="2"></span><span class="plate"><svg class="ico" viewBox="0 0 84 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" opacity=".75"><rect x="4" y="6" width="76" height="48" rx="3"/><line x1="15" y1="6" x2="15" y2="54"/><line x1="26" y1="6" x2="26" y2="54"/><line x1="37" y1="6" x2="37" y2="54"/><line x1="48" y1="6" x2="48" y2="54"/><line x1="59" y1="6" x2="59" y2="54"/><line x1="70" y1="6" x2="70" y2="54"/></g><g fill="currentColor"><rect x="11" y="6" width="7" height="28"/><rect x="22" y="6" width="7" height="28"/><rect x="44" y="6" width="7" height="28"/><rect x="55" y="6" width="7" height="28"/><rect x="66" y="6" width="7" height="28"/><circle cx="9.5" cy="46" r="3.6"/><circle cx="31.5" cy="46" r="3.6"/><circle cx="42.5" cy="46" r="3.6"/><circle cx="64.5" cy="46" r="3.6"/></g></svg></span><b class="name">Scale finder</b><span class="what">Tap the notes you hear. See which scales they fit.</span></a>
+  <a class="tile t3" href="../transposer.html"><span class="beat" aria-hidden="true" data-fk-beatlight="3"></span><span class="plate"><svg class="ico" viewBox="0 0 84 60" aria-hidden="true"><text class="ico-t" x="10" y="46" font-size="30" fill="currentColor" opacity=".55">G</text><text class="ico-t" x="54" y="30" font-size="30" fill="currentColor">A</text><path d="M32 42l16-14m-11 0h11v11" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="51" width="72" height="5" rx="2.5" fill="currentColor"/></svg></span><b class="name">Transposer &amp; capo</b><span class="what">Move a song to a new key and find the easiest capo.</span></a>
+  <a class="tile t4" href="../circle-of-fifths.html"><span class="beat" aria-hidden="true" data-fk-beatlight="4"></span><span class="plate"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="2.2" opacity=".75"/><circle cx="32" cy="32" r="13" fill="none" stroke="currentColor" stroke-width="1.8" opacity=".6"/><g fill="currentColor"><circle cx="32" cy="11" r="4.4"/><circle cx="42.5" cy="13.8" r="2.6"/><circle cx="50.2" cy="21.5" r="2.6"/><circle cx="53" cy="32" r="2.6"/><circle cx="50.2" cy="42.5" r="2.6"/><circle cx="42.5" cy="50.2" r="2.6"/><circle cx="32" cy="53" r="2.6"/><circle cx="21.5" cy="50.2" r="2.6"/><circle cx="13.8" cy="42.5" r="2.6"/><circle cx="11" cy="32" r="2.6"/><circle cx="13.8" cy="21.5" r="2.6"/><circle cx="21.5" cy="13.8" r="2.6"/></g></svg></span><b class="name">Circle of fifths</b><span class="what">Keys, their chords and how they connect.</span></a>
  </nav>
 </section>
 <section class="cf" aria-labelledby="h-cf">
@@ -176,7 +164,7 @@ h2{font-family:Shrikhand,serif;font-weight:400;font-size:clamp(1.8rem,6vw,2.6rem
  <div class="shapes"><figure class="cd"><figcaption><b>Open D</b><span class="dif easy">Easy</span></figcaption><div class="dg"><svg class="r" viewBox="0 0 140 164" role="img" aria-label="D major, Open D: low E not played, A not played, D open, G fret 2, B fret 3, high e fret 2"><line class="g-fret" x1="34" x2="124" y1="36" y2="36"/><line class="g-fret" x1="34" x2="124" y1="62" y2="62"/><line class="g-fret" x1="34" x2="124" y1="88" y2="88"/><line class="g-fret" x1="34" x2="124" y1="114" y2="114"/><line class="g-fret" x1="34" x2="124" y1="140" y2="140"/><line class="g-str" x1="34" x2="34" y1="36" y2="140" stroke-width="2.10"/><line class="g-str" x1="52" x2="52" y1="36" y2="140" stroke-width="1.88"/><line class="g-str" x1="70" x2="70" y1="36" y2="140" stroke-width="1.66"/><line class="g-str" x1="88" x2="88" y1="36" y2="140" stroke-width="1.44"/><line class="g-str" x1="106" x2="106" y1="36" y2="140" stroke-width="1.22"/><line class="g-str" x1="124" x2="124" y1="36" y2="140" stroke-width="1.00"/><rect class="g-nut" x="32.5" y="30" width="93" height="7" rx="1.5"/><path class="g-mark" d="M29.5 17.5l9 9m0-9l-9 9"/><path class="g-mark" d="M47.5 17.5l9 9m0-9l-9 9"/><circle class="g-oroot" cx="70" cy="22" r="5.2"/><text class="g-txt" x="70" y="158" text-anchor="middle">D</text><circle class="g-dot" cx="88" cy="75" r="8.5"/><text class="g-txt" x="88" y="158" text-anchor="middle">A</text><circle class="g-root" cx="106" cy="101" r="8.5"/><text class="g-txt" x="106" y="158" text-anchor="middle">D</text><circle class="g-dot" cx="124" cy="75" r="8.5"/><text class="g-txt" x="124" y="158" text-anchor="middle">F♯</text></svg><svg class="l" viewBox="0 0 140 164" role="img" aria-label="D major, Open D, left-handed: low E not played, A not played, D open, G fret 2, B fret 3, high e fret 2"><line class="g-fret" x1="34" x2="124" y1="36" y2="36"/><line class="g-fret" x1="34" x2="124" y1="62" y2="62"/><line class="g-fret" x1="34" x2="124" y1="88" y2="88"/><line class="g-fret" x1="34" x2="124" y1="114" y2="114"/><line class="g-fret" x1="34" x2="124" y1="140" y2="140"/><line class="g-str" x1="124" x2="124" y1="36" y2="140" stroke-width="2.10"/><line class="g-str" x1="106" x2="106" y1="36" y2="140" stroke-width="1.88"/><line class="g-str" x1="88" x2="88" y1="36" y2="140" stroke-width="1.66"/><line class="g-str" x1="70" x2="70" y1="36" y2="140" stroke-width="1.44"/><line class="g-str" x1="52" x2="52" y1="36" y2="140" stroke-width="1.22"/><line class="g-str" x1="34" x2="34" y1="36" y2="140" stroke-width="1.00"/><rect class="g-nut" x="32.5" y="30" width="93" height="7" rx="1.5"/><path class="g-mark" d="M119.5 17.5l9 9m0-9l-9 9"/><path class="g-mark" d="M101.5 17.5l9 9m0-9l-9 9"/><circle class="g-oroot" cx="88" cy="22" r="5.2"/><text class="g-txt" x="88" y="158" text-anchor="middle">D</text><circle class="g-dot" cx="70" cy="75" r="8.5"/><text class="g-txt" x="70" y="158" text-anchor="middle">A</text><circle class="g-root" cx="52" cy="101" r="8.5"/><text class="g-txt" x="52" y="158" text-anchor="middle">D</text><circle class="g-dot" cx="34" cy="75" r="8.5"/><text class="g-txt" x="34" y="158" text-anchor="middle">F♯</text></svg></div><p class="fr">x x 0 2 3 2</p></figure><figure class="cd"><figcaption><b>C shape at fret 2</b><span class="dif medium">Medium</span></figcaption><div class="dg"><svg class="r" viewBox="0 0 140 164" role="img" aria-label="D major, C shape at fret 2: low E not played, A fret 5, D fret 4, G fret 2, B fret 3, high e fret 2"><line class="g-fret" x1="34" x2="124" y1="36" y2="36"/><line class="g-fret" x1="34" x2="124" y1="62" y2="62"/><line class="g-fret" x1="34" x2="124" y1="88" y2="88"/><line class="g-fret" x1="34" x2="124" y1="114" y2="114"/><line class="g-fret" x1="34" x2="124" y1="140" y2="140"/><line class="g-str" x1="34" x2="34" y1="36" y2="140" stroke-width="2.10"/><line class="g-str" x1="52" x2="52" y1="36" y2="140" stroke-width="1.88"/><line class="g-str" x1="70" x2="70" y1="36" y2="140" stroke-width="1.66"/><line class="g-str" x1="88" x2="88" y1="36" y2="140" stroke-width="1.44"/><line class="g-str" x1="106" x2="106" y1="36" y2="140" stroke-width="1.22"/><line class="g-str" x1="124" x2="124" y1="36" y2="140" stroke-width="1.00"/><text class="g-lab" x="25" y="53" text-anchor="end">2fr</text><path class="g-mark" d="M29.5 17.5l9 9m0-9l-9 9"/><circle class="g-root" cx="52" cy="127" r="8.5"/><text class="g-txt" x="52" y="158" text-anchor="middle">D</text><circle class="g-dot" cx="70" cy="101" r="8.5"/><text class="g-txt" x="70" y="158" text-anchor="middle">F♯</text><circle class="g-dot" cx="88" cy="49" r="8.5"/><text class="g-txt" x="88" y="158" text-anchor="middle">A</text><circle class="g-root" cx="106" cy="75" r="8.5"/><text class="g-txt" x="106" y="158" text-anchor="middle">D</text><circle class="g-dot" cx="124" cy="49" r="8.5"/><text class="g-txt" x="124" y="158" text-anchor="middle">F♯</text></svg><svg class="l" viewBox="0 0 140 164" role="img" aria-label="D major, C shape at fret 2, left-handed: low E not played, A fret 5, D fret 4, G fret 2, B fret 3, high e fret 2"><line class="g-fret" x1="34" x2="124" y1="36" y2="36"/><line class="g-fret" x1="34" x2="124" y1="62" y2="62"/><line class="g-fret" x1="34" x2="124" y1="88" y2="88"/><line class="g-fret" x1="34" x2="124" y1="114" y2="114"/><line class="g-fret" x1="34" x2="124" y1="140" y2="140"/><line class="g-str" x1="124" x2="124" y1="36" y2="140" stroke-width="2.10"/><line class="g-str" x1="106" x2="106" y1="36" y2="140" stroke-width="1.88"/><line class="g-str" x1="88" x2="88" y1="36" y2="140" stroke-width="1.66"/><line class="g-str" x1="70" x2="70" y1="36" y2="140" stroke-width="1.44"/><line class="g-str" x1="52" x2="52" y1="36" y2="140" stroke-width="1.22"/><line class="g-str" x1="34" x2="34" y1="36" y2="140" stroke-width="1.00"/><text class="g-lab" x="25" y="53" text-anchor="end">2fr</text><path class="g-mark" d="M119.5 17.5l9 9m0-9l-9 9"/><circle class="g-root" cx="106" cy="127" r="8.5"/><text class="g-txt" x="106" y="158" text-anchor="middle">D</text><circle class="g-dot" cx="88" cy="101" r="8.5"/><text class="g-txt" x="88" y="158" text-anchor="middle">F♯</text><circle class="g-dot" cx="70" cy="49" r="8.5"/><text class="g-txt" x="70" y="158" text-anchor="middle">A</text><circle class="g-root" cx="52" cy="75" r="8.5"/><text class="g-txt" x="52" y="158" text-anchor="middle">D</text><circle class="g-dot" cx="34" cy="49" r="8.5"/><text class="g-txt" x="34" y="158" text-anchor="middle">F♯</text></svg></div><p class="fr">x 5 4 2 3 2</p></figure><figure class="cd"><figcaption><b>A shape barre at fret 5</b><span class="dif medium">Medium</span></figcaption><div class="dg"><svg class="r" viewBox="0 0 140 164" role="img" aria-label="D major, A shape barre at fret 5: low E not played, A fret 5, D fret 7, G fret 7, B fret 7, high e fret 5"><line class="g-fret" x1="34" x2="124" y1="36" y2="36"/><line class="g-fret" x1="34" x2="124" y1="62" y2="62"/><line class="g-fret" x1="34" x2="124" y1="88" y2="88"/><line class="g-fret" x1="34" x2="124" y1="114" y2="114"/><line class="g-fret" x1="34" x2="124" y1="140" y2="140"/><line class="g-str" x1="34" x2="34" y1="36" y2="140" stroke-width="2.10"/><line class="g-str" x1="52" x2="52" y1="36" y2="140" stroke-width="1.88"/><line class="g-str" x1="70" x2="70" y1="36" y2="140" stroke-width="1.66"/><line class="g-str" x1="88" x2="88" y1="36" y2="140" stroke-width="1.44"/><line class="g-str" x1="106" x2="106" y1="36" y2="140" stroke-width="1.22"/><line class="g-str" x1="124" x2="124" y1="36" y2="140" stroke-width="1.00"/><text class="g-lab" x="25" y="53" text-anchor="end">5fr</text><rect class="g-dot" x="43.5" y="40.5" width="89" height="17" rx="8.5"/><path class="g-mark" d="M29.5 17.5l9 9m0-9l-9 9"/><circle class="g-root" cx="52" cy="49" r="8.5"/><text class="g-txt" x="52" y="158" text-anchor="middle">D</text><circle class="g-dot" cx="70" cy="101" r="8.5"/><text class="g-txt" x="70" y="158" text-anchor="middle">A</text><circle class="g-root" cx="88" cy="101" r="8.5"/><text class="g-txt" x="88" y="158" text-anchor="middle">D</text><circle class="g-dot" cx="106" cy="101" r="8.5"/><text class="g-txt" x="106" y="158" text-anchor="middle">F♯</text><text class="g-txt" x="124" y="158" text-anchor="middle">A</text></svg><svg class="l" viewBox="0 0 140 164" role="img" aria-label="D major, A shape barre at fret 5, left-handed: low E not played, A fret 5, D fret 7, G fret 7, B fret 7, high e fret 5"><line class="g-fret" x1="34" x2="124" y1="36" y2="36"/><line class="g-fret" x1="34" x2="124" y1="62" y2="62"/><line class="g-fret" x1="34" x2="124" y1="88" y2="88"/><line class="g-fret" x1="34" x2="124" y1="114" y2="114"/><line class="g-fret" x1="34" x2="124" y1="140" y2="140"/><line class="g-str" x1="124" x2="124" y1="36" y2="140" stroke-width="2.10"/><line class="g-str" x1="106" x2="106" y1="36" y2="140" stroke-width="1.88"/><line class="g-str" x1="88" x2="88" y1="36" y2="140" stroke-width="1.66"/><line class="g-str" x1="70" x2="70" y1="36" y2="140" stroke-width="1.44"/><line class="g-str" x1="52" x2="52" y1="36" y2="140" stroke-width="1.22"/><line class="g-str" x1="34" x2="34" y1="36" y2="140" stroke-width="1.00"/><text class="g-lab" x="25" y="53" text-anchor="end">5fr</text><rect class="g-dot" x="25.5" y="40.5" width="89" height="17" rx="8.5"/><path class="g-mark" d="M119.5 17.5l9 9m0-9l-9 9"/><circle class="g-root" cx="106" cy="49" r="8.5"/><text class="g-txt" x="106" y="158" text-anchor="middle">D</text><circle class="g-dot" cx="88" cy="101" r="8.5"/><text class="g-txt" x="88" y="158" text-anchor="middle">A</text><circle class="g-root" cx="70" cy="101" r="8.5"/><text class="g-txt" x="70" y="158" text-anchor="middle">D</text><circle class="g-dot" cx="52" cy="101" r="8.5"/><text class="g-txt" x="52" y="158" text-anchor="middle">F♯</text><text class="g-txt" x="34" y="158" text-anchor="middle">A</text></svg></div><p class="fr">x 5 7 7 7 5</p></figure></div>
  <a class="more more-shapes" href="../chord-finder.html">More shapes</a>
 </section>
-<footer class="foot"><p>Design preview: Boutique. <a href="index.html">Back to all looks</a></p></footer>
+<footer class="foot"><p>Design preview 1: Soft studio. <a href="index.html">Back to all looks</a></p></footer>
 </main>
 <script src="clicks.js"></script>
 <script src="preview.js"></script>
