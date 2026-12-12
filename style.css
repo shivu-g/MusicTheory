@@ -4,13 +4,13 @@
 :root{
   color-scheme:dark;
   /* palette: charcoal, dusty purple, gold */
-  --charcoal:#2B2B2E; --purple:#6B5B7B; --lilac:#b9a6d0; --gold:#F2C14E;
-  --bg:#1f1f22; --card:#2B2B2E; --ink:#f6f1e7; --muted:#b9b2c4; --line:#47424f;
-  --root:#f6f1e7; --root-ink:#2B2B2E;
+  --charcoal:#1c1a14; --purple:#5d5486; --lilac:#b9a6d0; --gold:#f0a83a;
+  --bg:#1c2422; --card:#24302d; --ink:#efe8da; --muted:#a7b1ab; --line:#3a4743;
+  --root:#efe8da; --root-ink:#1c2422;
   --perfect:#6fb8ff; --major:#F2C14E; --minor:#b9a6d0; --tritone:#ff7b8f; --go:#4fd1a5; --ghost:#6f6a7c;
-  --wood:#3a3540; --string:#8d8799; --key-white:#ece6da; --key-black:#17171a;
-  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
-  --body:"Figtree","Segoe UI",system-ui,sans-serif;
+  --wood:#2e2622; --string:#8f9893; --key-white:#ece6da; --key-black:#17171a;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -203,7 +203,7 @@ nav a[aria-current="page"]{border-color:var(--gold);color:var(--gold)}
 /* theme: charcoal / dusty purple / gold */
 body{background:radial-gradient(900px 500px at 85% -10%,rgba(107,91,123,.35),transparent 70%),var(--bg)}
 ::selection{background:var(--gold);color:var(--charcoal)}
-nav{background:rgba(31,31,34,.94)}
+nav{background:rgba(20,27,25,.96)}
 .chap{border-bottom:4px solid var(--gold)}
 
 /* ---- tools ported from ChordLab ---- */
@@ -270,3 +270,28 @@ nav{background:rgba(31,31,34,.94)}
 .gcnt .cell.bt{margin-left:6px}
 .gcnt{gap:3px;min-width:max-content}
 .gmeter{font-weight:600}
+
+/* ---------- practice widgets (learn.js) ---------- */
+.tb{display:block;width:100%;height:auto;touch-action:manipulation}
+.tb .tbt{cursor:pointer}
+.tb .tbt:hover rect,.tb .tbt:focus rect{fill:rgba(240,168,58,.18)}
+.tbsay{margin:.6rem 0 0;font-size:1rem;min-height:1.5em}
+.quiz{margin:1.4rem 0 .4rem;padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;background:rgba(240,168,58,.06)}
+.quiz:empty{display:none}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:.3rem}
+.qhead b{font-family:var(--display);font-size:1.25rem;font-weight:700;letter-spacing:.01em}
+.qhead span{color:var(--muted);font-size:.9rem}
+.qq{font-size:1.05rem;margin:.3rem 0 .7rem}
+.qopts{display:grid;gap:8px}
+.qopts button,.quiz button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;text-align:left;cursor:pointer;min-height:44px}
+.qopts button:hover{border-color:var(--gold)}
+.qopts button.right{background:#24483b;border-color:#5fc39a}
+.qopts button.wrong{background:#4a2a28;border-color:#e0786c}
+.qopts button:disabled{cursor:default;opacity:1}
+.quiz .pbtn{margin:0 0 .7rem;display:inline-block}
+.quiz button.go{background:var(--gold);color:#1c1a14;border-color:var(--gold);font-weight:700;text-align:center;margin-left:4px}
+.qwhy{margin:.7rem 0 0;color:var(--ink)}
+.qwhy:empty{display:none}
+.qnext{margin-top:.6rem}
+.qnext:empty{display:none}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}

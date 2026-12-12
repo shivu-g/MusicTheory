@@ -1,0 +1,63 @@
+/* Learning helpers shared by chapter pages: a tap-to-hear fretboard, quick quizzes and practice drills.
+   Needs common.js (tone, play, $). Everything renders into an element by id, so a chapter only adds markup and one call. */
+(function(){
+const SHARP=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+const DUAL=['C','C♯ / D♭','D','D♯ / E♭','E','F','F♯ / G♭','G','G♯ / A♭','A','A♯ / B♭','B'];
+const STR=[['E',40,'low E (thickest)'],['A',45,'A'],['D',50,'D'],['G',55,'G'],['B',59,'B'],['e',64,'high e (thinnest)']];
+const el=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pluck=m=>{try{tone(m,0,1.4)}catch(e){}};
+
+/* A small fretboard you tap: every spot plays its note and says where you are. */
+function tapBoard(id,frets){const box=el(id);if(!box)return;frets=frets||5;
+ const x0=56,fw=Math.min(92,560/frets),sy=30,y0=20,W=x0+fw*frets+16,H=y0+sy*5+40;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Fretboard, tap any spot to hear it"><rect x="${x0}" y="${y0-12}" width="${fw*frets}" height="${sy*5+24}" rx="4" fill="var(--wood)"/>`;
+ for(let f=0;f<=frets;f++)s+=`<line x1="${x0+f*fw}" y1="${y0-12}" x2="${x0+f*fw}" y2="${y0+sy*5+12}" stroke="${f?'var(--string)':'var(--ink)'}" stroke-width="${f?1.5:6}"/>`+(f?`<text x="${x0+(f-.5)*fw}" y="${H-6}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--muted)">${f}</text>`:'');
+ [3,5].forEach(f=>{if(f<=frets)s+=`<circle cx="${x0+(f-.5)*fw}" cy="${y0+sy*2.5}" r="5" fill="var(--string)" opacity=".5"/>`});
+ for(let i=0;i<6;i++){const st=STR[5-i],y=y0+i*sy;s+=`<line x1="${x0}" y1="${y}" x2="${x0+fw*frets}" y2="${y}" stroke="var(--string)" stroke-width="${1+ (i)*.45}"/>`+
+  `<g class="tb" role="button" tabindex="0" data-s="${5-i}" data-f="0" aria-label="${st[2]} string, open"><circle cx="${x0-26}" cy="${y}" r="13" fill="var(--card)" stroke="var(--line)"/><text x="${x0-26}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${st[0]}</text></g>`;
+  for(let f=1;f<=frets;f++)s+=`<g class="tb" role="button" tabindex="0" data-s="${5-i}" data-f="${f}" aria-label="${st[2]} string, fret ${f}"><rect x="${x0+(f-1)*fw+2}" y="${y-13}" width="${fw-4}" height="26" fill="transparent"/><circle class="tbd" cx="${x0+(f-.5)*fw}" cy="${y}" r="11" fill="transparent"/><text class="tbt" x="${x0+(f-.5)*fw}" y="${y+4.5}" text-anchor="middle" font-size="11" font-weight="700" fill="transparent"></text></g>`}
+ box.innerHTML=s+'</svg><p class="tbsay" aria-live="polite">Tap a string or a fret.</p>';
+ const hit=g=>{const si=+g.dataset.s,f=+g.dataset.f,st=STR[si],m=st[1]+f,n=DUAL[m%12];pluck(m);
+  box.querySelectorAll('.tbd').forEach(c=>c.setAttribute('fill','transparent'));box.querySelectorAll('.tbt').forEach(t=>t.setAttribute('fill','transparent'));
+  const d=g.querySelector('.tbd'),t=g.querySelector('.tbt');if(d){d.setAttribute('fill','var(--gold)');t.textContent=SHARP[m%12];t.setAttribute('fill','#1c1a14')}
+  box.querySelector('.tbsay').innerHTML=`<b>${esc(st[2])} string, ${f?'fret '+f:'played open'}</b> = ${esc(n)}`};
+ box.addEventListener('click',e=>{const g=e.target.closest('.tb');if(g)hit(g)});
+ box.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest('.tb');if(g){e.preventDefault();hit(g)}})}
+
+/* Quick quiz: one question at a time, tap an answer, see why, then move on. */
+function quiz(id,qs){const box=el(id);if(!box||!qs.length)return;let i=0,right=0,done=false;
+ function show(){const q=qs[i];done=false;
+  box.innerHTML=`<div class="qhead"><b>Check yourself</b><span>${i+1} of ${qs.length}</span></div><p class="qq">${q.q}</p>${q.play?`<button type="button" class="pbtn" data-play="${q.play}">▶ Listen</button>`:''}<div class="qopts">${q.o.map((o,k)=>`<button type="button" data-k="${k}">${o}</button>`).join('')}</div><p class="qwhy" aria-live="polite"></p><div class="qnext"></div>`}
+ box.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b&&!done){const q=qs[i],k=+b.dataset.k,ok=k===q.a;done=true;if(ok)right++;
+   box.querySelectorAll('[data-k]').forEach(x=>{const kk=+x.dataset.k;x.disabled=true;if(kk===q.a)x.classList.add('right');else if(kk===k)x.classList.add('wrong')});
+   box.querySelector('.qwhy').innerHTML=(ok?'<b>Right.</b> ':'<b>Not quite.</b> ')+q.why;
+   box.querySelector('.qnext').innerHTML=i<qs.length-1?'<button type="button" class="go" data-nx="1">Next question</button>':`<p><b>${right} of ${qs.length} right.</b> ${right===qs.length?'You have this lesson down.':'Read the part above again, then try once more.'}</p><button type="button" data-nx="0">Start again</button>`;return}
+  const n=e.target.closest('[data-nx]');if(n){if(n.dataset.nx==='1')i++;else{i=0;right=0}show()}});
+ show()}
+
+/* Drills that never run out: a new question each time, with a running score. */
+function drill(id,make,title){const box=el(id);if(!box)return;let score=0,tries=0,cur=null,locked=false;
+ function next(){cur=make();locked=false;
+  box.innerHTML=`<div class="qhead"><b>${esc(title)}</b><span class="dscore">${score} of ${tries}</span></div><p class="qq">${cur.q}</p>${cur.play?`<button type="button" class="pbtn go dplay">▶ Play it again</button>`:''}<div class="qopts">${cur.o.map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join('')}</div><p class="qwhy" aria-live="polite"></p>`;
+  if(cur.play)cur.play()}
+ box.addEventListener('click',e=>{if(e.target.closest('.dplay')){cur.play();return}
+  const b=e.target.closest('[data-k]');if(!b||locked)return;locked=true;const k=+b.dataset.k,ok=k===cur.a;tries++;if(ok)score++;
+  box.querySelectorAll('[data-k]').forEach(x=>{const kk=+x.dataset.k;x.disabled=true;if(kk===cur.a)x.classList.add('right');else if(kk===k)x.classList.add('wrong')});
+  box.querySelector('.dscore').textContent=score+' of '+tries;
+  box.querySelector('.qwhy').innerHTML=(ok?'<b>Right.</b> ':'<b>It was '+esc(cur.o[cur.a])+'.</b> ')+(cur.why||'')+' <button type="button" class="go dnext">Next</button>'});
+ box.addEventListener('click',e=>{if(e.target.closest('.dnext'))next()});
+ box.innerHTML=`<div class="qhead"><b>${esc(title)}</b></div><button type="button" class="go dstart">Start</button>`;
+ box.querySelector('.dstart').onclick=next}
+const pickN=(arr,n,keep)=>{const out=[keep];const pool=arr.filter(x=>x!==keep);while(out.length<n&&pool.length)out.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);return out.sort(()=>Math.random()-.5)};
+
+/* note at a fret on the low E or A string */
+function noteDrill(id){drill(id,()=>{const si=Math.random()<.5?0:1,f=Math.floor(Math.random()*13),m=STR[si][1]+f,ans=DUAL[m%12];
+ const o=pickN(DUAL,4,ans);return{q:`What note is <b>fret ${f}</b> on the <b>${si?'A':'low E'} string</b>?`,o,a:o.indexOf(ans),why:`${si?'A':'E'} plus ${f} half step${f===1?'':'s'} is ${ans}.${f===12?' Fret 12 is always the open note, one octave up.':''}`}},'Name the note')}
+/* hear two notes, name the gap */
+const EAR=[[3,'Minor 3rd','dark and sweet'],[4,'Major 3rd','bright and sweet'],[5,'Perfect 4th','open, leaning forward'],[7,'Perfect 5th','hollow and strong'],[12,'Octave','the same note, higher']];
+function earDrill(id){drill(id,()=>{const pick=EAR[Math.floor(Math.random()*EAR.length)],lo=55+Math.floor(Math.random()*8),names=EAR.map(x=>x[1]);
+ return{q:'Listen to two notes, one after the other. How far apart are they?',o:names,a:names.indexOf(pick[1]),why:`A ${pick[1].toLowerCase()} is ${pick[0]} half steps: ${pick[2]}.`,play:()=>{try{tone(lo,0,.9);tone(lo+pick[0],.75,1.2)}catch(e){}}}},'Hear the interval')}
+
+window.GTLearn={tapBoard,quiz,drill,noteDrill,earDrill};
+})();
