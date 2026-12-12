@@ -217,7 +217,7 @@ function cfRender(){if(!has('cfRoot'))return;const t=CTX[CF.t],names=NAMESETS[CF
  const invNames=['Root position','1st inversion','2nd inversion','3rd inversion'];
  btns('cfInv',low.map((x,i)=>x===0?'Root position':(invNames[i]||'Bass '+ivLab(t,x))+' ('+tn[t.iv.indexOf(x)]+' in bass)'),low.indexOf(CF.b),i=>{CF.b=low[i];CF.sel=null;cfRender()});
  const bassName=CF.b?tn[t.iv.indexOf(CF.b)]:'';
- $('cfSym').textContent=symbol(root,t,bassName);
+ $('cfSym').textContent=symbol(root,t,bassName);if(CF.url!==false)try{history.replaceState(null,'','?chord='+encodeURIComponent($('cfSym').textContent.replace(/♯/g,'#').replace(/♭/g,'b'))+location.hash)}catch(e){}
  $('cfFull').textContent=root+' '+t.long+(CF.b?', '+invNames[low.indexOf(CF.b)].toLowerCase()+' ('+bassName+' in the bass)':'');
  $('cfNotes').textContent='Notes: '+tn.join(' ')+'  ·  Formula: '+t.iv.map(x=>ivLab(t,x)).join(' ');
  // guitar shapes
@@ -253,6 +253,7 @@ function initChords(){if(!has('cfShapes'))return;
   msg.textContent=c.bass>=0&&!CF.b?'That bass note is not in the chord, so it shows the chord in root position.':'';
   if(CTX[CF.t]&&!$('cfType').querySelector('[data-t="'+CF.t+'"]'))$('cfMoreT').setAttribute('aria-expanded','true');
   cfRender();const w=easiest(CF.r,CTX[CF.t].iv,CF.b);if(w)play(BOTH(w.midis))});
+ const qch=new URLSearchParams(location.search).get('chord');if(qch){const c=parseChords(qch.slice(0,20))[0];if(c&&!c.bad){CF.r=c.pc;CF.t=c.t.id;CF.sel=null;if(c.flat)CF.names=2;else if(/#|♯/.test(c.raw))CF.names=1;const bi=c.bass>=0?mod12(c.bass-c.pc):0;CF.b=c.t.iv.some(x=>x<12&&x===bi)?bi:0;if(CTX[CF.t]&&!$('cfType').querySelector('[data-t="'+CF.t+'"]'))$('cfMoreT').setAttribute('aria-expanded','true')}}
  cfRender()}
 function cfRenderNeckOnly(){const keep=CF.sel;const y=window.scrollY;cfRender();CF.sel=keep;window.scrollTo(0,y)}
 
