@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick a look · Fret &amp; Key</title>
+<meta name="robots" content="noindex">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f5f5f4;color:#1f1f1f;line-height:1.5}
+main{max-width:1060px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.15;margin:0 0 8px}
+h2{font-size:1.25rem;margin:0}
+p{margin:0}
+.lead{color:#4a4a4a;max-width:40rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+a{color:#1a56c4}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1a56c4;outline-offset:2px}
+.opts{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:16px}
+@media (min-width:720px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1020px){.opts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.opt{background:#fff;border:1px solid #dcdcda;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.thumb{width:195px;height:360px;overflow:hidden;border-radius:10px;border:1px solid #cfcfcc;align-self:center;background:#e9e9e7;flex:none}
+.thumb iframe{width:390px;height:720px;border:0;transform:scale(.5);transform-origin:0 0;pointer-events:none;display:block}
+.info{display:flex;flex-direction:column;gap:8px}
+.fonts{font-size:.92rem;color:#444}
+.k{color:#6a6a6a}
+.sw{list-style:none;margin:2px 0 0;padding:0;display:flex;gap:6px;flex-wrap:wrap}
+.sw li{width:30px;height:30px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.open{font-weight:700;align-self:flex-start;padding:4px 0}
+.clicks{margin-top:44px}
+.clicks .lead{margin-top:4px}
+.crow{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px;max-width:720px}
+.cr{background:#fff;border:1px solid #dcdcda;border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.cr.on{border-color:#1a56c4;box-shadow:inset 0 0 0 1px #1a56c4}
+.cr h3{margin:0;font-size:1.05rem}
+.cr p{color:#4a4a4a;font-size:.93rem;grid-column:1/-1}
+.ctl{display:flex;gap:10px;align-items:center;grid-row:1;grid-column:2}
+.cr button{font:inherit;font-weight:700;min-height:40px;min-width:72px;padding:6px 14px;border-radius:8px;border:1px solid #1a56c4;background:#1a56c4;color:#fff;cursor:pointer}
+.cr button.busy{background:#fff;color:#1a56c4}
+.cr label{display:flex;align-items:center;gap:6px;font-weight:600;cursor:pointer;min-height:40px}
+.cr input{width:20px;height:20px;accent-color:#1a56c4;margin:0}
+.note{margin-top:12px;font-size:.9rem;color:#555}
+@media (max-width:420px){.cr{grid-template-columns:1fr}.ctl{grid-row:auto;grid-column:1}}
+</style>
+</head>
+<body>
+<main>
+<h1>The first ten looks</h1>
+<p class="lead">Ten new directions for the redesign, no pedals this time. Each preview shows the header with the metronome, the four tools and a slice of the chord finder. Open a few, try them on your phone, then tell me which number you like, or which parts of two you want mixed. You picked look 6, so the newest choices are its <a href="index.html">five variations</a>.</p>
+<ul class="opts">
+<li class="opt">
+  <div class="thumb"><iframe src="option-1.html" title="Small preview of look 1, Soft studio" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></div>
+  <div class="info">
+   <h2>1. Soft studio</h2>
+   <p>Light and calm like a modern product app: white space, rounded tiles, each tool in its own pastel with a matching coloured icon.</p>
+   <p class="fonts"><span class="k">Fonts:</span> Onest for everything</p>
+   <p class="fonts"><span class="k">Tools shown as:</span> pastel tiles</p>
+   <ul class="sw" aria-label="Colours"><li style="background:#f7f8fb" title="#f7f8fb"><span class="vh">#f7f8fb</span></li><li style="background:#1d2433" title="#1d2433"><span class="vh">#1d2433</span></li><li style="background:#3b5bfd" title="#3b5bfd"><span class="vh">#3b5bfd</span></li><li style="background:#e7ecff" title="#e7ecff"><span class="vh">#e7ecff</span></li><li style="background:#def5ec" title="#def5ec"><span class="vh">#def5ec</span></li><li style="background:#ffe9df" title="#ffe9df"><span class="vh">#ffe9df</span></li></ul>
+   <a class="open" href="option-1.html">Open full preview</a>
+  </div>
+ </li>
+<li class="opt">
+  <div class="thumb"><iframe src="option-2.html" title="Small preview of look 2, Swiss grid" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></div>
+  <div class="info">
+   <h2>2. Swiss grid</h2>
+   <p>Black and white with one red, huge heavy type, square corners and the tools set in a strict grid divided by black rules.</p>
+   <p class="fonts"><span class="k">Fonts:</span> Archivo, black weight for headings and regular for reading</p>
+   <p class="fonts"><span class="k">Tools shown as:</span> a ruled grid</p>
+   <ul class="sw" aria-label="Colours"><li style="background:#ffffff" title="#ffffff"><span class="vh">#ffffff</span></li><li style="background:#000000" title="#000000"><span class="vh">#000000</span></li><li style="background:#e4002b" title="#e4002b"><span class="vh">#e4002b</span></li><li style="background:#f2f2f2" title="#f2f2f2"><span class="vh">#f2f2f2</span></li></ul>
+   <a class="open" href="option-2.html">Open full preview</a>
+  </div>
+ </li>
+<li class="opt">
+  <div class="thumb"><iframe src="option-3.html" title="Small preview of look 3, Night bento" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></div>
+  <div class="info">
+   <h2>3. Night bento</h2>
+   <p>A dark app look with a bento layout: chord finder gets the big tile, glowing violet and teal icons, soft rounded panels.</p>
+   <p class="fonts"><span class="k">Fonts:</span> Sora for everything</p>
+   <p class="fonts"><span class="k">Tools shown as:</span> a bento grid with one big tile</p>
+   <ul class="sw" aria-label="Colours"><li style="background:#0d0f1c" title="#0d0f1c"><span class="vh">#0d0f1c</span></li><li style="background:#161a2e" title="#161a2e"><span class="vh">#161a2e</span></li><li style="background:#8b7bff" title="#8b7bff"><span class="vh">#8b7bff</span></li><li style="background:#3ee0c5" title="#3ee0c5"><span class="vh">#3ee0c5</span></li><li style="background:#eef0ff" title="#eef0ff"><span class="vh">#eef0ff</span></li></ul>
+   <a class="open" href="option-3.html">Open full preview</a>
+  </div>
+ </li>
+<li class="opt">
+  <div class="thumb"><iframe src="option-4.html" title="Small preview of look 4, Aurora glass" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></div>
+  <div class="info">
+   <h2>4. Aurora glass</h2>
+   <p>Frosted glass panels floating on a soft peach, sky and lilac glow. Airy, bright and a little dreamy.</p>
+   <p class="fonts"><span class="k">Fonts:</span> Urbanist for everything</p>
+   <p class="fonts"><span class="k">Tools shown as:</span> frosted glass cards</p>
+   <ul class="sw" aria-label="Colours"><li style="background:#ffc2b3" title="#ffc2b3"><span class="vh">#ffc2b3</span></li><li style="background:#a8c8ff" title="#a8c8ff"><span class="vh">#a8c8ff</span></li><li style="background:#cdb2ff" title="#cdb2ff"><span class="vh">#cdb2ff</span></li><li style="background:#fff2c2" title="#fff2c2"><span class="vh">#fff2c2</span></li><li style="background:#241c3d" title="#241c3d"><span class="vh">#241c3d</span></li><li style="background:#6a3df0" title="#6a3df0"><span class="vh">#6a3df0</span></li></ul>
+   <a class="open" href="option-4.html">Open full preview</a>
+  </div>
+ </li>
+<li class="opt">
+  <div class="thumb"><iframe src="option-5.html" title="Small preview of look 5, Loud blocks" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></div>
+  <div class="info">
+   <h2>5. Loud blocks</h2>
+   <p>Neo-brutalist: bright yellow page, thick black outlines, hard offset shadows and typewriter text. Buttons press down when tapped.</p>
+   <p class="fonts"><span class="k">Fonts:</span> Archivo Black for headings, IBM Plex Mono for reading</p>
+   <p class="fonts"><span class="k">Tools shown as:</span> outlined blocks with hard shadows</p>
+   <ul class="sw" aria-label="Colours"><li style="background:#fff36b" title="#fff36b"><span class="vh">#fff36b</span></li><li style="background:#000000" title="#000000"><span class="vh">#000000</span></li><li style="background:#ff90e8" title="#ff90e8"><span class="vh">#ff90e8</span></li><li style="background:#7fdcff" title="#7fdcff"><span class="vh">#7fdcff</span></li><li style="background:#b8f36b" title="#b8f36b"><span class="vh">#b8f36b</span></li><li style="background:#ffffff" title="#ffffff"><span class="vh">#ffffff</span></li></ul>
+   <a class="open" href="option-5.html">Open full preview</a>
+  </div>
+ </li>
+<li class="opt">
+  <div class="thumb"><iframe src="option-6.html" title="Small preview of look 6, Quiet editorial" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></div>
+  <div class="info">
+   <h2>6. Quiet editorial</h2>
+   <p>Like a well-made music magazine: pale sage paper, large elegant serif type, the tools as a calm list, and plum for anything you tap.</p>
+   <p class="fonts"><span class="k">Fonts:</span> Newsreader for headings, Schibsted Grotesk for reading</p>
+   <p class="fonts"><span class="k">Tools shown as:</span> a list of rows</p>
+   <ul class="sw" aria-label="Colours"><li style="background:#e8ede5" title="#e8ede5"><span class="vh">#e8ede5</span></li><li style="background:#1b2420" title="#1b2420"><span class="vh">#1b2420</span></li><li style="background:#7a1f4b" title="#7a1f4b"><span class="vh">#7a1f4b</span></li><li style="background:#f6f8f4" title="#f6f8f4"><span class="vh">#f6f8f4</span></li><li style="background:#b7c1b9" title="#b7c1b9"><span class="vh">#b7c1b9</span></li></ul>
+   <a class="open" href="option-6.html">Open full preview</a>
+  </div>
+ </li>
+<li class="opt">
+  <div class="thumb"><iframe src="option-7.html" title="Small preview of look 7, Colour blocks" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></div>
+  <div class="info">
+   <h2>7. Colour blocks</h2>
+   <p>Playful and bold: each tool is a big solid block of tomato, cobalt, sunflower or green, with chunky friendly type.</p>
+   <p class="fonts"><span class="k">Fonts:</span> Bricolage Grotesque for everything</p>
+   <p class="fonts"><span class="k">Tools shown as:</span> solid colour blocks</p>
+   <ul class="sw" aria-label="Colours"><li style="background:#fafafa" title="#fafafa"><span class="vh">#fafafa</span></li><li style="background:#141414" title="#141414"><span class="vh">#141414</span></li><li style="background:#ff5a36" title="#ff5a36"><span class="vh">#ff5a36</span></li><li style="background:#1e5bff" title="#1e5bff"><span class="vh">#1e5bff</span></li><li style="background:#ffc21a" title="#ffc21a"><span class="vh">#ffc21a</span></li><li style="background:#0fae6e" title="#0fae6e"><span class="vh">#0fae6e</span></li></ul>
+   <a class="open" href="option-7.html">Open full preview</a>
+  </div>
+ </li>
+<li class="opt">
+  <div class="thumb"><iframe src="option-8.html" title="Small preview of look 8, Amber display" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></div>
+  <div class="info">
+   <h2>8. Amber display</h2>
+   <p>A dark screen look with glowing amber readouts and pixel lettering, like a modern synth display, with cyan for chord roots.</p>
+   <p class="fonts"><span class="k">Fonts:</span> Pixelify Sans for names, VT323 for numbers, Atkinson Hyperlegible for reading</p>
+   <p class="fonts"><span class="k">Tools shown as:</span> dark screens with amber outlines</p>
+   <ul class="sw" aria-label="Colours"><li style="background:#17181a" title="#17181a"><span class="vh">#17181a</span></li><li style="background:#202125" title="#202125"><span class="vh">#202125</span></li><li style="background:#ffb000" title="#ffb000"><span class="vh">#ffb000</span></li><li style="background:#5ad1ff" title="#5ad1ff"><span class="vh">#5ad1ff</span></li><li style="background:#f1e9da" title="#f1e9da"><span class="vh">#f1e9da</span></li></ul>
+   <a class="open" href="option-8.html">Open full preview</a>
+  </div>
+ </li>
+<li class="opt">
+  <div class="thumb"><iframe src="option-9.html" title="Small preview of look 9, Sunset poster" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></div>
+  <div class="info">
+   <h2>9. Sunset poster</h2>
+   <p>Gig-poster energy: deep plum page, wide expressive type filled with an orange-to-pink glow, tools as tall cards you swipe through.</p>
+   <p class="fonts"><span class="k">Fonts:</span> Syne for headings, Inter Tight for reading</p>
+   <p class="fonts"><span class="k">Tools shown as:</span> tall swipeable cards</p>
+   <ul class="sw" aria-label="Colours"><li style="background:#2a0f22" title="#2a0f22"><span class="vh">#2a0f22</span></li><li style="background:#3b1830" title="#3b1830"><span class="vh">#3b1830</span></li><li style="background:#ff7a3d" title="#ff7a3d"><span class="vh">#ff7a3d</span></li><li style="background:#ff3d8b" title="#ff3d8b"><span class="vh">#ff3d8b</span></li><li style="background:#fff4ec" title="#fff4ec"><span class="vh">#fff4ec</span></li></ul>
+   <a class="open" href="option-9.html">Open full preview</a>
+  </div>
+ </li>
+<li class="opt">
+  <div class="thumb"><iframe src="option-10.html" title="Small preview of look 10, Sketchbook" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></div>
+  <div class="info">
+   <h2>10. Sketchbook</h2>
+   <p>A friendly practice notebook: graph-paper page, handwritten headings, tools as sticky notes and highlighter marks for what you pick.</p>
+   <p class="fonts"><span class="k">Fonts:</span> Patrick Hand for headings, Nunito for reading</p>
+   <p class="fonts"><span class="k">Tools shown as:</span> sticky notes</p>
+   <ul class="sw" aria-label="Colours"><li style="background:#fcfcf7" title="#fcfcf7"><span class="vh">#fcfcf7</span></li><li style="background:#2b2f3a" title="#2b2f3a"><span class="vh">#2b2f3a</span></li><li style="background:#ffe14d" title="#ffe14d"><span class="vh">#ffe14d</span></li><li style="background:#fff3a3" title="#fff3a3"><span class="vh">#fff3a3</span></li><li style="background:#c8eeff" title="#c8eeff"><span class="vh">#c8eeff</span></li><li style="background:#ffd3e4" title="#ffd3e4"><span class="vh">#ffd3e4</span></li></ul>
+   <a class="open" href="option-10.html">Open full preview</a>
+  </div>
+ </li>
+</ul>
+<section class="clicks" aria-labelledby="h-click">
+<h2 id="h-click">Pick a metronome click</h2>
+<p class="lead">Play plays one bar of 4/4 at 100 bpm, louder on beat 1. The one you choose is used by every preview on this device.</p>
+<ul class="crow" id="clicks"></ul>
+<p class="note">No sound on an iPhone? Turn off silent mode and turn the volume up.</p>
+</section>
+</main>
+<script src="clicks.js"></script>
+<script>
+(function(){
+var list=document.getElementById('clicks'),ctx=null;
+function ac(){if(!ctx){var C=window.AudioContext||window.webkitAudioContext;ctx=new C();
+  try{var s=ctx.createBufferSource();s.buffer=ctx.createBuffer(1,1,22050);s.connect(ctx.destination);s.start(0)}catch(e){}}
+  if(ctx.state!=='running'){try{var p=ctx.resume();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+  return ctx}
+document.addEventListener('pointerdown',function f(){ac();document.removeEventListener('pointerdown',f,true)},true);
+var cur=FKClick.get();
+list.innerHTML=FKClick.sounds.map(function(s){
+  return '<li class="cr'+(s.id===cur?' on':'')+'" data-id="'+s.id+'"><h3 id="cn-'+s.id+'">'+s.name+'</h3>'+
+  '<div class="ctl"><button type="button" class="pl" aria-describedby="cn-'+s.id+'">Play</button>'+
+  '<label><input type="radio" name="fk-click" value="'+s.id+'"'+(s.id===cur?' checked':'')+' aria-describedby="cn-'+s.id+'">Use this</label></div>'+
+  '<p>'+s.note+'</p></li>'}).join('');
+list.addEventListener('click',function(e){var b=e.target.closest('button.pl');if(!b)return;
+  var id=b.closest('li').getAttribute('data-id'),c=ac(),play=function(){var t=c.currentTime+0.06,i;
+    for(i=0;i<4;i++)FKClick.play(id,i===0,t+i*0.6,c);
+    b.classList.add('busy');b.textContent='Playing';setTimeout(function(){b.classList.remove('busy');b.textContent='Play'},2600)};
+  if(c.state==='running')play();else c.resume().then(play,play)});
+list.addEventListener('change',function(e){if(e.target.name!=='fk-click')return;FKClick.set(e.target.value);
+  Array.prototype.forEach.call(list.children,function(li){li.classList.toggle('on',li.getAttribute('data-id')===e.target.value)})});
+})();
+</script>
+</body>
+</html>
