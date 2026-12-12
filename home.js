@@ -410,6 +410,7 @@ const SHARPS=['F♯','C♯','G♯','D♯','A♯','E♯','B♯'],FLATS=['B♭','E
 const MAJQ=['M','m','m','M','M','m','°'],MAJR=['I','ii','iii','IV','V','vi','vii°'],MINQ=['m','°','M','m','m','M','M'],MINR_=['i','ii°','III','iv','v','VI','VII'];
 const MAJS=[0,2,4,5,7,9,11],MINS=[0,2,3,5,7,8,10];
 let key={i:0,minor:false};
+const asc=t=>t.replace(/♯/g,'#').replace(/♭/g,'b');{const qk=new URLSearchParams(location.search).get('key');if(qk&&qk.length<5){const mi=/m$/.test(qk),nm=mi?qk.slice(0,-1):qk,i=(mi?MINR.map(asc):RING.map(r=>asc(r[0]))).findIndex(x=>x.toLowerCase()===nm.toLowerCase());if(i>=0)key={i,minor:mi}}}
 const tonicName=()=>key.minor?MINR[key.i]:RING[key.i][0];
 const tonicPc=()=>key.minor?mod12(RING[key.i][1]+9):RING[key.i][1];
 function chords(){const root=tonicName(),sc=key.minor?MINS:MAJS,q=key.minor?MINQ:MAJQ,r=key.minor?MINR_:MAJR;
@@ -417,7 +418,7 @@ function chords(){const root=tonicName(),sc=key.minor?MINS:MAJS,q=key.minor?MINQ
   return{name:nm+(qq==='m'?'m':qq==='°'?'°':''),q:qq,rn:r[d],pc:mod12(tonicPc()+s),notes:iv.map((x,k)=>spell(nm,k*2,x)).join(' '),midi:iv.map(x=>b+x)}})}
 function sig(){const maj=key.minor?mod12(tonicPc()+3):tonicPc(),i=RING.findIndex(r=>r[1]===maj);
  if(i===0)return'no sharps or flats';if(i<6)return i+' sharp'+(i>1?'s':'')+' ('+SHARPS.slice(0,i).join(', ')+')';if(i===6)return'6 sharps (F♯, C♯, G♯, D♯, A♯, E♯) or 6 flats (B♭, E♭, A♭, D♭, G♭, C♭)';const f=12-i;return f+' flat'+(f>1?'s':'')+' ('+FLATS.slice(0,f).join(', ')+')'}
-function render(){
+function render(){try{history.replaceState(null,'','?key='+encodeURIComponent(asc(tonicName())+(key.minor?'m':''))+location.hash)}catch(e){}
  const ch=chords(),M=new Set(),m=new Set(),D=new Set();ch.forEach(c=>{(c.q==='M'?M:c.q==='m'?m:D).add(c.pc)});
  const S=400,cx=S/2,cy=S/2,R1=S/2-30,R2=R1-70;let s='<svg viewBox="0 0 '+S+' '+S+'" role="group" aria-label="Circle of fifths">';
  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R1+27)+'" fill="none" stroke="var(--line)"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(R2-27)+'" fill="none" stroke="var(--line)"/>';
