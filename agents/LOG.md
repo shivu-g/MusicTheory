@@ -50,3 +50,10 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Capo helper: chord names in each capo row are now spelled in that row's key (capo 4 from C reads A♭ E♭ Fm D♭, not A♭ E♭ Fm C♯). F♯ major spells with sharps to match the key buttons.
 - Scale finder: scale names in sentence case; when the picked notes are exactly a chord it says so ("These notes make C6 (major 6th) or Am7 (minor 7th).").
 - Circle of fifths: the diminished chord of the key now reads B° on the wheel (was labelled Bm while coloured as diminished).
+
+## 2026-12-12 cycle H
+- Checked live at phone width: B° on the wheel, capo rows spelled per key, scale finder chord line, chapter 13 ii – V – I drill (right and wrong answers both explain).
+- Chapter top bar: Prev/Next really hidden on phones now (the inline style needed !important).
+- Transposer: an alternate shape at the same difficulty is called "Another way to play it", not "Easier shape".
+- Chord finder: easiest shapes first inside each group, so the first highlighted shape is the easiest.
+- Metronome: speed trainer in the ••• settings (off, +2 or +5 bpm every 4 bars), off again on each page load.
