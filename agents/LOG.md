@@ -106,3 +106,8 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Transposer: "another way" only when it is a different position or open vs closed; capo shows only the ★ fret(s) plus a "Try another fret" drop-down.
 - Circle of fifths: chords in key as one row at the top.
 - Versions now: home.js 35, home.css 25, style.css 10.
+
+## Dec 12, ten modern looks
+- Shivu dropped the pedal idea and asked for 10 different modern designs to compare first.
+- design/ now holds option-1..10.html (Soft studio, Swiss grid, Night bento, Aurora glass, Loud blocks, Quiet editorial, Colour blocks, Amber display, Sunset poster, Sketchbook), each showing the header metronome, the 4 tool tiles and a chord finder slice. design/index.html lists them with thumbnails and keeps the metronome click picker.
+- Nothing rolled out site-wide; waiting for his pick.
