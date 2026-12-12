@@ -311,7 +311,7 @@ body[data-page=ch7],body[data-page=ch8],body[data-page=ch9]{--stage:#ea6a5c}
 body[data-page=ch10],body[data-page=ch11],body[data-page=ch12],body[data-page=ch13]{--stage:#a592e3}
 .needs{margin:10px 2px 0;color:var(--muted);font-size:.95rem}
 .needs a{color:var(--ink)}
-.trytool{margin:6px 2px 0;color:var(--muted);font-size:.95rem}
+.trytool{margin:-26px 2px 0;color:var(--muted);font-size:.95rem}
 .trytool a{color:var(--ink);font-weight:600}
 /* small screens: keep the top bar to two rows; Prev and Next are also at the foot of each chapter */
 @media (max-width:560px){nav>span:last-child:not(.metro){display:none!important}nav{padding:8px 0;row-gap:6px}nav a{padding:4px 12px}}
