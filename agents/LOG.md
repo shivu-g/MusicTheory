@@ -57,3 +57,9 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Transposer: an alternate shape at the same difficulty is called "Another way to play it", not "Easier shape".
 - Chord finder: easiest shapes first inside each group, so the first highlighted shape is the easiest.
 - Metronome: speed trainer in the ••• settings (off, +2 or +5 bpm every 4 bars), off again on each page load.
+
+## Cycle I (Dec 12, ~01:40 UTC)
+- Transposer: "As numbers in the key" line (I – V – vi – IV). Checked live.
+- Chapter 3: link to try a song's numbers in the transposer.
+- Chord finder: "Or type it" box (F#m7, Bb, D/F#). Checked live: F#m7, D/F# (1st inversion) and a bad name all behave.
+- Chord finder: among shapes of the same difficulty, fuller voicings (fewer muted strings) come first.
