@@ -45,7 +45,7 @@ function homeChecks(name) {
   if (bar.querySelector('nav')) out.push('top bar still has the row of page links');
   if (name !== 'index' && !document.querySelector('main a[href="index.html"]')) out.push('tool page has no way back home');
   if (name === 'index') {
-    const cards = [...document.querySelectorAll('main .toolcard')].map(a => a.getAttribute('href')).join(',');
+    const cards = [...document.querySelectorAll('main .pedal, main .book, main .drawer')].map(a => a.getAttribute('href')).join(',');
     if (cards !== 'chord-finder.html,scale-finder.html,transposer.html,circle-of-fifths.html,learning.html,tools.html') out.push('home blocks are wrong: ' + cards);
     if (document.querySelector('main section')) out.push('home page still holds a full tool');
     return out;
@@ -57,8 +57,8 @@ function homeChecks(name) {
       .forEach(([pc, id, fr, b]) => { if (!has(pc, id, fr, b)) out.push('chord finder misses shape ' + fr + ' for ' + pc + id); });
     if (H.easiest(0, H.CTX.maj.iv, 0) && H.fretStr(H.easiest(0, H.CTX.maj.iv, 0)) !== 'x 3 2 0 1 0') out.push('easiest C is not x32010');
     for (let r = 0; r < 12; r++) H.CT.forEach(c => { if (!H.fingerings(r, c[4], 0).length) out.push('no guitar shape for ' + r + c[0]); });
-    if ($('cfRoot').children.length !== 12) out.push('chord finder does not show 12 roots');
-    if ($('cfType').children.length < 20) out.push('chord finder shows too few chord types');
+    if ($('cfRoot').querySelectorAll('[data-pc]').length !== 12) out.push('chord finder does not show 12 roots');
+    if ($('cfType').children.length + ($('cfTypeMore') ? $('cfTypeMore').children.length : 0) < 20) out.push('chord finder shows too few chord types');
     if (!document.querySelector('#cfShapes .shcard svg')) out.push('chord finder shows no shapes');
     if (!$('cfPiano').querySelector('svg')) out.push('chord finder has no piano');
   }

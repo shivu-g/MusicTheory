@@ -6,53 +6,59 @@
 <title>Guitar Theory Maps · Tools</title>
 <meta name="description" content="Music tools for guitar and piano: metronome with time signatures, chord finder with open, barre and closed shapes, scale finder, chord transposer and capo helper, circle of fifths, plus the full theory course.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="home.css?v=10">
-<meta name="theme-color" content="#1f1f22">
+<link rel="stylesheet" href="home.css?v=11">
+<meta name="theme-color" content="#1c2422">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
-<body data-home="1">
+<body data-home="1" data-acc="home">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="topbar" id="top">
   <div class="tb-in">
-    <a class="brand" href="index.html">Guitar Theory <i>Maps</i></a>
+    <a class="brand" href="index.html" aria-label="Guitar Theory Maps, all tools"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12.5h26M3 19.5h26" stroke="currentColor" stroke-width="1.2" opacity=".6"/><path d="M11.5 6v20M20.5 6v20" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="3.2" fill="var(--acc)"/></svg><span class="brand-word">Guitar Theory Maps</span></a>
     <div class="metro2" role="group" aria-label="Metronome">
       <button type="button" class="mplay" id="mPlay" aria-pressed="false" aria-label="Start the metronome">▶</button>
       <div class="mbpm">
-        <button type="button" id="mDn5" aria-label="5 bpm slower">−5</button><button type="button" id="mDn" aria-label="1 bpm slower">−</button>
-        <input type="number" id="mBpm" min="30" max="260" inputmode="numeric" aria-label="Tempo in beats per minute">
-        <button type="button" id="mUp" aria-label="1 bpm faster">+</button><button type="button" id="mUp5" aria-label="5 bpm faster">+5</button>
-        <span class="munit" id="mUnit">bpm</span>
+        <button type="button" id="mDn" aria-label="1 bpm slower">−</button>
+        <label class="mbpmnum"><input type="number" id="mBpm" min="30" max="260" inputmode="numeric" aria-label="Tempo in beats per minute"><span class="munit" id="mUnit">bpm</span></label>
+        <button type="button" id="mUp" aria-label="1 bpm faster">+</button>
       </div>
-      <input type="range" id="mSlide" min="30" max="260" aria-label="Tempo slider">
-      <span class="lab">Time</span><div class="msig" id="mSig" role="group" aria-label="Time signature"><div class="msrow"><button type="button" id="mTopDn" aria-label="Fewer beats in a bar">−</button><b id="mTop" title="Beats in a bar">4</b><button type="button" id="mTopUp" aria-label="More beats in a bar">+</button></div><div class="msrow"><button type="button" id="mBotDn" aria-label="Longer note gets the beat">−</button><b id="mBot" title="The note that gets the beat">4</b><button type="button" id="mBotUp" aria-label="Shorter note gets the beat">+</button></div></div>
-      <span class="lab">Clicks</span><select id="mSub" aria-label="Clicks per beat"></select>
-      <button type="button" id="mAcc" aria-pressed="true" title="Louder click on beat 1 and on each group">Accent</button>
-      <button type="button" id="mTap" title="Tap this button in time to set the tempo">Tap</button>
+      <div class="msig" id="mSig" role="group" aria-label="Time signature"><div class="msrow"><button type="button" id="mTopDn" aria-label="Fewer beats in a bar">−</button><b id="mTop" title="Beats in a bar">4</b><button type="button" id="mTopUp" aria-label="More beats in a bar">+</button></div><div class="msrow"><button type="button" id="mBotDn" aria-label="Longer note gets the beat">−</button><b id="mBot" title="The note that gets the beat">4</b><button type="button" id="mBotUp" aria-label="Shorter note gets the beat">+</button></div></div>
       <span class="mdots" id="mDots" aria-hidden="true"></span><span class="mcount" id="mCount" aria-live="off"></span>
+      <button type="button" class="mmore" id="mMore" aria-expanded="false" aria-controls="mExtra" aria-label="More metronome settings"><span aria-hidden="true">•••</span></button>
+      <div class="mextra" id="mExtra">
+        <span class="mstep"><button type="button" id="mDn5" aria-label="5 bpm slower">−5</button><button type="button" id="mUp5" aria-label="5 bpm faster">+5</button></span>
+        <input type="range" id="mSlide" min="30" max="260" aria-label="Tempo slider">
+        <span class="mtempo" id="mTempoName"></span>
+        <label class="mlab">Clicks <select id="mSub" aria-label="Clicks per beat"></select></label>
+        <button type="button" id="mAcc" aria-pressed="true" title="Louder click on beat 1 and on each group">Accent</button>
+        <button type="button" id="mTap" title="Tap this button in time to set the tempo">Tap tempo</button>
+      </div>
     </div>
   </div>
 </header>
 
 <main id="main">
-<div class="hero">
-  <h1>Tools for <i>playing</i>, theory when you want it</h1>
-  <p>Pick a tool. The metronome above stays at the top of every tool page, so you can keep time while you work. Press ▶ or the space bar to start it.</p>
+<div class="board-head">
+  <h1>Pick a tool and play</h1>
+  <p>Four tools for working out chords, scales and keys. The metronome stays at the top of every page: press ▶ or the space bar.</p>
 </div>
-<div class="toolgrid">
-  <a class="toolcard" href="chord-finder.html"><span class="tcart"><svg viewBox="0 0 120 90" aria-hidden="true"><g stroke="currentColor" stroke-opacity=".45" stroke-width="1.5"><line x1="25" y1="14" x2="95" y2="14" stroke-width="4" stroke-opacity=".8"/><line x1="25" y1="30" x2="95" y2="30"/><line x1="25" y1="46" x2="95" y2="46"/><line x1="25" y1="62" x2="95" y2="62"/><line x1="25" y1="78" x2="95" y2="78"/><line x1="25" y1="14" x2="25" y2="78"/><line x1="39" y1="14" x2="39" y2="78"/><line x1="53" y1="14" x2="53" y2="78"/><line x1="67" y1="14" x2="67" y2="78"/><line x1="81" y1="14" x2="81" y2="78"/><line x1="95" y1="14" x2="95" y2="78"/></g><circle cx="39" cy="70" r="6" fill="var(--root)"/><circle cx="53" cy="54" r="6" fill="var(--major)"/><circle cx="81" cy="22" r="6" fill="var(--root)"/></svg></span><span class="tctext"><b>Chord finder</b><span>Pick a root and a chord type. See every guitar shape (open, barre, closed), inversions and the piano.</span></span><span class="tcgo" aria-hidden="true">→</span></a>
-  <a class="toolcard" href="scale-finder.html"><span class="tcart"><svg viewBox="0 0 120 90" aria-hidden="true"><g stroke="currentColor" stroke-opacity=".5" stroke-width="1.2" fill="none"><rect x="8" y="16" width="104" height="60" rx="4"/><line x1="23" y1="16" x2="23" y2="76"/><line x1="38" y1="16" x2="38" y2="76"/><line x1="53" y1="16" x2="53" y2="76"/><line x1="68" y1="16" x2="68" y2="76"/><line x1="83" y1="16" x2="83" y2="76"/><line x1="98" y1="16" x2="98" y2="76"/></g><g fill="currentColor" fill-opacity=".55"><rect x="18" y="16" width="9" height="36"/><rect x="33" y="16" width="9" height="36"/><rect x="63" y="16" width="9" height="36"/><rect x="78" y="16" width="9" height="36"/><rect x="93" y="16" width="9" height="36"/></g><circle cx="15" cy="66" r="5" fill="var(--root)"/><circle cx="45" cy="66" r="5" fill="var(--major)"/><circle cx="60" cy="66" r="5" fill="var(--perfect)"/><circle cx="90" cy="66" r="5" fill="var(--minor)"/></svg></span><span class="tctext"><b>Scale finder</b><span>Tap the notes you are playing. See which scales fit them, on the neck and the piano.</span></span><span class="tcgo" aria-hidden="true">→</span></a>
-  <a class="toolcard" href="transposer.html"><span class="tcart"><svg viewBox="0 0 120 90" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M18 62h34" stroke="currentColor" stroke-opacity=".5" stroke-width="2"/><path d="M68 32h34" stroke="currentColor" stroke-opacity=".5" stroke-width="2"/><path d="M50 56l16-16m-12 0h12v12" stroke="var(--gold)" stroke-width="3"/></g><text x="35" y="54" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor">G</text><text x="85" y="24" text-anchor="middle" font-size="17" font-weight="800" fill="var(--gold)">A</text><rect x="14" y="72" width="92" height="7" rx="3.5" fill="var(--lilac)"/></svg></span><span class="tctext"><b>Transposer &amp; capo</b><span>Move your chords to a new key. See how the shapes change, easier ways to play them, and the best capo fret.</span></span><span class="tcgo" aria-hidden="true">→</span></a>
-  <a class="toolcard" href="circle-of-fifths.html"><span class="tcart"><svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="60" cy="45" r="42" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"/><circle cx="60" cy="45" r="22" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="1.2"/><g font-size="9" font-weight="800" text-anchor="middle" fill="currentColor"><text x="60.0" y="15.5" fill="var(--root)">C</text><text x="76.5" y="19.9">G</text><text x="88.6" y="32.0">D</text><text x="93.0" y="48.5">A</text><text x="88.6" y="65.0">E</text><text x="76.5" y="77.1">B</text><text x="60.0" y="81.5">F♯</text><text x="43.5" y="77.1">D♭</text><text x="31.4" y="65.0">A♭</text><text x="27.0" y="48.5">E♭</text><text x="31.4" y="32.0">B♭</text><text x="43.5" y="19.9">F</text></g><text x="60" y="48" font-size="8" text-anchor="middle" fill="currentColor" fill-opacity=".7">Am</text></svg></span><span class="tctext"><b>Circle of fifths</b><span>Keys, key signatures, relative minors and the chords in each key, in one wheel.</span></span><span class="tcgo" aria-hidden="true">→</span></a>
-  <a class="toolcard tcwide" href="learning.html"><span class="tcart"><svg viewBox="0 0 120 90" aria-hidden="true"><g fill="none" stroke-width="2.5" stroke-linejoin="round"><path d="M60 24c-10-7-26-8-38-4v50c12-4 28-3 38 4z" stroke="currentColor" stroke-opacity=".55"/><path d="M60 24c10-7 26-8 38-4v50c-12-4-28-3-38 4z" stroke="currentColor" stroke-opacity=".55"/></g><circle cx="78" cy="44" r="5" fill="var(--gold)"/><path d="M83 44V28l7 3" stroke="var(--gold)" stroke-width="2.5" fill="none"/></svg></span><span class="tctext"><b>Learning</b><span>All the lessons: Core, Guitar, Keyboard and Drums.</span></span><span class="tcgo" aria-hidden="true">→</span></a>
-  <a class="toolcard tcwide" href="tools.html"><span class="tcart"><svg viewBox="0 0 120 90" aria-hidden="true"><g fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-opacity=".45"><rect x="22" y="16" width="34" height="26" rx="6"/><rect x="64" y="16" width="34" height="26" rx="6"/><rect x="22" y="50" width="34" height="26" rx="6"/></g><rect x="64" y="50" width="34" height="26" rx="6" fill="var(--gold)" fill-opacity=".85"/></svg></span><span class="tctext"><b>All 15 tools</b><span>The full toolkit: harmonizer, voicing builders, ear trainer, chord library and more.</span></span><span class="tcgo" aria-hidden="true">→</span></a>
+<nav class="board" aria-label="Tools">
+  <a class="pedal chord" href="chord-finder.html"><span class="led"></span><span class="knobs" aria-hidden="true"><i></i><i></i><i></i></span><span class="art"><svg viewBox="0 0 70 60" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" opacity=".7"><line x1="10" y1="8" x2="60" y2="8" stroke-width="4"/><line x1="10" y1="20" x2="60" y2="20"/><line x1="10" y1="32" x2="60" y2="32"/><line x1="10" y1="44" x2="60" y2="44"/><line x1="10" y1="8" x2="10" y2="54"/><line x1="20" y1="8" x2="20" y2="54"/><line x1="30" y1="8" x2="30" y2="54"/><line x1="40" y1="8" x2="40" y2="54"/><line x1="50" y1="8" x2="50" y2="54"/><line x1="60" y1="8" x2="60" y2="54"/></g><g fill="currentColor"><circle cx="20" cy="38" r="4.5"/><circle cx="30" cy="26" r="4.5"/><circle cx="50" cy="14" r="4.5"/></g></svg></span><b>Chord finder</b><span class="what">Any chord, every way to play it on guitar and piano.</span><span class="stomp" aria-hidden="true"></span></a>
+  <a class="pedal scale" href="scale-finder.html"><span class="led"></span><span class="knobs" aria-hidden="true"><i></i><i></i><i></i></span><span class="art"><svg viewBox="0 0 84 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" opacity=".7"><rect x="4" y="6" width="76" height="48" rx="3"/><line x1="15" y1="6" x2="15" y2="54"/><line x1="26" y1="6" x2="26" y2="54"/><line x1="37" y1="6" x2="37" y2="54"/><line x1="48" y1="6" x2="48" y2="54"/><line x1="59" y1="6" x2="59" y2="54"/><line x1="70" y1="6" x2="70" y2="54"/></g><g fill="currentColor" opacity=".85"><rect x="11" y="6" width="7" height="28"/><rect x="22" y="6" width="7" height="28"/><rect x="44" y="6" width="7" height="28"/><rect x="55" y="6" width="7" height="28"/><rect x="66" y="6" width="7" height="28"/></g><g fill="currentColor"><circle cx="9.5" cy="46" r="3.5"/><circle cx="31.5" cy="46" r="3.5"/><circle cx="42.5" cy="46" r="3.5"/><circle cx="64.5" cy="46" r="3.5"/></g></svg></span><b>Scale finder</b><span class="what">Tap the notes you hear. See which scales they fit.</span><span class="stomp" aria-hidden="true"></span></a>
+  <a class="pedal transpose" href="transposer.html"><span class="led"></span><span class="knobs" aria-hidden="true"><i></i><i></i><i></i></span><span class="art"><svg viewBox="0 0 84 60" aria-hidden="true"><text x="18" y="44" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="30" fill="currentColor" opacity=".55">G</text><text x="56" y="30" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="30" fill="currentColor">A</text><path d="M34 40l16-14m-11 0h11v11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="50" width="72" height="6" rx="3" fill="currentColor"/></svg></span><b>Transposer &amp; capo</b><span class="what">Move a song to a new key and find the easiest capo.</span><span class="stomp" aria-hidden="true"></span></a>
+  <a class="pedal circle" href="circle-of-fifths.html"><span class="led"></span><span class="knobs" aria-hidden="true"><i></i><i></i><i></i></span><span class="art"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="2" opacity=".7"/><circle cx="32" cy="32" r="13" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".6"/><g fill="currentColor"><circle cx="32.0" cy="11.0" r="4"/><circle cx="42.5" cy="13.8" r="2.4"/><circle cx="50.2" cy="21.5" r="2.4"/><circle cx="53.0" cy="32.0" r="2.4"/><circle cx="50.2" cy="42.5" r="2.4"/><circle cx="42.5" cy="50.2" r="2.4"/><circle cx="32.0" cy="53.0" r="2.4"/><circle cx="21.5" cy="50.2" r="2.4"/><circle cx="13.8" cy="42.5" r="2.4"/><circle cx="11.0" cy="32.0" r="2.4"/><circle cx="13.8" cy="21.5" r="2.4"/><circle cx="21.5" cy="13.8" r="2.4"/></g></svg></span><b>Circle of fifths</b><span class="what">Keys, their chords and how they connect.</span><span class="stomp" aria-hidden="true"></span></a>
+</nav>
+<div class="shelf">
+  <a class="book" href="learning.html"><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M27 12c-6-4-15-5-22-2v32c7-3 16-2 22 2zM27 12c6-4 15-5 22-2v32c-7-3-16-2-22 2z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg><b>Learning</b><span>Start from your first note and build up to modes, voice leading and real song analysis.</span><span class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></a>
+  <a class="drawer" href="tools.html"><b>More tools</b><span>Ear trainer, chord library, voicing builders and the rest of the toolkit.</span></a>
 </div>
-<footer>Guitar Theory Maps · <a href="learning.html">Learning</a> · <a href="learn.html">Course</a> · <a href="tools.html">Toolkit</a></footer>
+<footer class="foot"><a href="learning.html">Learning</a><a href="learn.html">Full course page</a><a href="tools.html">All tools</a></footer>
 </main>
-<script src="common.js?v=11"></script>
+<script src="common.js?v=12"></script>
 <script src="neck.js"></script>
-<script src="home.js?v=7"></script>
+<script src="home.js?v=8"></script>
 </body>
 </html>

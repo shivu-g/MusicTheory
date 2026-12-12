@@ -68,11 +68,15 @@ function mUi(){if(!has('mPlay'))return;const b=$('mPlay');b.textContent=running?
  if(document.activeElement!==$('mBpm'))$('mBpm').value=MT.bpm;$('mSlide').value=MT.bpm;$('mTop').textContent=MT.top;$('mBot').textContent=MT.bot;$('mSig').setAttribute('aria-label','Time signature '+MT.top+' over '+MT.bot);$('mTopDn').disabled=MT.top<=TOPS[0];$('mTopUp').disabled=MT.top>=TOPS[TOPS.length-1];$('mBotDn').disabled=MT.bot<=BOTS[0];$('mBotUp').disabled=MT.bot>=BOTS[BOTS.length-1];$('mSub').value=String(MT.sub);
  const m=meter();$('mSub').disabled=m.per>1||!!m.eighth;$('mAcc').setAttribute('aria-pressed',String(MT.acc));
  $('mUnit').textContent=m.per>1?'bpm ♩.':m.eighth?(MT.bot===16?'bpm ♬':'bpm ♪'):MT.bot===2?'bpm ½':'bpm';
+ if(has('mTempoName'))$('mTempoName').textContent=tempoName(MT.bpm);
  if($('mDots').dataset.meter!==m.id){$('mDots').innerHTML=dotsHtml();$('mDots').dataset.meter=m.id}}
+const TEMPI=[[60,'Largo'],[66,'Larghetto'],[76,'Adagio'],[108,'Andante'],[120,'Moderato'],[156,'Allegro'],[176,'Vivace'],[200,'Presto'],[999,'Prestissimo']];
+const tempoName=b=>TEMPI.find(t=>b<t[0])[1];
 const taps=[];
 function initMetro(){if(!has('mPlay'))return;
  $('mSub').innerHTML=SUBS.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
  $('mPlay').onclick=()=>running?mStop():mStart();
+ if(has('mMore')){$('mMore').onclick=()=>{const o=$('mMore').getAttribute('aria-expanded')!=='true';$('mMore').setAttribute('aria-expanded',String(o));$('top').classList.toggle('mopen',o)}}
  $('mDn').onclick=()=>setBpm(MT.bpm-1);$('mUp').onclick=()=>setBpm(MT.bpm+1);
  $('mDn5').onclick=()=>setBpm(MT.bpm-5);$('mUp5').onclick=()=>setBpm(MT.bpm+5);
  $('mBpm').addEventListener('change',e=>setBpm(e.target.value));
@@ -185,14 +189,27 @@ function pianoVoicing(rootPc,t,bassIv){const iv=t.iv.slice(),bx=bassIv||0;const 
  const k=low.indexOf(bx),ord=k>=0?low.slice(k).concat(low.slice(0,k)):low;let m=48+mod12(rootPc+bx);if(m>55)m-=12;const out=[m];
  ord.slice(1).concat(hiT).forEach(x=>{let n=out[out.length-1]+1;while(mod12(n-rootPc)!==mod12(x))n++;out.push(n)});return out}
 
+/* ---------- note picker: one octave of piano keys you tap (used for roots and scale notes) ----------
+   state(p) returns '' | 'on' | 'home'; tap(p) is called with the pitch class. */
+const WHITE_PC=[0,2,4,5,7,9,11],BLACK_PC=[[1,0],[3,1],[6,3],[8,4],[10,5]];
+function noteStrip(id,names,state,tap,label){const el=$(id);if(!el)return;el.classList.add('octave');el.setAttribute('role','group');el.setAttribute('aria-label',label||'Notes');
+ const key=(p,cls,style)=>{const st=state(p);return `<button type="button" class="ok ${cls}${st?' '+st:''}" data-pc="${p}" aria-pressed="${!!st}" aria-label="${esc(names[p])}${st==='home'?', home note':''}"${style?` style="${style}"`:''}><span>${esc(names[p])}</span></button>`};
+ el.innerHTML='<div class="okw">'+WHITE_PC.map(p=>key(p,'w')).join('')+'</div>'+BLACK_PC.map(([p,i])=>key(p,'b',`left:calc(${(i+1)*100/7}% - var(--bk)/2)`)).join('');
+ if(!el._wired){el._wired=1;el.addEventListener('click',e=>{const b=e.target.closest('.ok');if(!b)return;el._tap(+b.dataset.pc)})}
+ el._tap=tap}
+// chord types a beginner needs first; the rest sit behind "More chords"
+const COMMON_T=['maj','m','7','maj7','m7','sus2','sus4','5'];
+function typeChips(cur,on){const common=CT.filter(c=>COMMON_T.includes(c[0])),more=CT.filter(c=>!COMMON_T.includes(c[0]));
+ const mk=(id,list)=>{const el=$(id);el.innerHTML=list.map(c=>`<button type="button" data-t="${c[0]}" aria-pressed="${c[0]===cur}">${esc(c[1]==='maj'?'major':c[1]==='min'?'minor':c[1])}</button>`).join('');el.onclick=e=>{const b=e.target.closest('[data-t]');if(b)on(b.dataset.t)}};
+ mk('cfType',common);if(has('cfTypeMore')){mk('cfTypeMore',more);const open=more.some(c=>c[0]===cur)||$('cfMoreT').getAttribute('aria-expanded')==='true';$('cfTypeMore').hidden=!open;$('cfMoreT').setAttribute('aria-expanded',String(open));$('cfMoreT').textContent=open?'Fewer chords':'More chords ('+more.length+')'}}
 /* ---------- chord finder UI ---------- */
 const CF=Object.assign({r:0,t:'maj',b:0,names:0,sel:null},store.get('gtm-home-cf',{}));
 if(!CTX[CF.t])CF.t='maj';
 function cfRootName(){return NAMESETS[CF.names][CF.r]}
 function cfRender(){if(!has('cfRoot'))return;const t=CTX[CF.t],names=NAMESETS[CF.names],root=cfRootName(),rp=CF.r;
- btns('cfRoot',names,CF.r,i=>{CF.r=i;CF.sel=null;cfRender()});
+ noteStrip('cfRoot',names,p=>p===CF.r?'on':'',i=>{CF.r=i;CF.sel=null;cfRender();const v=easiest(i,CTX[CF.t].iv,CF.b);if(v)play(BOTH(v.midis))},'Root note');
  btns('cfNames',['Common','♯','♭'],CF.names,i=>{CF.names=i;cfRender()});
- btns('cfType',CT.map(c=>c[1]),CT.findIndex(c=>c[0]===CF.t),i=>{CF.t=CT[i][0];CF.b=0;CF.sel=null;cfRender()});
+ typeChips(CF.t,t=>{CF.t=t;CF.b=0;CF.sel=null;cfRender();const v=easiest(CF.r,CTX[t].iv,0);if(v)play(BOTH(v.midis))});
  const tn=toneNames(root,t,names),low=t.iv.filter(x=>x<12);if(!low.includes(CF.b))CF.b=0;
  const invNames=['Root position','1st inversion','2nd inversion','3rd inversion'];
  btns('cfInv',low.map((x,i)=>x===0?'Root position':(invNames[i]||'Bass '+ivLab(t,x))+' ('+tn[t.iv.indexOf(x)]+' in bass)'),low.indexOf(CF.b),i=>{CF.b=low[i];CF.sel=null;cfRender()});
@@ -221,6 +238,7 @@ function cfRender(){if(!has('cfRoot'))return;const t=CTX[CF.t],names=NAMESETS[CF
  $('cfPPlay').querySelector('button').textContent='▶ Piano';
  store.set('gtm-home-cf',{r:CF.r,t:CF.t,b:CF.b,names:CF.names})}
 function initChords(){if(!has('cfShapes'))return;
+ if(has('cfMoreT'))$('cfMoreT').onclick=()=>{const o=$('cfMoreT').getAttribute('aria-expanded')!=='true';$('cfMoreT').setAttribute('aria-expanded',String(o));cfRender()};
  $('cfShapes').addEventListener('click',e=>{const c=e.target.closest('.shcard');if(!c)return;CF.sel=c.dataset.fr;
   if(!e.target.closest('[data-play]')){const svg=c.querySelector('[data-play]');if(svg)play(svg.dataset.play)}
   document.querySelectorAll('#cfShapes .shcard').forEach(b=>b.classList.toggle('on',b===c));cfRenderNeckOnly()});
@@ -247,13 +265,13 @@ const SF=Object.assign({sel:[0,4,7],home:-1,names:0,pick:null,all:false},store.g
 const sSel=new Set(SF.sel);
 function sfSave(){SF.sel=[...sSel];store.set('gtm-home-sf',{sel:SF.sel,home:SF.home,names:SF.names})}
 function sfRender(){if(!has('sfNotes'))return;const names=NAMESETS[SF.names];
- const el=$('sfNotes');el.innerHTML='';names.forEach((n,p)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-pressed',String(sSel.has(p)));b.onclick=()=>{sSel.has(p)?sSel.delete(p):sSel.add(p);if(sSel.has(p))tone(60+p,0,.6);SF.pick=null;sfRender()};el.appendChild(b)});
+ noteStrip('sfNotes',names,p=>sSel.has(p)?(SF.home===p?'home':'on'):'',p=>{sSel.has(p)?sSel.delete(p):sSel.add(p);if(sSel.has(p))tone(60+p,0,.6);SF.pick=null;sfRender()},'Notes you are playing');
  btns('sfNames',['Common','♯','♭'],SF.names,i=>{SF.names=i;sfRender()});
  if(SF.home>=0&&!sSel.has(SF.home))SF.home=-1;
  $('sfHome').innerHTML='<option value="-1">Any note</option>'+[...sSel].sort((a,b)=>a-b).map(p=>`<option value="${p}"${SF.home===p?' selected':''}>${names[p]}</option>`).join('');
  // input piano: tap keys to toggle notes
  const mark={};for(let m=48;m<=71;m++)if(sSel.has(mod12(m)))mark[m]=[names[mod12(m)],SF.home===mod12(m)?'root':'go'];
- keys('sfKeys',mark,48,71,'Notes you picked');
+ if(has('sfKeys'))keys('sfKeys',mark,48,71,'Notes you picked');
  const res=matchScales(sSel,SF.home);const shown=SF.all?res:res.slice(0,12);
  if(!sSel.size){$('sfOut').innerHTML='<p class="cap">Tap at least one note above, on the buttons or on the keys.</p>'}
  else if(!res.length){$('sfOut').innerHTML='<p class="cap">No scale in the list holds all of these notes'+(SF.home>=0?' with that home note':'')+'.</p>'}
@@ -271,7 +289,7 @@ function sfDraw(x){if(!x){$('sfTitle').textContent='';$('sfInfo').textContent=''
  $('sfPlayBtn').hidden=false;$('sfPlayBtn').dataset.play='m:'+x.iv.concat([12]).map(v=>48+x.r+v).join(',')}
 function initScales(){if(!has('sfNotes'))return;
  $('sfOut').addEventListener('click',e=>{const b=e.target.closest('.sfr');if(b){SF.pick=b.dataset.id;sfRender();return}if(e.target.closest('#sfMore')){SF.all=!SF.all;sfRender()}});
- $('sfKeys').addEventListener('click',e=>{const k=e.target.closest('[data-pc]');if(!k)return;const p=+k.dataset.pc;sSel.has(p)?sSel.delete(p):sSel.add(p);SF.pick=null;sfRender()});
+ if(has('sfKeys'))$('sfKeys').addEventListener('click',e=>{const k=e.target.closest('[data-pc]');if(!k)return;const p=+k.dataset.pc;sSel.has(p)?sSel.delete(p):sSel.add(p);SF.pick=null;sfRender()});
  $('sfHome').addEventListener('change',e=>{SF.home=+e.target.value;SF.pick=null;sfRender()});
  $('sfClear').onclick=()=>{sSel.clear();SF.home=-1;SF.pick=null;sfRender()};
  sfRender()}
