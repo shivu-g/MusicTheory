@@ -357,3 +357,6 @@ body[data-home] .capopick{display:flex;align-items:center;gap:10px;flex-wrap:wra
 body[data-home] .capopick select{min-height:36px;padding:4px 10px;border-radius:10px;font:600 .95rem var(--body,inherit);background:var(--key-black,#222);color:var(--ink);border:1.5px solid var(--line)}
 .degtop{display:grid;gap:6px;margin-bottom:6px}
 .degtop .cap{margin:0}
+body[data-home] .degtop .chain{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+body[data-home] .degtop .cfch{min-width:0;padding:8px 4px;text-align:center}
+@media (max-width:560px){body[data-home] .degtop .cfch b{font-size:1.15rem}body[data-home] .degtop .cfch span{font-size:.62rem;letter-spacing:0}}
