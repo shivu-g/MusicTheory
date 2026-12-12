@@ -345,7 +345,7 @@ function trRender(){if(!has('trIn'))return;const {ch,key,toMaj,names,srcNames}=t
  $('trCards').innerHTML=ok.map((c,i)=>{const from=chordName(c,0,srcNames),to=chordName(c,sh,names),npc=mod12(c.pc+sh),nb=c.bass>=0?mod12(c.bass+sh):-1;
   const bv=bestFor(c.pc,c.t,c.bass),av=bestFor(npc,c.t,nb);
   const ways=easierWays(npc,c.t,av);
-  let w='';ways.forEach(x=>{const nm=names[x.pc]+x.t.suf;w+=`<div class="trway"><b>${x.kind==='shape'?'Easier shape':'Simpler chord: '+esc(nm)}</b>${boxFor(x.v,x.pc,x.t,nm+' '+fretStr(x.v))}<span class="frs">${fretStr(x.v)}</span><span class="cap"><i class="dif ${x.v.label}"></i>${x.v.label}${x.kind==='chord'?' · leaves out the '+dropNote(c.t,x.t):''}</span></div>`});
+  let w='';ways.forEach(x=>{const nm=names[x.pc]+x.t.suf;w+=`<div class="trway"><b>${x.kind==='shape'?(av&&x.v.label===av.label?'Another way to play it':'Easier shape'):'Simpler chord: '+esc(nm)}</b>${boxFor(x.v,x.pc,x.t,nm+' '+fretStr(x.v))}<span class="frs">${fretStr(x.v)}</span><span class="cap"><i class="dif ${x.v.label}"></i>${x.v.label}${x.kind==='chord'?' · leaves out the '+dropNote(c.t,x.t):''}</span></div>`});
   if(!sh)return `<div class="trcard"><div class="trh"><b>${esc(to)}</b></div><div class="trway">${av?boxFor(av,npc,c.t,to+' '+fretStr(av)):'<p class="cap">no shape</p>'}${av?`<span class="frs">${fretStr(av)}</span><span class="cap"><i class="dif ${av.label}"></i>${av.label}</span>`:''}</div>`+(w?`<div class="trways">${w}</div>`:'')+'</div>';
   return `<div class="trcard"><div class="trh"><span>${esc(from)}</span><i>→</i><b>${esc(to)}</b></div><div class="trpair">`+
    `<div><span class="cap">Before</span>${bv?boxFor(bv,c.pc,c.t,from+' '+fretStr(bv)):'<p class="cap">no shape</p>'}${bv?`<span class="frs">${fretStr(bv)}</span><span class="cap"><i class="dif ${bv.label}"></i>${bv.label}</span>`:''}</div>`+
@@ -412,7 +412,7 @@ function render(){
    const dimHere=mn&&!isRoot&&D.has(p)&&!m.has(p);
    if(isRoot){fill='var(--root)';stroke='var(--root)';tc='var(--root-ink)'}
    else if(inK){const f=mn&&D.has(p)&&!m.has(p)?'var(--tritone)':mn?'var(--minor)':'var(--major)';fill=f;stroke=f;tc='#14120f'}
-   s+='<g class="cfn" tabindex="0" role="button" data-i="'+i+'" data-m="'+(mn?1:0)+'" aria-label="'+lbl+(mn?' minor':' major')+(isRoot?', selected':'')+'"><circle cx="'+x+'" cy="'+y+'" r="'+(mn?19:25)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(isRoot?3:1.5)+'"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="'+(mn?13:16)+'" font-weight="700" fill="'+tc+'">'+lbl+(mn?(dimHere?'°':'m'):'')+'</text></g>'})});
+   s+='<g class="cfn" tabindex="0" role="button" data-i="'+i+'" data-m="'+(mn?1:0)+'" aria-label="'+lbl+(mn?' minor':' major')+(dimHere?', the diminished chord '+lbl+'° in this key':'')+(isRoot?', selected':'')+'"><circle cx="'+x+'" cy="'+y+'" r="'+(mn?19:25)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(isRoot?3:1.5)+'"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="'+(mn?13:16)+'" font-weight="700" fill="'+tc+'">'+lbl+(mn?(dimHere?'°':'m'):'')+'</text></g>'})});
  $('cfSvg').innerHTML=s+'</svg>';
  const t=tonicName()+(key.minor?' minor':' major');$('cfTitle').textContent='Key of '+t;$('cfSig').innerHTML='<b>Key signature:</b> '+sig()+'.';
  const relI=key.minor?RING[key.i][0]+' major':MINR[key.i]+' minor';$('cfRel').innerHTML='<b>Relative '+(key.minor?'major':'minor')+':</b> '+relI+'. Same notes, different home.';
