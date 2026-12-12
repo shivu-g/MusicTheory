@@ -39,7 +39,7 @@ body[data-theme="sage"] .mtoast{background:var(--ink);color:#fff}
 @media (max-width:440px){body[data-theme="sage"] .mbpm>button{width:32px;height:32px;min-height:32px}body[data-theme="sage"] .mmore{width:34px;height:34px;min-height:34px}body[data-theme="sage"] .mbpmnum input{font-size:1.3rem}}
 
 /* home page */
-body[data-theme="sage"] main{max-width:1120px;padding:26px 14px 64px;gap:0}
+body[data-theme="sage"]:not([data-tool]) main{max-width:1120px;padding:26px 14px 64px;gap:0}
 .sg-intro{max-width:38rem;margin:0 0 22px}
 .sg-intro h1{font:400 clamp(2.5rem,10vw,4rem)/1.04 var(--display);margin:0;letter-spacing:-.01em}
 .sg-intro p{color:var(--muted);font-size:1.04rem;line-height:1.6;margin:10px 0 0;max-width:34rem}
@@ -68,3 +68,59 @@ body[data-theme="sage"] a.book .steps.live i.on{background:var(--acc)}
 body[data-theme="sage"] .foot{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:36px;color:var(--muted);font-size:.9rem;border:0;padding:0}
 body[data-theme="sage"] .foot a{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.sg-tile{transition:none}.sg-tile:hover{transform:none}}
+
+/* ---------- tool pages (Chord finder, Scale finder, Transposer, Circle of fifths, Ear trainer) ---------- */
+body[data-theme="sage"]{color-scheme:light;
+  --panel:#fff; --card:#fff; --root:#7a1f4b; --root-ink:#fff; --string:#a9b1aa; --wood:#f4eee4;
+  --key-white:#fff; --key-black:#1c2622;
+  --perfect:#3a78d4; --major:#d4930f; --minor:#8a68b8; --tritone:#d4506a; --go:#1f8a5f; --ghost:#9aa39c}
+body[data-theme="sage"][data-tool] main{padding-top:22px}
+body[data-theme="sage"] input,body[data-theme="sage"] textarea{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;font-family:var(--body)}
+body[data-theme="sage"] a{color:var(--acc)}
+body[data-theme="sage"] .tooltitle{font:400 clamp(2.4rem,9vw,3.6rem)/1 var(--display);letter-spacing:-.015em}
+body[data-theme="sage"] .hero{border-left:0!important;padding-left:0}
+body[data-theme="sage"] .sub,body[data-theme="sage"] .cap{color:var(--muted)}
+body[data-theme="sage"] .panel,body[data-theme="sage"] .card{background:#fff;border:0;border-radius:22px;box-shadow:none}
+body[data-theme="sage"] .pickrow>.lab{font:600 .95rem var(--body);color:var(--muted)}
+body[data-theme="sage"] h2.sec{font:400 1.7rem/1.1 var(--display)}
+body[data-theme="sage"] h2.sec::after{height:1px;background:var(--line)}
+body[data-theme="sage"] .shgrp h4{font:italic 500 1.3rem var(--display)}
+body[data-theme="sage"] .moretog{color:var(--acc)}
+body[data-theme="sage"] .seg button{border-radius:0}
+body[data-theme="sage"] .seg button:first-child{border-radius:12px 0 0 12px}
+body[data-theme="sage"] .seg button:last-child{border-radius:0 12px 12px 0}
+body[data-theme="sage"] .pbtn.go,body[data-theme="sage"] button.go{background:var(--acc);border-color:var(--acc);color:#fff}
+/* readout */
+body[data-theme="sage"] .big-sym{font:italic 500 clamp(3.2rem,12vw,5rem)/.95 var(--display);color:var(--acc)}
+body[data-theme="sage"] .readout .meta b{font:500 1.35rem var(--display)}
+/* note picker keys */
+body[data-theme="sage"] .octave .ok.w{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line),inset 0 -6px 0 #e3e8e1}
+body[data-theme="sage"] .octave .ok.b{background:var(--ink);color:#e9eee9;box-shadow:inset 0 -5px 0 #34413c}
+body[data-theme="sage"] .octave .ok.on{background:var(--acc);color:#fff;box-shadow:inset 0 -6px 0 rgba(0,0,0,.22)}
+body[data-theme="sage"] .octave .ok.home{background:var(--acc);color:#fff;box-shadow:inset 0 0 0 4px var(--ink),inset 0 -6px 0 rgba(0,0,0,.22)}
+body[data-theme="sage"] .octave .ok.b.on,body[data-theme="sage"] .octave .ok.b.home{background:#a8336d}
+/* chord charts and cards */
+body[data-theme="sage"] .shcard,body[data-theme="sage"] .trcard,body[data-theme="sage"] .caposhapes .trway{background:#fff;color:var(--ink);border:1px solid var(--line);--muted:#56605a;--string:#a9b1aa;--ink:#1c2622;--line:#d5dbd3;--root:#7a1f4b;--root-ink:#fff}
+body[data-theme="sage"] .shcard{border-radius:16px}
+body[data-theme="sage"] .shcard.on,body[data-theme="sage"] .shcard[aria-pressed="true"]{background:#fff;color:var(--ink);border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+body[data-theme="sage"] .shcard .cap,body[data-theme="sage"] .trway .cap,body[data-theme="sage"] .trpair .cap,body[data-theme="sage"] .trh span,body[data-theme="sage"] .trh i{color:var(--muted)}
+body[data-theme="sage"] .trh b{color:var(--ink)}
+body[data-theme="sage"] .trh{font:500 1.4rem var(--display)}
+body[data-theme="sage"] .trways{border-top-color:var(--line)}
+body[data-theme="sage"] .trcard{border-radius:18px}
+/* scale finder results, capo rows */
+body[data-theme="sage"] .sfr b,body[data-theme="sage"] .caporow b{font:500 1.15rem var(--display)}
+body[data-theme="sage"] .sfr[aria-pressed="true"] span,body[data-theme="sage"] .caporow[aria-pressed="true"] i{color:rgba(255,255,255,.85)}
+/* transposer */
+body[data-theme="sage"] .trin{background:#fff;color:var(--ink);border:1px solid var(--line);font:500 1.35rem var(--display)}
+body[data-theme="sage"] .trout{font:italic 500 1.6rem var(--display);color:var(--acc)}
+/* chips and degree tiles keep their colours, with dark text where white would be faint */
+body[data-theme="sage"] .rc.on{color:#fff}
+body[data-theme="sage"] .qopts button.right{background:#dff0e7;border-color:#1f8a5f;color:var(--ink)}
+body[data-theme="sage"] .qopts button.wrong{background:#f8e0dc;border-color:#c0473a;color:var(--ink)}
+body[data-theme="sage"] .quiz{background:#fff;border-color:var(--line);border-left-color:var(--acc)}
+body[data-theme="sage"] .rg i{background:#fff}
+body[data-theme="sage"] details{border-color:var(--line)}
+body[data-theme="sage"] summary{font-family:var(--display)}
+body[data-theme="sage"] .foot{border-top:1px solid var(--line);padding-top:16px}
+body[data-theme="sage"][data-tool] .foot{margin-top:12px}

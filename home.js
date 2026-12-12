@@ -215,6 +215,25 @@ function typeChips(cur,on){const common=CT.filter(c=>COMMON_T.includes(c[0])),mo
 function nameTog(id,cur,on){const b=$(id);if(!b)return;if(b.tagName!=='BUTTON'){btns(id,['Common','♯','♭'],cur,on);return}
  const L=['♯/♭','♯','♭'],T=['Note names: mixed, as usually written. Tap for sharps.','Note names: sharps. Tap for flats.','Note names: flats. Tap for mixed.'];
  b.textContent=L[cur];b.title=T[cur];b.setAttribute('aria-label',T[cur]);b.setAttribute('aria-pressed',String(cur>0));b.onclick=()=>on((cur+1)%3)}
+// CAGED: name the shape a fingering is built on, from its lowest string (the root) and where that root sits in the hand
+function cagedOf(v){if(v.played<4)return '';const s0=v.bassS,rf=v.fr[s0],fs=v.fr.filter(f=>f>=0),lo=Math.min(...fs),hi=Math.max(...fs);
+ if(s0===0)return rf===lo?'E':rf===hi&&hi-lo>=2?'G':'';
+ if(s0===1)return rf===lo?'A':rf===hi&&hi-lo>=2?'C':'';
+ if(s0===2&&rf===lo)return 'D';return ''}
+// rows of shapes: a few open chords, then one of each CAGED shape up the neck, never repeating a shape already shown above
+function shapeRows(list,groups,bassIv){const out=[];
+ const tidy=v=>{const p=v.fr.map((f,s)=>f>=0?s:-1).filter(s=>s>=0);return v.label!=='Hard'&&Math.max(...v.fr)<=4&&p[p.length-1]-p[0]+1===p.length};
+ const open=groups.open.filter(tidy).sort((x,y)=>x.sc-y.sc).slice(0,3);open.forEach(v=>{v.form=''});
+ if(open.length)out.push(['Open position',open.length+' shape'+(open.length>1?'s':'')+'. Uses open strings near the nut. Usually the easiest.',open]);
+ const seen=new Set(open.map(fretStr));
+ if(!bassIv){const used=new Set(open.map(cagedOf).filter(Boolean)),best={};
+  dedupe(list).forEach(v=>{if(v.cat!=='barre'&&v.cat!=='closed')return;if(seen.has(fretStr(v)))return;const f=cagedOf(v);if(!f||used.has(f))return;
+   const c=best[f];if(!c||v.sc<c.sc-.01||(Math.abs(v.sc-c.sc)<.01&&v.fm<c.fm))best[f]=v});
+  const row=Object.keys(best).map(f=>Object.assign(best[f],{form:f})).sort((x,y)=>x.fm-y.fm);
+  if(row.length>=2){out.push(['CAGED shapes',row.length+' shape'+(row.length>1?'s':'')+' up the neck, low to high. '+(used.size?'Shapes already shown above are left out. ':'')+'Each one moves with the chord.',row]);return out}}
+ const mv=[].concat(groups.barre,groups.closed).filter(v=>!seen.has(fretStr(v))).sort((x,y)=>x.sc-y.sc).slice(0,4).sort((x,y)=>x.fm-y.fm);mv.forEach(v=>{v.form=''});
+ if(mv.length)out.push(['Up the neck',mv.length+' shape'+(mv.length>1?'s':'')+'. No open strings, so you can slide them anywhere.',mv]);
+ return out}
 /* ---------- chord finder UI ---------- */
 const CF=Object.assign({r:0,t:'maj',b:0,names:0,sel:null},store.get('gtm-home-cf',{}));
 if(!CTX[CF.t])CF.t='maj';
@@ -232,13 +251,13 @@ function cfRender(){if(!has('cfRoot'))return;const t=CTX[CF.t],names=NAMESETS[CF
  $('cfNotes').textContent='Notes: '+tn.join(' ')+'  ·  Formula: '+t.iv.map(x=>ivLab(t,x)).join(' ');
  // guitar shapes
  const list=fingerings(rp,t.iv,CF.b),groups=pickShapes(list);
- const CAT=[['open','Open position','Uses open strings near the nut. Usually the easiest.'],['barre','Barre','One finger lies across several strings. Movable up and down the neck.'],['closed','Closed (movable)','No open strings and no full barre. Slide it anywhere.']];
+ const rows=shapeRows(list,groups,CF.b);
  let html='';if(!list.length)html='<p class="cap">No comfortable guitar shape for this chord with that bass note. Try another inversion.</p>';
- const LR={Easy:0,Medium:1,Hard:2};CAT.forEach(([k,h,p])=>{const a=groups[k].slice().sort((x,y)=>LR[x.label]-LR[y.label]||x.fr.filter(f=>f<0).length-y.fr.filter(f=>f<0).length||x.fm-y.fm);groups[k]=a;if(!a.length)return;
-  html+=`<div class="shgrp"><h4>${h} <span class="cap">${a.length} shape${a.length>1?'s':''}. ${p}</span></h4><div class="shrow">`+
-  a.map(v=>{const id=fretStr(v);return `<button type="button" class="shcard${CF.sel===id?' on':''}" data-fr="${id}" aria-label="${esc(symbol(root,t,bassName))} shape ${id}, ${v.label}">${boxFor(v,rp,t,symbol(root,t,bassName)+' '+id)}<span class="frs">${id}</span><span class="cap"><i class="dif ${v.label}"></i>${v.label}${v.fm>1?' · fret '+v.fm:''}${v.barre>=4?' · barre':''}</span></button>`}).join('')+'</div></div>'});
+ rows.forEach(([h,p,a])=>{if(!a.length)return;
+  html+=`<div class="shgrp"><h4>${h} <span class="cap">${p}</span></h4><div class="shrow">`+
+  a.map(v=>{const id=fretStr(v);return `<button type="button" class="shcard${CF.sel===id?' on':''}" data-fr="${id}" aria-label="${esc(symbol(root,t,bassName))} shape ${id}${v.form?', '+v.form+' shape':''}, ${v.label}">${boxFor(v,rp,t,symbol(root,t,bassName)+' '+id)}<span class="frs">${id}</span><span class="cap"><i class="dif ${v.label}"></i>${v.form?v.form+' shape':v.label}${v.fm>1?' · fret '+v.fm:''}</span></button>`}).join('')+'</div></div>'});
  $('cfShapes').innerHTML=html;
- const all=[].concat(groups.open,groups.barre,groups.closed);let sel=all.find(v=>fretStr(v)===CF.sel)||all[0]||null;
+ const all=[].concat(...rows.map(r=>r[2]));let sel=all.find(v=>fretStr(v)===CF.sel)||all[0]||null;
  // full neck: every chord tone dimmed, the chosen shape bright
  const map={};t.iv.forEach(x=>map[mod12(x)]=x);const dots=[];
  for(let s=0;s<6;s++)for(let f=0;f<=15;f++){const x=map[mod12(OPEN6[s]+f-rp)];if(x===undefined)continue;const on=sel&&sel.fr[s]===f;dots.push({s,f,txt:ivLab(t,x),fam:ivFam(t,x),dim:!on})}
@@ -335,7 +354,7 @@ function initScales(){if(!has('sfNotes'))return;
  $('sfClear').onclick=()=>{sSel.clear();SF.home=-1;SF.pick=null;sfRender()};
  const qp=new URLSearchParams(location.search),qn=qp.get('notes');if(qn&&/^\d{1,2}(-\d{1,2}){0,11}$/.test(qn)){const ns=qn.split('-').map(Number).filter(n=>n>=0&&n<12);if(ns.length){sSel.clear();ns.forEach(n=>sSel.add(n));const h=parseInt(qp.get('home'),10);SF.home=h>=0&&h<12&&sSel.has(h)?h:-1;SF.pick=null;if(has('sfHome'))$('sfHome').value=String(SF.home)}}
  // MIDI: every note you play is added to the selection
- document.addEventListener('fkmidi',ev=>{const n=ev.detail.on;if(n==null)return;const p=mod12(n);if(sSel.has(p))return;sSel.add(p);SF.pick=null;sfRender()});
+ document.addEventListener('fkmidi',ev=>{const n=ev.detail.on;if(n==null)return;const p=mod12(n);sSel.has(p)?sSel.delete(p):sSel.add(p);SF.pick=null;sfRender()});
  sfRender()}
 
 /* =====================================================================
@@ -488,7 +507,7 @@ function initNav(){const links=[...document.querySelectorAll('.tb-nav a[href^="#
  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-45% 0px -50% 0px'});
  links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)})}
 
-window.GTHome={metroClicks:()=>MCOUNT.n,metroRunning:()=>running,fingerings,easiest,standard,pickShapes,parseChords,detectKey,matchScales,pianoVoicing,toneNames,capoTable,easierWays,CT,CTX,fretStr,meterOf,level:i=>level(i),setMeter:(t,b)=>{MT.top=t;MT.bot=b;mUi()},setSub:s=>{MT.sub=s;mUi()}};
+window.GTHome={shapeRows,cagedOf,metroClicks:()=>MCOUNT.n,metroRunning:()=>running,fingerings,easiest,standard,pickShapes,parseChords,detectKey,matchScales,pianoVoicing,toneNames,capoTable,easierWays,CT,CTX,fretStr,meterOf,level:i=>level(i),setMeter:(t,b)=>{MT.top=t;MT.bot=b;mUi()},setSub:s=>{MT.sub=s;mUi()}};
 function audioDebug(){if(location.hash!=='#audiodebug')return;const d=document.createElement('div');d.id='audioDebug';d.style.cssText='position:fixed;left:8px;bottom:8px;z-index:99;background:#000;color:#0f0;font:12px monospace;padding:6px 8px;border-radius:6px';document.body.appendChild(d);setInterval(()=>{d.textContent='audio:'+(typeof ac!=='undefined'&&ac?ac.state+' t='+ac.currentTime.toFixed(2):'none')+' clicks:'+MCOUNT.n+' running:'+running+' session:'+(navigator.audioSession?navigator.audioSession.type:'n/a')},250)}
 /* ---------- home: show course progress on the Learning block ---------- */
 function initBook(){const b=document.querySelector('a.book'),st=b&&b.querySelector('.steps');if(!st)return;let P={};try{P=JSON.parse(localStorage.getItem('gtm_progress_v2')||'{}')||{}}catch(e){}

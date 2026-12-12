@@ -69,10 +69,13 @@ function light(h){
  document.querySelectorAll('.midi-on').forEach(el=>el.classList.remove('midi-on'));
  if(!h.length)return;
  const pcs=new Set(h.map(m=>m%12));
- h.forEach(m=>{let hit=document.querySelectorAll('[data-play="m:'+m+'"]');
-  if(!hit.length){// this piano doesn't reach that octave: light the same note in the octave it shows
-   hit=[...document.querySelectorAll('[data-play^="m:"]')].filter(el=>/^m:\d+$/.test(el.dataset.play)&&(+el.dataset.play.slice(2))%12===m%12)}
-  hit.forEach(el=>el.classList.add('midi-on'))});
+ h.forEach(m=>{
+  // one key per piano: the exact key if that piano has it, else the same note in the octave nearest to it
+  const groups=new Map();
+  document.querySelectorAll('[data-play^="m:"]').forEach(el=>{if(!/^m:\d+$/.test(el.dataset.play))return;const v=+el.dataset.play.slice(2);if(v%12!==m%12)return;
+   const g=el.closest('svg')||el.parentElement;const d=Math.abs(v-m);const cur=groups.get(g);
+   if(!cur||d<cur.d||(d===cur.d&&v<cur.v))groups.set(g,{el:el,d:d,v:v})});
+  groups.forEach(x=>x.el.classList.add('midi-on'))});
  document.querySelectorAll('.octave [data-pc],#sfKeys [data-pc]').forEach(el=>{if(pcs.has(+el.dataset.pc))el.classList.add('midi-on')})}
 
 /* ---------- start ---------- */
