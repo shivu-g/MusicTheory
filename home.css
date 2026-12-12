@@ -310,3 +310,6 @@ body[data-home] .pathmore a{color:var(--ink)}
 #prBox{scroll-margin-top:110px}
 .pr-more{color:#a7b1ab;margin-top:10px}
 .drawers{display:flex;flex-direction:column;gap:14px}.drawers .drawer{flex:1}
+.pr-pick .pr-chip{border-left:4px solid var(--lv)!important;background:#24302d!important;color:#efe8da!important}
+.pr-pick .pr-chip[aria-pressed=true]{background:#2f3e3a!important;color:#efe8da!important;box-shadow:0 0 0 2px var(--lv) inset}
+.pr-pick .pr-chip span{font-weight:400}
