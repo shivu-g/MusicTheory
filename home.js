@@ -293,7 +293,7 @@ function sfRender(){if(!has('sfNotes'))return;try{const a=[...sSel].sort((x,y)=>
  const res=matchScales(sSel,SF.home);const shown=SF.all?res:res.slice(0,12);
  if(!sSel.size){$('sfOut').innerHTML='<p class="cap">Tap at least one note above, on the buttons or on the keys.</p>'}
  else if(!res.length){$('sfOut').innerHTML='<p class="cap">No scale in the list holds all of these notes'+(SF.home>=0?' with that home note':'')+'.</p>'}
- else $('sfOut').innerHTML=`<p class="cap">${esc(chordHint(sSel,names))}${res.length} match${res.length>1?'es':''}. Best fits first: fewest extra notes, and the home note among your notes.</p><div class="sfres">`+shown.map((x,k)=>{const rn=names[x.r],id=x.r+'|'+x.si,on=(SF.pick||((res[0].r+'|'+res[0].si)))===id;
+ else $('sfOut').innerHTML=`<p class="cap">${esc(chordHint(sSel,names))}${res.length>1?res.length+' matches. Best fits first: fewest extra notes, and the home note among your notes.':'1 match.'}</p><div class="sfres">`+shown.map((x,k)=>{const rn=names[x.r],id=x.r+'|'+x.si,on=(SF.pick||((res[0].r+'|'+res[0].si)))===id;
   return `<button type="button" class="sfr${on?' on':''}" data-id="${id}" aria-pressed="${on}"><b>${esc(rn+' '+x.name)}</b><span>${x.extra?'+'+x.extra+' other note'+(x.extra>1?'s':''):'exact match'}</span></button>`}).join('')+'</div>'+
   (res.length>12?`<button type="button" class="pbtn" id="sfMore">${SF.all?'Show fewer':'Show all '+res.length}</button>`:'');
  const pk=res.find(x=>x.r+'|'+x.si===SF.pick)||res[0];sfDraw(pk);sfSave()}
