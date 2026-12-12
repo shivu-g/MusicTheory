@@ -334,6 +334,8 @@ function initScales(){if(!has('sfNotes'))return;
  $('sfHome').addEventListener('change',e=>{SF.home=+e.target.value;SF.pick=null;sfRender()});
  $('sfClear').onclick=()=>{sSel.clear();SF.home=-1;SF.pick=null;sfRender()};
  const qp=new URLSearchParams(location.search),qn=qp.get('notes');if(qn&&/^\d{1,2}(-\d{1,2}){0,11}$/.test(qn)){const ns=qn.split('-').map(Number).filter(n=>n>=0&&n<12);if(ns.length){sSel.clear();ns.forEach(n=>sSel.add(n));const h=parseInt(qp.get('home'),10);SF.home=h>=0&&h<12&&sSel.has(h)?h:-1;SF.pick=null;if(has('sfHome'))$('sfHome').value=String(SF.home)}}
+ // MIDI: every note you play is added to the selection
+ document.addEventListener('fkmidi',ev=>{const n=ev.detail.on;if(n==null)return;const p=mod12(n);if(sSel.has(p))return;sSel.add(p);SF.pick=null;sfRender()});
  sfRender()}
 
 /* =====================================================================

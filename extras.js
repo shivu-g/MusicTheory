@@ -318,6 +318,12 @@ $('chfUse').onclick=()=>{const raw=$('chfFrets').value.trim().toLowerCase();let 
  const ms=t.map((x,i)=>x==='x'?null:LOWM[i]+(+x)).filter(x=>x!=null);if(!ms.length){$('chfOut').innerHTML='<span class="cap">All strings are muted.</span>';return}
  cSel.clear();ms.forEach(m=>cSel.add(mod12(m)));cBass=mod12(Math.min(...ms));chfRender()};
 chfRender();
+// MIDI: name the chord you hold. A new chord starts once every key was let go; the last chord stays shown.
+let chfFresh=true,chfOpened=false;
+document.addEventListener('fkmidi',ev=>{const h=ev.detail.held;if(!h.length){chfFresh=true;return}
+ if(chfFresh||ev.detail.on==null){cSel.clear()}chfFresh=false;h.forEach(m=>cSel.add(mod12(m)));cBass=mod12(h[0]);
+ if(!chfOpened&&cSel.size>1){const d=document.querySelector('#what-chord');if(d&&!d.open)d.open=true;chfOpened=true}
+ chfRender()});
 })();
 // 15. Inversions and string sets
 (function(){if(!document.querySelector("#invOut"))return;
