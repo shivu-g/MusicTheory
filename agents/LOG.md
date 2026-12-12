@@ -89,3 +89,4 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Practice page: "Tune up first" strip with the six open-string notes (E2 to E4); tap to hear one, Keep ringing repeats it every few seconds while you tune. Stops when the page is hidden.
 - Scale finder (seen live): the home-note key was cream and looked unpicked next to the white keys. It is now the accent colour with a cream ring. "Chromatic" no longer shows as a match when a real scale fits.
 - Cycle O (02:11 UTC): transposer checked live (Am F C G, capo 5 starred). Scale finder says plain "1 match." when only one scale fits. home.js v32.
+- Cycle P (02:15 UTC): chapters 1 and 3-12 now link the matching tool with a preset (scale finder, chord finder, circle, transposer). style.css v9.
