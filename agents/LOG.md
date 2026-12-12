@@ -63,3 +63,7 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Chapter 3: link to try a song's numbers in the transposer.
 - Chord finder: "Or type it" box (F#m7, Bb, D/F#). Checked live: F#m7, D/F# (1st inversion) and a bad name all behave.
 - Chord finder: among shapes of the same difficulty, fuller voicings (fewer muted strings) come first.
+
+## Cycle J (Dec 12, ~01:45 UTC)
+- Chapter 2 routine: points to the speed trainer on the Practice page; no scale before chapter 3.
+- Chapter pages' small metronome (metro.js, 21 pages) now uses the shared, unlocked audio from common.js (so it plays with the iPhone silent switch on), a louder click, and clicks booked ahead on the audio clock instead of setInterval. Checked: simulated clock gives the right tick count; live start/stop works. Not checked by ear.
