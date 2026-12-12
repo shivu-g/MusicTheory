@@ -49,3 +49,4 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - New drill "Name the ii – V – I" in chapter 13 lesson 1 and on Practice (15 drills now).
 - Capo helper: chord names in each capo row are now spelled in that row's key (capo 4 from C reads A♭ E♭ Fm D♭, not A♭ E♭ Fm C♯). F♯ major spells with sharps to match the key buttons.
 - Scale finder: scale names in sentence case; when the picked notes are exactly a chord it says so ("These notes make C6 (major 6th) or Am7 (minor 7th).").
+- Circle of fifths: the diminished chord of the key now reads B° on the wheel (was labelled Bm while coloured as diminished).

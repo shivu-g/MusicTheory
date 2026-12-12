@@ -409,9 +409,10 @@ function render(){
  RING.forEach(([nm,pc],i)=>{const a=(-90+i*30)*Math.PI/180;
   [[R1,nm,pc,false],[R2,MINR[i],mod12(pc+9),true]].forEach(([R,lbl,p,mn])=>{const x=cx+R*Math.cos(a),y=cy+R*Math.sin(a),isRoot=key.i===i&&key.minor===mn;
    const inK=mn?(m.has(p)||D.has(p)):M.has(p);let fill='var(--card)',stroke='var(--line)',tc='var(--muted)';
+   const dimHere=mn&&!isRoot&&D.has(p)&&!m.has(p);
    if(isRoot){fill='var(--root)';stroke='var(--root)';tc='var(--root-ink)'}
    else if(inK){const f=mn&&D.has(p)&&!m.has(p)?'var(--tritone)':mn?'var(--minor)':'var(--major)';fill=f;stroke=f;tc='#14120f'}
-   s+='<g class="cfn" tabindex="0" role="button" data-i="'+i+'" data-m="'+(mn?1:0)+'" aria-label="'+lbl+(mn?' minor':' major')+(isRoot?', selected':'')+'"><circle cx="'+x+'" cy="'+y+'" r="'+(mn?19:25)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(isRoot?3:1.5)+'"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="'+(mn?13:16)+'" font-weight="700" fill="'+tc+'">'+lbl+(mn?'m':'')+'</text></g>'})});
+   s+='<g class="cfn" tabindex="0" role="button" data-i="'+i+'" data-m="'+(mn?1:0)+'" aria-label="'+lbl+(mn?' minor':' major')+(isRoot?', selected':'')+'"><circle cx="'+x+'" cy="'+y+'" r="'+(mn?19:25)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(isRoot?3:1.5)+'"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="'+(mn?13:16)+'" font-weight="700" fill="'+tc+'">'+lbl+(mn?(dimHere?'°':'m'):'')+'</text></g>'})});
  $('cfSvg').innerHTML=s+'</svg>';
  const t=tonicName()+(key.minor?' minor':' major');$('cfTitle').textContent='Key of '+t;$('cfSig').innerHTML='<b>Key signature:</b> '+sig()+'.';
  const relI=key.minor?RING[key.i][0]+' major':MINR[key.i]+' minor';$('cfRel').innerHTML='<b>Relative '+(key.minor?'major':'minor')+':</b> '+relI+'. Same notes, different home.';
