@@ -339,6 +339,8 @@ function trCompute(){const ch=parseChords(TR.txt),key=detectKey(ch),toMaj=mod12(
 function trRender(){if(!has('trIn'))return;const {ch,key,toMaj,names,srcNames}=trCompute(),sh=mod12(TR.shift),toPc=mod12(key.pc+TR.shift);
  const kn=(pc,minor)=>(minor?KEYMIN:KEYMAJ)[pc]+(minor?' minor':' major');
  $('trKey').textContent=ch.some(c=>!c.bad)?kn(key.pc,key.minor):'no chords yet';
+ if(has('trNum')){const RN=['I','♭II','II','♭III','III','IV','♯IV','V','♭VI','VI','♭VII','VII'],num=c=>{let r=RN[mod12(c.pc-key.pc)];const q=qualOf(c.t);if(q!=='M')r=r.replace(/[IV]+/,x=>x.toLowerCase());return q==='d'?r+'°':r};
+  const ok0=ch.filter(c=>!c.bad);$('trNum').textContent=ok0.map(num).join(' – ');$('trNumRow').hidden=!ok0.length}
  noteStrip('trTo',(key.minor?KEYMIN.map(n=>n+'m'):KEYMAJ),p=>p===toPc?'on':p===key.pc?'home':'',p=>{TR.shift=mod12(p-key.pc);TR.capo=null;trRender()},'New key');
  const signed=TR.shift>6?TR.shift-12:TR.shift;
  $('trShift').textContent=signed===0?'Tap a key above to move the song. The outlined key is where it starts.':`${signed>0?'Up':'Down'} ${Math.abs(signed)} half step${Math.abs(signed)>1?'s':''}: ${kn(key.pc,key.minor)} → ${kn(toPc,key.minor)}`;
