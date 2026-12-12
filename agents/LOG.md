@@ -77,3 +77,4 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Chord finder links: the address bar now carries the chord (?chord=Bbmaj7), so sharing the page opens the same chord. Checked live.
 - Transposer and scale finder links too: ?chords=G Em C D&up=2 and ?notes=2-4-6-7-9-11-1&home=2 reopen the same song or notes. Both checked live (G Em C D up 2 gives A F♯m D E with capo 2 starred; the D major notes give D major as an exact match).
 - Circle of fifths links: ?key=Eb or ?key=F#m opens that key. Checked live (F♯m, 3 sharps).
+- Copy link button at the top of each of the four tools, so the shareable link is easy to find.

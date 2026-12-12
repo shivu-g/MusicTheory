@@ -322,3 +322,7 @@ body[data-home] .cfname input{flex:1 1 140px;min-width:0;background:#0f1514;colo
 body[data-home] .cfc{cursor:pointer}body[data-home] .cfc:focus-visible{outline:none}body[data-home] .cfc:focus-visible circle{stroke:var(--ink);stroke-width:2;stroke-dasharray:4 4}
 
 .book .steps.live i:nth-child(-n+3){background:#bfae84}.book .steps.live i.on{background:#7d6b42}.book .steps.live i.half{background:linear-gradient(90deg,#7d6b42 50%,#bfae84 50%)}
+.crumb{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.copylink{font:inherit;font-size:.9rem;font-weight:700;color:var(--muted);background:none;border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.copylink:hover{color:var(--ink);border-color:var(--muted)}
+.copylink:focus-visible{outline:2px solid var(--ink);outline-offset:2px}

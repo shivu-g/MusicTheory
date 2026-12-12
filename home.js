@@ -464,6 +464,10 @@ function initBook(){const b=document.querySelector('a.book'),st=b&&b.querySelect
  const nx=cnt.findIndex((n,c)=>n<T[c]),sp=b.querySelector('span:not(.steps)'),done=cnt.filter((n,c)=>n>=T[c]).length;
  if(sp)sp.textContent=nx<0?'All 13 chapters done. Revisit any chapter or keep drilling on the Practice page.':(cnt[nx]?'Chapter '+(nx+1)+' in progress: '+cnt[nx]+' of '+T[nx]+' checks ticked.':'Next up: chapter '+(nx+1)+'.')+(done?' '+done+' of 13 chapters done.':'');
 }
-function init(){audioDebug();initBook();initMetro();initChords();initScales();initTranspose();initCircle();initNav()}
+/* ---------- copy a link to the page as it is now ---------- */
+function initCopy(){document.querySelectorAll('[data-copylink]').forEach(b=>{const t=b.textContent;b.onclick=async()=>{const u=location.href;let ok=false;try{await navigator.clipboard.writeText(u);ok=true}catch(e){}
+ if(!ok){try{const a=document.createElement('textarea');a.value=u;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}catch(e){}}
+ b.textContent=ok?'Link copied':'Copy the address bar';setTimeout(()=>{b.textContent=t},1800)}})}
+function init(){audioDebug();initBook();initCopy();initMetro();initChords();initScales();initTranspose();initCircle();initNav()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
