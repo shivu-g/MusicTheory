@@ -92,3 +92,7 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Cycle P (02:15 UTC): chapters 1 and 3-12 now link the matching tool with a preset (scale finder, chord finder, circle, transposer). style.css v9.
 - Cycle Q (02:15 UTC): chapter 8 tool link checked live (opens chord finder on Cmaj7, x32000 first); tightened the gap above it. style.css v10.
 - Cycle R (02:21 UTC): chord finder link or typed chord with a plain root (C, Cmaj7) now resets note spelling to Common instead of keeping an old ♭ setting. home.js v33.
+
+## Cycle S (Dec 12, ~02:22 UTC)
+- Chapter 2 now links the home page metronome, which has the time signature picker, so 3/4 and 6/8 can be heard while reading. Live check at 500px: pass.
+- Live regression: chapter 1, chapter 2, index all render; trytool lines sit under the needs line.
