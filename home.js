@@ -175,7 +175,7 @@ const standard=(rootPc,iv,bassIv)=>{const l=fingerings(rootPc,iv,bassIv),ok=l.fi
 const subOf=(v,u)=>{if(v===u||v.played>=u.played)return false;for(let s=0;s<6;s++)if(v.fr[s]>=0&&v.fr[s]!==u.fr[s])return false;return true};
 // drop near-duplicates: of two shapes where one is the other minus a string, keep the easier (on a tie, the fuller one)
 function dedupe(list){const c=list.filter(v=>v.cat!=='high').slice(0,400);const drop=new Set();
- for(const v of c)for(const u of c){if(!subOf(v,u))continue;if(u.sc<=v.sc)drop.add(v);else drop.add(u)}
+ for(const v of c)for(const u of c){if(!subOf(v,u))continue;if(u.sc-v.sc>2.5||(u.label==='Hard'&&v.label!=='Hard'))drop.add(u);else drop.add(v)}
  return list.filter(v=>!drop.has(v))}
 function pickShapes(list){const res={open:[],barre:[],closed:[]},seen=new Set();list=dedupe(list);
  for(const v of list){if(!res[v.cat])continue;const k=v.cat+'|'+(v.cat==='open'?v.bassS+'|'+v.played:v.fm+'|'+v.bassS);if(seen.has(k))continue;seen.add(k);if(res[v.cat].length<8)res[v.cat].push(v)}
