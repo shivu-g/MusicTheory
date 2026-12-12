@@ -91,3 +91,4 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Cycle O (02:11 UTC): transposer checked live (Am F C G, capo 5 starred). Scale finder says plain "1 match." when only one scale fits. home.js v32.
 - Cycle P (02:15 UTC): chapters 1 and 3-12 now link the matching tool with a preset (scale finder, chord finder, circle, transposer). style.css v9.
 - Cycle Q (02:15 UTC): chapter 8 tool link checked live (opens chord finder on Cmaj7, x32000 first); tightened the gap above it. style.css v10.
+- Cycle R (02:21 UTC): chord finder link or typed chord with a plain root (C, Cmaj7) now resets note spelling to Common instead of keeping an old ♭ setting. home.js v33.
