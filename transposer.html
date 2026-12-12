@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="home.css?v=12">
+<link rel="stylesheet" href="home.css?v=13">
 <meta name="theme-color" content="#1c2422">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -43,29 +43,36 @@
 <main id="main" class="toolmain">
 <p class="crumb"><a href="index.html">All tools</a></p>
 <section class="toolsec toolpage" id="transpose">
-  <h1 class="tooltitle">Chord transposer &amp; capo helper</h1>
-  <p class="sub">Type or add chords, then move them to a new key. Each chord shows the shape before and after. When the new shape is hard you get an easier shape or a simpler chord that does the same job. The capo helper lists which open shapes to play for each capo fret.</p>
-  <div class="card">
-    <label class="lab" for="trIn">Your chords (spaces or commas between them)</label>
-    <textarea class="trin" id="trIn" spellcheck="false" autocomplete="off" placeholder="G D Em C"></textarea>
-    <div class="ctl"><div class="grp"><span class="lab">Add</span><select id="trAddRoot" aria-label="Root of chord to add"></select><select id="trAddType" aria-label="Type of chord to add"></select><button type="button" id="trAdd">+ Add chord</button><button type="button" id="trClear">Clear</button></div></div>
-    <p class="sub">Key found: <b id="trKey"></b> <span id="trBad" class="cap"></span></p>
-    <div class="ctl"><div class="grp"><span class="lab">Move to</span><select id="trTo" aria-label="New key"></select></div><div class="grp"><button type="button" id="trDn" aria-label="Down a half step">− ½ step</button><button type="button" id="trUp" aria-label="Up a half step">+ ½ step</button><button type="button" id="trReset">Reset</button></div></div>
-    <p class="sub" id="trShift"></p>
-    <div class="ctl"><span class="trout" id="trOut" aria-live="polite"></span><button type="button" class="pbtn go" id="trPlay">▶ Play the new chords</button></div>
-    <div class="trcards" id="trCards"></div>
-    <h3>Capo helper</h3>
-    <p class="cap">Keeps the sound of the new key and changes only the shapes you finger. ★ marks the easiest set. Click a row to see its shapes.</p>
-    <div class="caprows" id="capoRows"></div>
-    <p class="sub" id="capoNote"></p>
-    <div class="caposhapes" id="capoShapes"></div>
+  <div class="toolhead">
+    <h1 class="tooltitle">Transposer &amp; capo</h1>
+    <p class="sub">Type your song's chords, tap a new key, and see the new shapes. The capo helper finds the fret that gives you the easiest shapes.</p>
   </div>
+  <div class="panel pick">
+    <div class="pickrow"><label class="lab" for="trIn">Your chords</label>
+      <div class="types"><textarea class="trin" id="trIn" spellcheck="false" autocomplete="off" placeholder="G D Em C"></textarea>
+        <div class="chips" id="trQuick" aria-label="Tap to add a chord"></div>
+        <div class="chips"><select id="trAddRoot" aria-label="Root of chord to add"></select><select id="trAddType" aria-label="Type of chord to add"></select><button type="button" id="trAdd">Add</button><button type="button" id="trClear">Clear all</button></div>
+        <p class="cap">Key of your song: <b id="trKey"></b> <span id="trBad"></span></p></div></div>
+    <div class="pickrow"><span class="lab">New key</span>
+      <div class="types"><div id="trTo"></div>
+        <div class="chips"><button type="button" id="trDn" aria-label="Down a half step">− Half step</button><button type="button" id="trUp" aria-label="Up a half step">+ Half step</button><button type="button" id="trReset">Back to the original key</button></div>
+        <p class="cap" id="trShift"></p></div></div>
+  </div>
+  <div class="readout"><span class="trout" id="trOut" aria-live="polite"></span><div class="plays"><button type="button" class="pbtn go" id="trPlay">▶ Play the new chords</button></div></div>
+  <h2 class="sec">Shapes before and after</h2>
+  <p class="cap">When a new shape is hard you also get an easier shape, or a simpler chord that does the same job.</p>
+  <div class="trcards" id="trCards"></div>
+  <h2 class="sec">Capo helper</h2>
+  <p class="cap">A capo keeps the sound of the new key and changes only the shapes you finger. ★ marks the easiest fret. Tap a row to see its shapes. Leave the key unchanged to find a capo for a song as it is.</p>
+  <div class="caprows" id="capoRows"></div>
+  <p class="sub" id="capoNote"></p>
+  <div class="caposhapes" id="capoShapes"></div>
 </section>
 
 <footer class="foot"><a href="index.html">All tools</a><a href="learning.html">Learning</a><a href="tools.html">More tools</a><a href="#top">Back to top</a></footer>
 </main>
 <script src="common.js?v=13"></script>
 <script src="neck.js"></script>
-<script src="home.js?v=8"></script>
+<script src="home.js?v=9"></script>
 </body>
 </html>

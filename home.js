@@ -332,9 +332,9 @@ function trCompute(){const ch=parseChords(TR.txt),key=detectKey(ch),toMaj=mod12(
 function trRender(){if(!has('trIn'))return;const {ch,key,toMaj,names,srcNames}=trCompute(),sh=mod12(TR.shift),toPc=mod12(key.pc+TR.shift);
  const kn=(pc,minor)=>(minor?KEYMIN:KEYMAJ)[pc]+(minor?' minor':' major');
  $('trKey').textContent=ch.some(c=>!c.bad)?kn(key.pc,key.minor):'no chords yet';
- $('trTo').innerHTML=(key.minor?KEYMIN:KEYMAJ).map((n,i)=>`<option value="${i}"${i===toPc?' selected':''}>${n}${key.minor?' minor':' major'}</option>`).join('');
+ noteStrip('trTo',(key.minor?KEYMIN.map(n=>n+'m'):KEYMAJ),p=>p===toPc?'on':p===key.pc?'home':'',p=>{TR.shift=mod12(p-key.pc);TR.capo=null;trRender()},'New key');
  const signed=TR.shift>6?TR.shift-12:TR.shift;
- $('trShift').textContent=signed===0?'No change yet. Pick a new key or use the half-step buttons.':`${signed>0?'Up':'Down'} ${Math.abs(signed)} half step${Math.abs(signed)>1?'s':''}: ${kn(key.pc,key.minor)} → ${kn(toPc,key.minor)}`;
+ $('trShift').textContent=signed===0?'Tap a key above to move the song. The outlined key is where it starts.':`${signed>0?'Up':'Down'} ${Math.abs(signed)} half step${Math.abs(signed)>1?'s':''}: ${kn(key.pc,key.minor)} → ${kn(toPc,key.minor)}`;
  const bad=ch.filter(c=>c.bad).map(c=>c.raw);$('trBad').textContent=bad.length?'Not read as chords: '+bad.join(', '):'';
  // cards: before and after shapes, plus an easier way when the new shape is hard
  const ok=ch.filter(c=>!c.bad);
@@ -364,13 +364,15 @@ function capoRender(ok,sh,names){if(!has('capoRows'))return;if(!ok.length){$('ca
  $('capoShapes').innerHTML=row.shapes.map(s=>{const nm=NOTES[s.pc]+s.c.suf+(s.bp>=0?'/'+NOTES[s.bp]:''),real=chordName(s.c,sh,names);
   return `<div class="trway"><b>${esc(nm)}${row.cp?` <span class="cap">sounds ${esc(real)}</span>`:''}</b>${s.v?boxFor(s.v,s.pc,s.c.t,nm+' shape, '+(row.cp?'capo '+row.cp:'no capo'),row.cp):'<p class="cap">no shape</p>'}${s.v?`<span class="frs">${fretStr(s.v)}</span><span class="cap"><i class="dif ${s.v.label}"></i>${s.v.label}</span>`:''}</div>`}).join('')}
 function initTranspose(){if(!has('trIn'))return;
+ const qc=new URLSearchParams(location.search).get('chords');if(qc){TR.txt=qc.slice(0,300);TR.shift=0;TR.capo=null}
  $('trIn').value=TR.txt;
  const go=()=>{TR.txt=$('trIn').value;TR.capo=null;trRender()};
  $('trIn').addEventListener('input',go);
  $('trUp').onclick=()=>{TR.shift=mod12(TR.shift+1);TR.capo=null;trRender()};
  $('trDn').onclick=()=>{TR.shift=mod12(TR.shift-1);TR.capo=null;trRender()};
  $('trReset').onclick=()=>{TR.shift=0;TR.capo=null;trRender()};
- $('trTo').addEventListener('change',e=>{const {key}=trCompute();TR.shift=mod12(+e.target.value-key.pc);TR.capo=null;trRender()});
+ if(has('trQuick')){const Q=['C','D','E','F','G','A','Am','Dm','Em','Bm','B7','E7','A7','B♭','F♯m'];$('trQuick').innerHTML=Q.map(q=>`<button type="button" data-q="${q}">${q}</button>`).join('');
+  $('trQuick').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;$('trIn').value=($('trIn').value.trim()+' '+b.dataset.q).trim();go()}}
  $('trAddRoot').innerHTML=NOTES.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
  $('trAddType').innerHTML=CT.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');
  $('trAdd').onclick=()=>{const t=CTX[$('trAddType').value],nm=NOTES[+$('trAddRoot').value]+t.suf;$('trIn').value=($('trIn').value.trim()+' '+nm).trim();go()};
@@ -409,10 +411,17 @@ function render(){
  const t=tonicName()+(key.minor?' minor':' major');$('cfTitle').textContent='Key of '+t;$('cfSig').innerHTML='<b>Key signature:</b> '+sig()+'.';
  const relI=key.minor?RING[key.i][0]+' major':MINR[key.i]+' minor';$('cfRel').innerHTML='<b>Relative '+(key.minor?'major':'minor')+':</b> '+relI+'. Same notes, different home.';
  $('cfChords').innerHTML=ch.map(c=>'<button type="button" class="cfch" data-play="mc:'+c.midi.join(',')+'|'+c.midi.join(',')+'" aria-label="Play '+c.name+'"><i>'+c.rn+'</i><b>'+c.name+'</b><span>'+c.notes+'</span></button>').join('');
- btns('cfKeys',RING.map(r=>r[0]),key.minor?-1:key.i,i=>{key={i,minor:false};render()})}
+ if(has('cfKeys'))btns('cfKeys',RING.map(r=>r[0]),key.minor?-1:key.i,i=>{key={i,minor:false};render()});
+ if(has('cfProgs')){const P=key.minor?PROG_MIN:PROG_MAJ;
+  $('cfProgs').innerHTML=P.map(([nm,steps,why],k)=>{const cs=steps.map(d=>ch[d]),names=cs.map(c=>c.name.replace('°','dim'));
+   return `<div class="prog cfprog"><div class="prn"><b>${esc(cs.map(c=>c.name).join('  '))}</b><span>${esc(steps.map(d=>ch[d].rn).join(' – '))} · ${esc(why)}</span></div><div class="plays"><button type="button" class="pbtn" data-prog="${k}" aria-label="Play ${esc(nm)}">▶ Play</button><a class="pbtn" href="transposer.html?chords=${encodeURIComponent(names.join(' '))}">Shapes &amp; capo</a></div></div>`}).join('')}}
+const PROG_MAJ=[['pop',[0,4,5,3],'the most used pop order'],['three chord',[0,3,4,0],'blues, rock and folk'],['fifties',[0,5,3,4],'doo-wop and ballads'],['sad pop',[5,3,0,4],'starts on the minor chord'],['jazz turn',[1,4,0,0],'the ii–V–I of jazz']];
+const PROG_MIN=[['epic',[0,5,2,6],'film and rock'],['minor three',[0,3,4,0],'minor blues feel'],['descending',[0,6,5,6],'falls step by step'],['andalusian',[0,6,5,4],'flamenco sound']];
+function playProg(cs){cs.forEach((c,k)=>{const t0=k*1.05;c.midi.forEach((x,j)=>tone(x,t0+.035*j,1.2))})}
 function pick(g){key={i:+g.dataset.i,minor:g.dataset.m==='1'};render();const c=chords()[0];tone(c.midi[0],0,1.1);c.midi.slice(1).forEach((x,k)=>tone(x,.03*(k+1),1.4))}
 $('cfSvg').addEventListener('click',e=>{const g=e.target.closest('.cfn');if(g)pick(g)});
 $('cfSvg').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest('.cfn');if(!g)return;e.preventDefault();pick(g);const f=document.querySelector('#cfSvg .cfn[data-i="'+key.i+'"][data-m="'+(key.minor?1:0)+'"]');if(f)f.focus()});
+$('cfProgs')&&$('cfProgs').addEventListener('click',e=>{const b=e.target.closest('[data-prog]');if(!b)return;const P=key.minor?PROG_MIN:PROG_MAJ,ch=chords();playProg(P[+b.dataset.prog][1].map(d=>ch[d]))});
 $('cfScale').onclick=()=>{const sc=key.minor?MINS:MAJS,b=48+tonicPc();play('m:'+sc.concat([12]).map(x=>b+x).join(','))};
 render()}
 

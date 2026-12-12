@@ -236,3 +236,22 @@ body[data-home] .eyebrow{text-transform:none;letter-spacing:0;font:600 .95rem va
 .drawer b{font:700 1.5rem var(--display)}
 .drawer span{color:var(--muted);font-size:.92rem}
 .drawer:hover{border-color:var(--muted)}
+
+/* ---------- circle of fifths page ---------- */
+body[data-home] .cfwrap{justify-content:flex-start;gap:24px;margin:0}
+body[data-home] .cfwrap svg{width:min(440px,92vw);height:auto}
+body[data-home] .cfinfo{display:flex;flex-direction:column;gap:10px;max-width:46ch}
+body[data-home] .cfinfo h3{font:700 2.2rem/1 var(--display);color:var(--acc)}
+body[data-home] .cfn{cursor:pointer}
+body[data-home] .chain{gap:8px}
+body[data-home] .cfch{padding:10px 14px;min-width:84px}
+body[data-home] .cfch i{font:600 .95rem var(--display);color:var(--muted)}
+body[data-home] .cfch b{font:700 1.45rem/1.05 var(--display)}
+body[data-home] .cfch span{font-size:.78rem}
+.progs{display:flex;flex-direction:column;gap:8px}
+body[data-home] .cfprog{min-width:0;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px}
+.cfprog .prn{display:flex;flex-direction:column;gap:2px}
+.cfprog .prn b{font:700 1.5rem var(--display);word-spacing:.3em}
+.cfprog .prn span{font-size:.85rem;color:var(--muted)}
+body[data-home] a.pbtn{display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;border:1.5px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:.9rem;background:var(--card)}
+body[data-home] a.pbtn:hover{border-color:var(--muted)}
