@@ -315,8 +315,8 @@ function detectKey(ch){const ok=ch.filter(c=>!c.bad);if(!ok.length)return{pc:0,m
  for(let k=0;k<12;k++){let s=0;ok.forEach((c,i)=>{const q=qualOf(c.t),hit=DIA_M.some(([d,dq])=>mod12(k+d)===c.pc&&(dq===q||(dq==='M'&&q==='M')));if(hit)s+=1;if(i===0&&c.pc===k)s+=.6;if(i===0&&c.pc===mod12(k+9))s+=.5;if(i===ok.length-1&&(c.pc===k||c.pc===mod12(k+9)))s+=.3});
   if(!best||s>best.s)best={k,s}}
  const f=ok[0],minor=qualOf(f.t)==='m'&&f.pc===mod12(best.k+9);return{pc:minor?mod12(best.k+9):best.k,minor,majPc:best.k}}
-const FLATMAJ=new Set([5,10,3,8,1,6]);// F B♭ E♭ A♭ D♭ G♭ use flats
-function namesForKey(majPc){return FLATMAJ.has(majPc)?FLN:[2,4,6,9,11].includes(majPc)?SHN:NOTES}
+const FLATMAJ=new Set([5,10,3,8,1]);// F B♭ E♭ A♭ D♭ use flats; F♯ uses sharps, matching the key buttons
+function namesForKey(majPc){return FLATMAJ.has(majPc)?FLN:[2,4,6,7,9,11].includes(majPc)?SHN:NOTES}
 const KEYMAJ=['C','D♭','D','E♭','E','F','F♯','G','A♭','A','B♭','B'],KEYMIN=['C','C♯','D','E♭','E','F','F♯','G','G♯','A','B♭','B'];
 function chordName(c,shift,names){if(c.bad)return c.raw;const r=names[mod12(c.pc+shift)];return r+c.suf+(c.bass>=0?'/'+names[mod12(c.bass+shift)]:'')}
 function bestFor(pc,t,bassPc){const bi=bassPc>=0?t.iv.findIndex(x=>mod12(x)===mod12(bassPc-pc)):-1;let v=bi>0?standard(pc,t.iv,t.iv[bi]):null;return v||standard(pc,t.iv,0)}
@@ -350,19 +350,19 @@ function trRender(){if(!has('trIn'))return;const {ch,key,toMaj,names,srcNames}=t
  $('trOut').textContent=ok.map(c=>chordName(c,sh,names)).join('  ');
  const prog=ok.map(c=>{const v=bestFor(mod12(c.pc+sh),c.t,c.bass>=0?mod12(c.bass+sh):-1);return v?v.midis:pianoVoicing(mod12(c.pc+sh),c.t,0)});
  if(prog.length)$('trPlay').dataset.play='c'.repeat(Math.max(2,prog.length))+':'+prog.map(m=>m.join(',')).join('|')+(prog.length<2?'|'+prog[0].join(','):'');else delete $('trPlay').dataset.play;$('trPlay').disabled=!prog.length;
- capoRender(ok,sh,names);store.set('gtm-home-tr',{txt:TR.txt,shift:TR.shift})}
+ capoRender(ok,sh,names,toMaj);store.set('gtm-home-tr',{txt:TR.txt,shift:TR.shift})}
 function dropNote(a,b){const gone=a.iv.filter(x=>!b.iv.includes(x));return gone.map(x=>ivLab(a,x)).join(' and ')||'colour note'}
 // capo helper: for each capo fret, the shapes you would finger so the song still sounds in the new key
 function capoTable(ok,sh){const rows=[];for(let cp=0;cp<=9;cp++){let tot=0,miss=0;const shapes=ok.map(c=>{const pc=mod12(c.pc+sh-cp),bp=c.bass>=0?mod12(c.bass+sh-cp):-1,v=bestFor(pc,c.t,bp);if(!v)miss++;tot+=v?v.sc:9;return{c,pc,bp,v}});
  rows.push({cp,tot:tot+cp*.15+miss*5,shapes,easy:shapes.filter(s=>s.v&&s.v.label==='Easy').length})}
  const best=rows.reduce((a,b)=>b.tot<a.tot?b:a,rows[0]);return{rows,best}}
-function capoRender(ok,sh,names){if(!has('capoRows'))return;if(!ok.length){$('capoRows').innerHTML='';$('capoShapes').innerHTML='';return}
+function capoRender(ok,sh,names,toMaj){const nk=cp=>toMaj==null?NOTES:namesForKey(mod12(toMaj-cp));if(!has('capoRows'))return;if(!ok.length){$('capoRows').innerHTML='';$('capoShapes').innerHTML='';return}
  const {rows,best}=capoTable(ok,sh);if(TR.capo==null||TR.capo>9)TR.capo=best.cp;
- $('capoRows').innerHTML=rows.map(r=>{const shapeNames=r.shapes.map(s=>NOTES[s.pc]+s.c.suf+(s.bp>=0?'/'+NOTES[s.bp]:''));
+ $('capoRows').innerHTML=rows.map(r=>{const N=nk(r.cp),shapeNames=r.shapes.map(s=>N[s.pc]+s.c.suf+(s.bp>=0?'/'+N[s.bp]:''));
   return `<button type="button" class="caporow${TR.capo===r.cp?' on':''}${r.easy?'':' meh'}" data-cp="${r.cp}" aria-pressed="${TR.capo===r.cp}"><b>${r.cp?'Capo '+r.cp:'No capo'}${r===best?' ★':''}</b><span>${esc(shapeNames.join('  '))}</span><i>${r.easy} of ${r.shapes.length} easy</i></button>`}).join('');
  const row=rows[TR.capo];
  $('capoNote').textContent=(row.cp?`Capo on fret ${row.cp}: finger these shapes and the song sounds in the new key.`:'Without a capo you play the new chords as they are.')+(row===best?' This is the easiest capo position for these chords.':` The ★ row (${best.cp?'capo '+best.cp:'no capo'}) is the easiest.`);
- $('capoShapes').innerHTML=row.shapes.map(s=>{const nm=NOTES[s.pc]+s.c.suf+(s.bp>=0?'/'+NOTES[s.bp]:''),real=chordName(s.c,sh,names);
+ $('capoShapes').innerHTML=row.shapes.map(s=>{const N=nk(row.cp),nm=N[s.pc]+s.c.suf+(s.bp>=0?'/'+N[s.bp]:''),real=chordName(s.c,sh,names);
   return `<div class="trway"><b>${esc(nm)}${row.cp?` <span class="cap">sounds ${esc(real)}</span>`:''}</b>${s.v?boxFor(s.v,s.pc,s.c.t,nm+' shape, '+(row.cp?'capo '+row.cp:'no capo'),row.cp):'<p class="cap">no shape</p>'}${s.v?`<span class="frs">${fretStr(s.v)}</span><span class="cap"><i class="dif ${s.v.label}"></i>${s.v.label}</span>`:''}</div>`}).join('')}
 function initTranspose(){if(!has('trIn'))return;
  const qc=new URLSearchParams(location.search).get('chords');if(qc){TR.txt=qc.slice(0,300);TR.shift=0;TR.capo=null}
@@ -378,7 +378,7 @@ function initTranspose(){if(!has('trIn'))return;
  $('trAddType').innerHTML=CT.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');
  $('trAdd').onclick=()=>{const t=CTX[$('trAddType').value],nm=NOTES[+$('trAddRoot').value]+t.suf;$('trIn').value=($('trIn').value.trim()+' '+nm).trim();go()};
  $('trClear').onclick=()=>{$('trIn').value='';go()};
- $('capoRows').addEventListener('click',e=>{const b=e.target.closest('.caporow');if(!b)return;TR.capo=+b.dataset.cp;const {ch,names}=trCompute();capoRender(ch.filter(c=>!c.bad),mod12(TR.shift),names)});
+ $('capoRows').addEventListener('click',e=>{const b=e.target.closest('.caporow');if(!b)return;TR.capo=+b.dataset.cp;const {ch,names,toMaj}=trCompute();capoRender(ch.filter(c=>!c.bad),mod12(TR.shift),names,toMaj)});
  trRender()}
 
 /* =====================================================================

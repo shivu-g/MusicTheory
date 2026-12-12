@@ -47,3 +47,4 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Full course page: sentence-case names, selected chord chip visible again.
 - Chapter top bar is two rows on phones (Prev and Next stay at the foot).
 - New drill "Name the ii – V – I" in chapter 13 lesson 1 and on Practice (15 drills now).
+- Capo helper: chord names in each capo row are now spelled in that row's key (capo 4 from C reads A♭ E♭ Fm D♭, not A♭ E♭ Fm C♯). F♯ major spells with sharps to match the key buttons.
