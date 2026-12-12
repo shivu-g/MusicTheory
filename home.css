@@ -360,3 +360,22 @@ body[data-home] .capopick select{min-height:36px;padding:4px 10px;border-radius:
 body[data-home] .degtop .chain{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 body[data-home] .degtop .cfch{min-width:0;padding:8px 4px;text-align:center}
 @media (max-width:560px){body[data-home] .degtop .cfch b{font-size:1.15rem}body[data-home] .degtop .cfch span{font-size:.62rem;letter-spacing:0}}
+/* extra tools: collapsible sections, More tools hub */
+.xdetails{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.xd{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;scroll-margin-top:90px}
+.xd>summary{cursor:pointer;padding:14px 44px 14px 16px;list-style:none;display:flex;flex-direction:column;gap:3px;position:relative}
+.xd>summary::-webkit-details-marker{display:none}
+.xd>summary::after{content:"+";position:absolute;right:16px;top:12px;font-size:1.5rem;line-height:1;color:var(--acc)}
+.xd[open]>summary::after{content:"\2212"}
+.xd>summary b{font-size:1.05rem}
+.xd>summary span{color:var(--muted);font-size:.9rem}
+.xbody{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px}
+.xbody>p{margin:0;color:var(--muted)}
+.xlist{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.xcard{display:flex;flex-direction:column;gap:4px;padding:16px;background:var(--panel);border:1.5px solid var(--line);border-radius:16px;color:var(--ink);text-decoration:none}
+.xcard:hover,.xcard:focus-visible{border-color:var(--acc)}
+.xcard b{font-size:1.1rem}
+.xcard span{color:var(--muted)}
+.xmoved{line-height:1.6;padding-left:1.2em;color:var(--muted)}
+.xmoved a,.xjump{color:var(--acc)}
+.crumb a+a{margin-left:12px}

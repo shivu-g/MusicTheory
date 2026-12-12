@@ -100,6 +100,15 @@
     <p class="cap">Three-note stacks through the Dorian mode. Most are two perfect 4ths (a straight line across the strings); the ones marked in red contain a tritone.</p>
   </div>
   <div class="tip"><b>How to use them.</b> Over a single minor 7 chord, any of the seven shapes from that chord's Dorian mode will work. Slide between two neighbours for movement without changing the harmony.</div>
+  <div class="xexplore" id="fourths-explorer">
+  <h3>Explore further: Fourths voicing generator</h3>
+  <p>The same idea with any seven-note scale and with four-note stacks. Melodic and harmonic minor give more stacks with a tritone or an unusual gap, which is where their darker colour comes from.</p>
+  <div class="card">
+    <div class="ctl"><div class="grp"><span class="lab">Scale</span><span class="grp" id="qxScale"></span></div><div class="grp"><span class="lab">Notes</span><span class="grp" id="qxParts"></span></div></div>
+    <div class="ctl"><div class="grp"><span class="lab">Root</span><span class="grp" id="qxRoot"></span></div><button type="button" class="pbtn" id="qxPlay">▶ Play all seven</button></div>
+    <div class="shapes" id="qxOut" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))"></div>
+  </div>
+  </div>
 </section>
 <section id="lesson-7">
   <div class="lhd"><span class="num">7</span><span class="badge deep">Go deeper</span></div>
@@ -211,6 +220,7 @@ function drawMS(){const [n,Sx,c]=MS[Ms.m],r=RMAJ[Ms.root],pc=pcOf(r),b=base(pc)-
 drawMS();
 })();
 </script>
+<script src="extras.js?v=1"></script>
 <script src="metro.js?v=2"></script>
 </body>
 </html>

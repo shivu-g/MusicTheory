@@ -97,6 +97,15 @@
     <div class="scroll"><div id="tpNeck" style="min-width:720px"></div></div>
     <p class="cap">Orange dots are the first triad, blue dots the second.</p>
   </div>
+  <div class="xexplore" id="triad-sets">
+  <h3>Explore further: Triad sets across all 12 notes</h3>
+  <p>A more experimental idea: some sets of four triads use all twelve notes with none repeated. Each fragment still sounds like an ordinary chord, so lines built from them are free of any key but never random.</p>
+  <div class="card">
+    <div class="ctl"><div class="grp"><span class="lab">Start on</span><span class="grp" id="ttRoot"></span></div><div class="grp"><span class="lab">Set</span><span class="grp" id="ttSet"></span></div><button type="button" class="pbtn" id="ttPlay">▶ Play the set</button></div>
+    <div class="sd" id="ttOut"></div>
+    <p class="cap" id="ttInfo"></p>
+  </div>
+  </div>
 </section>
 <section id="lesson-8">
   <div class="lhd"><span class="num">8</span><span class="badge core">Core</span></div>
@@ -134,6 +143,16 @@
       <div class="crow"><b><span class="cn2">4</span>Ear</b><span>Play intervals or cadences from this guide with your eyes closed and name them.</span><span class="ex">4 min</span></div>
       <div class="crow"><b><span class="cn2">5</span>Music</b><span>Improvise over a loop or play a song, using today's idea at least once.</span><span class="ex">8 min</span></div>
     </div></div>
+  </div>
+  <div class="xexplore" id="notes-per-string">
+  <h3>Explore further: Notes-per-string explorer</h3>
+  <p>How many notes you play on each string decides the shape of a scale. Three per string gives even patterns. Two per string makes a compact shape that drifts toward the nut. Four per string slides up the neck for long runs.</p>
+  <div class="card">
+    <div class="ctl"><div class="grp"><span class="lab">Scale</span><span class="grp" id="npScale"></span></div><div class="grp"><span class="lab">Per string</span><span class="grp" id="npN"></span></div></div>
+    <div class="ctl"><div class="grp"><span class="lab">Key</span><span class="grp" id="npRoot"></span></div><div class="grp"><span class="lab">Start on degree</span><span class="grp" id="npDeg"></span></div><button type="button" class="pbtn" id="npPlay">▶ Play</button></div>
+    <div class="scroll"><div id="npNeck" style="min-width:820px"></div></div>
+    <p class="cap">Numbers are scale degrees. Four-per-string patterns need a position shift on every string.</p>
+  </div>
   </div>
 </section>
 <section id="lesson-10">
@@ -227,6 +246,7 @@ function drawTP(){const r=RMAJ[Tp.root],pc=pcOf(r),[nm,ct,pr,sn]=TP[Tp.t],b=60+p
 drawTP();
 })();
 </script>
+<script src="extras.js?v=1"></script>
 <script src="metro.js?v=2"></script>
 </body>
 </html>

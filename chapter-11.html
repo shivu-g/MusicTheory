@@ -28,6 +28,18 @@
     <div class="scroll"><div id="jmFret" style="min-width:720px"></div></div>
     <div class="scroll"><div id="jmPiano" style="min-width:420px;max-width:620px"></div></div>
   </div>
+  <div class="xexplore" id="minor-modes">
+  <h3>Explore further: Melodic and harmonic minor modes</h3>
+  <p>The scales above are the ones used most. Here are all fourteen modes of melodic and harmonic minor, each with its own home chord.</p>
+  <div class="card">
+    <div class="ctl"><div class="grp"><span class="lab">Parent</span><span class="grp" id="mmFam"></span></div></div>
+    <div class="ctl"><div class="grp"><span class="lab">Mode</span><span class="grp" id="mmMode"></span></div></div>
+    <div class="ctl"><div class="grp"><span class="lab">Root</span><span class="grp" id="mmRoot"></span></div><button type="button" class="pbtn" id="mmPlay">▶ Chord, then scale</button></div>
+    <p id="mmInfo"></p>
+    <div class="scroll"><div id="mmFret" style="min-width:720px"></div></div>
+    <div class="scroll"><div id="mmPiano" style="min-width:420px;max-width:620px"></div></div>
+  </div>
+  </div>
 </section>
 <section id="lesson-2">
   <div class="lhd"><span class="num">2</span><span class="badge core">Core</span></div>
@@ -214,6 +226,7 @@ function drawSym(){const r=RMAJ[Y.root],pc=pcOf(r),y=SY[Y.t],map={};btns('syRoot
 drawSym();
 })();
 </script>
+<script src="extras.js?v=1"></script>
 <script src="metro.js?v=2"></script>
 </body>
 </html>

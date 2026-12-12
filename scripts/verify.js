@@ -19,7 +19,8 @@ const HUBS = ['core', 'guitar', 'keyboard', 'drums'];
 const KLESSONS = [1, 2, 3, 4, 5, 6].map(n => 'keyboard-' + n);
 const DLESSONS = [1, 2, 3, 4, 5, 6].map(n => 'drums-' + n);
 const TOOLPAGES = ['chord-finder', 'scale-finder', 'transposer', 'circle-of-fifths', 'learning'];
-const PAGES = ['index', ...TOOLPAGES, 'learn', ...HUBS, ...KLESSONS, ...DLESSONS, ...Array.from({ length: 13 }, (_, i) => 'chapter-' + (i + 1)), 'tools'];
+const XPAGES = ['tools', 'ear-trainer', 'arpeggios', 'scale-harmonizer'];
+const PAGES = ['index', ...TOOLPAGES, 'learn', ...HUBS, ...KLESSONS, ...DLESSONS, ...Array.from({ length: 13 }, (_, i) => 'chapter-' + (i + 1)), ...XPAGES];
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg' };
 const srv = http.createServer((q, r) => {
   const p = path.join(ROOT, decodeURIComponent(q.url.split('?')[0]));
@@ -114,7 +115,7 @@ const LOOP_IDS = ['pPlay', 'diaPlay', 'mkPlay', 'sfPlay', 'mvPlay', 'vlPlay', 's
         const nv = [...document.querySelectorAll('nav[aria-label="Guide"] a')].map(a => a.getAttribute('href'));
         const hub = DR ? 'drums.html' : 'keyboard.html';
         if (!nv.includes(hub)) out.push('top bar is missing hub link ' + hub);
-      } else if (name === 'index' || TOOLPAGES.includes(name)) {
+      } else if (name === 'index' || TOOLPAGES.includes(name) || ['tools', 'ear-trainer', 'arpeggios', 'scale-harmonizer'].includes(name)) {
         // checked before the click pass, in homeChecks
       } else if (name !== 'learn' && !HUBS.includes(name)) {
         const secs = [...document.querySelectorAll('section[id^="lesson-"]')];

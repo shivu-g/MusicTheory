@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arpeggio library · Fret &amp; Key</title>
+<meta name="description" content="Every chord type as an arpeggio, in five positions on the guitar neck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="home.css?v=26">
+<meta name="theme-color" content="#1c2422">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body data-home="1" data-tool="1" data-acc="learn">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar" id="top">
+  <div class="tb-in">
+    <a class="brand" href="index.html" aria-label="Fret &amp; Key, all tools"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12.5h26M3 19.5h26" stroke="currentColor" stroke-width="1.2" opacity=".6"/><path d="M11.5 6v20M20.5 6v20" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="3.2" fill="var(--acc)"/></svg><span class="brand-word">Fret &amp; Key</span></a>
+    <div class="metro2" role="group" aria-label="Metronome">
+      <button type="button" class="mplay" id="mPlay" aria-pressed="false" aria-label="Start the metronome">▶</button>
+      <div class="mbpm">
+        <button type="button" id="mDn" aria-label="1 bpm slower">−</button>
+        <label class="mbpmnum"><input type="number" id="mBpm" min="30" max="260" inputmode="numeric" aria-label="Tempo in beats per minute"><span class="munit" id="mUnit">bpm</span></label>
+        <button type="button" id="mUp" aria-label="1 bpm faster">+</button>
+      </div>
+      <div class="msig" id="mSig" role="group" aria-label="Time signature"><div class="msrow"><button type="button" id="mTopDn" aria-label="Fewer beats in a bar">−</button><b id="mTop" title="Beats in a bar">4</b><button type="button" id="mTopUp" aria-label="More beats in a bar">+</button></div><div class="msrow"><button type="button" id="mBotDn" aria-label="Longer note gets the beat">−</button><b id="mBot" title="The note that gets the beat">4</b><button type="button" id="mBotUp" aria-label="Shorter note gets the beat">+</button></div></div>
+      <span class="mdots" id="mDots" aria-hidden="true"></span><span class="mcount" id="mCount" aria-live="off"></span>
+      <button type="button" class="mmore" id="mMore" aria-expanded="false" aria-controls="mExtra" aria-label="More metronome settings"><span aria-hidden="true">•••</span></button>
+      <div class="mextra" id="mExtra">
+        <span class="mstep"><button type="button" id="mDn5" aria-label="5 bpm slower">−5</button><button type="button" id="mUp5" aria-label="5 bpm faster">+5</button></span>
+        <input type="range" id="mSlide" min="30" max="260" aria-label="Tempo slider">
+        <span class="mtempo" id="mTempoName"></span>
+        <label class="mlab">Clicks <select id="mSub" aria-label="Clicks per beat"></select></label>
+        <button type="button" id="mAcc" aria-pressed="true" title="Louder click on beat 1 and on each group">Accent</button>
+        <button type="button" id="mTap" title="Tap this button in time to set the tempo">Tap tempo</button>
+        <button type="button" id="mRamp" aria-pressed="false" title="Practise getting faster: the tempo goes up a little every 4 bars">Speed up: off</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="toolmain">
+<p class="crumb"><a href="index.html">All tools</a> <a href="tools.html">More tools</a></p>
+<section class="toolsec toolpage xtool">
+  <div class="toolhead"><h1 class="tooltitle">Arpeggio library</h1>
+  <p class="sub">Every chord type from this guide as an arpeggio, in each of the five positions. Work through one type at a time; the shapes for related chords differ by a single note, just as the chords do.</p></div>
+<div class="card">
+    <div class="ctl"><div class="grp"><span class="lab">Root</span><span class="grp" id="alRoot"></span></div></div>
+    <div class="ctl"><div class="grp"><span class="lab">Chord</span><span class="grp" id="alType"></span></div></div>
+    <div class="ctl"><div class="grp"><span class="lab">Position</span><span class="grp" id="alPos"></span></div><button type="button" class="pbtn" id="alPlay">▶ Play arpeggio</button></div>
+    <p id="alInfo"></p>
+    <div class="scroll"><div id="alNeck" style="min-width:720px"></div></div>
+  </div>
+</section>
+<div class="legend"><span><i class="sw" style="background:var(--root)"></i>Root</span><span><i class="sw" style="background:var(--perfect)"></i>4th or 5th</span><span><i class="sw" style="background:var(--major)"></i>Major interval</span><span><i class="sw" style="background:var(--minor)"></i>Minor interval</span><span><i class="sw" style="background:var(--tritone)"></i>Tritone or altered</span></div>
+<footer class="foot"><a href="index.html">All tools</a><a href="tools.html">More tools</a><a href="learning.html">Learning</a><a href="#top">Back to top</a></footer>
+</main>
+<script src="common.js?v=13"></script>
+<script src="neck.js?v=3"></script>
+<script src="home.js?v=35"></script>
+<script src="extras.js?v=1"></script>
+</body>
+</html>

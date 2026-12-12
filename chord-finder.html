@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=10">
-<link rel="stylesheet" href="home.css?v=25">
+<link rel="stylesheet" href="home.css?v=26">
 <meta name="theme-color" content="#1c2422">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -52,6 +52,7 @@
     <div class="pickrow"><span class="lab">Lowest note</span><span class="grp chips" id="cfInv"></span></div>
     <div class="pickrow small"><span class="lab">View</span><span class="grp icotogs"><button type="button" class="icotog" id="cfNames" aria-pressed="false">♯/♭</button><button type="button" class="icotog" id="cfLefty" aria-pressed="false" title="Left-handed: mirror the chord boxes and the neck" aria-label="Left-handed view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11M7 7l3-3M7 7l3 3M17 17H6m11 0-3-3m3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Lefty</button></span></div>
     <div class="pickrow small"><span class="lab">Or type it</span><form id="cfNameF" class="cfname"><input id="cfName" type="text" placeholder="F#m7, Bb, D/F#" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" aria-label="Type a chord name"><button type="submit">Show</button><span id="cfNameMsg" class="cap" role="status"></span></form></div>
+    <div class="pickrow small"><span class="lab">Know the notes?</span><a class="xjump" href="#what-chord">What chord is this?</a></div>
   </div>
   <div class="readout"><span class="big-sym" id="cfSym"></span><span class="meta"><b id="cfFull"></b><span class="sub" id="cfNotes"></span></span><div class="ctl plays" id="cfPPlay"></div></div>
   <h2 class="sec">Guitar shapes</h2>
@@ -62,6 +63,87 @@
   <p class="cap" id="cfSel"></p>
   <h2 class="sec">On the piano</h2>
   <div class="scroll"><div class="pianowrap" id="cfPiano" style="min-width:420px"></div></div>
+<h2 class="sec" id="more">More with chords</h2>
+<p class="cap">Open a section when you need it.</p>
+<div class="xdetails">
+<details class="xd" id="what-chord"><summary><b>What chord is this?</b><span>Name a chord from the notes you tap or a fingering like x 3 2 0 1 0.</span></summary><div class="xbody">
+<p>Name a chord from the notes. Tap the notes you are playing, or type a guitar fingering such as <b>x 3 2 0 1 0</b> (low string first, x for muted). The finder tries every selected note as the root, so one set of notes can have several names. If the lowest note is not the root you get a slash chord such as C/E.</p>
+<div class="card">
+    <div class="ctl"><div class="grp"><span class="lab">Notes</span><span class="grp" id="chfNotes"></span></div></div>
+    <div class="ctl">
+      <div class="grp"><span class="lab">Names</span><span class="grp" id="chfAcc"></span></div>
+      <div class="grp"><span class="lab">Bass</span><select id="chfBass" aria-label="Bass note"></select></div>
+      <button type="button" class="pbtn" id="chfClear">Clear</button>
+    </div>
+    <div class="ctl"><div class="grp"><label class="lab" for="chfFrets">Guitar fingering</label><input id="chfFrets" type="text" placeholder="x 3 2 0 1 0" autocomplete="off" spellcheck="false" style="min-width:150px"></div><button type="button" class="pbtn" id="chfUse">Use fingering</button></div>
+    <div class="clrow" id="chfOut" role="status" aria-live="polite"></div>
+    <div class="scroll"><div id="chfPiano" style="min-width:420px;max-width:620px"></div></div>
+    <p class="cap">Chord names follow common lead-sheet practice: root, quality, extension, then the bass note after a slash. A chord with the same notes can be written two ways, for example C6 and Am7/C, so every valid name is listed.</p>
+  </div>
+</div></details>
+<details class="xd" id="chord-library"><summary><b>Chord library</b><span>Sixteen chord types with five movable shapes, piano inversions and the theory.</span></summary><div class="xbody">
+<p>Pick any root and any of sixteen chord types. You get the correct note spelling, five movable guitar shapes from the CAGED system, piano inversions, the interval formula and the key it belongs to. Click a chord box, a key or a play button to hear it.</p>
+<div class="card">
+    <div class="ctl">
+      <div class="grp"><span class="lab">Root</span><span class="grp" id="clLet"></span><span class="grp" id="clAcc"></span></div>
+    </div>
+    <div class="ctl"><div class="grp"><span class="lab">Type</span><span class="grp" id="clQual"></span></div></div>
+    <div class="clhead"><span class="clsym" id="clSym"></span><span><b id="clFull"></b><br><span class="cap" id="clNotes"></span></span></div>
+    <h3>Guitar</h3>
+    <div class="ctl">
+      <div class="grp"><span class="lab">Shape</span><span class="grp" id="clVoc"></span></div>
+      <div class="grp"><span class="lab">Labels</span><span class="grp" id="clLab"></span></div>
+      <span id="clGtrPlay"></span>
+    </div>
+    <div class="clbox" id="clBox"></div>
+    <p class="cap" id="clForm"></p>
+    <h3>Piano</h3>
+    <div class="ctl">
+      <div class="grp"><span class="lab">Inversion</span><span class="grp" id="clInv"></span></div>
+      <span id="clPnoPlay"></span>
+    </div>
+    <div class="scroll"><div id="clPiano" style="min-width:520px;max-width:700px"></div></div>
+    <h3>Theory</h3>
+    <div id="clTheory"></div>
+  </div>
+  <div class="tip"><b>Easy, Medium, Hard</b> is a rough guide: open shapes are easy, clean barres are medium, and wide stretches or a muted string between two played strings are hard. Every shape is movable: change the root and the same pattern slides up or down the neck.</div>
+</div></details>
+<details class="xd" id="inversions"><summary><b>Inversions and string sets</b><span>Every inversion of a triad or seventh chord on each group of strings.</span></summary><div class="xbody">
+<p>Pick a chord, a voicing type and a string set to see every inversion as a guitar shape. Triads use three adjacent strings. Close sevenths and drop 2 use four adjacent strings; drop 3 skips one string. In a drop 2 voicing the second note from the top of a close chord is moved down an octave; in drop 3 it is the third note from the top. Click a shape to hear it.</p>
+<div class="card">
+    <div class="ctl">
+      <div class="grp"><span class="lab">Voicing</span><span class="grp" id="invType"></span></div>
+      <div class="grp"><span class="lab">Chord</span><span class="grp" id="invQual"></span></div>
+    </div>
+    <div class="ctl"><div class="grp"><span class="lab">Root</span><span class="grp" id="invRoot"></span></div></div>
+    <div class="ctl"><div class="grp"><span class="lab">Strings</span><span class="grp" id="invSet"></span></div></div>
+    <div id="invOut"></div>
+    <div class="scroll"><div id="invPiano" style="min-width:420px;max-width:620px"></div></div>
+    <p class="cap">Strings are numbered 6 (low E) to 1 (high e). Each shape shows the lowest-fret positions on the neck. Dots show the interval from the chord root. A × means that string is not played.</p>
+  </div>
+</div></details>
+<details class="xd" id="drop-voicings"><summary><b>Drop voicing builder</b><span>Drop 2, drop 3 and more, on any comfortable string group.</span></summary><div class="xbody">
+<p>Chapter 8 introduced drop 2 and drop 3. They belong to a family. Start with a seventh chord stacked in thirds (close position), number its notes from the top, and drop one or two of them an octave. Each recipe spreads the chord differently, and each one gives four inversions.</p>
+<div class="card">
+    <div class="ctl"><div class="grp"><span class="lab">Root</span><span class="grp" id="vbRoot"></span></div></div>
+    <div class="ctl"><div class="grp"><span class="lab">Chord</span><span class="grp" id="vbType"></span></div></div>
+    <div class="ctl"><div class="grp"><span class="lab">Recipe</span><span class="grp" id="vbKind"></span></div><div class="grp"><span class="lab">Strings</span><span class="grp" id="vbSet"></span></div></div>
+    <p id="vbInfo"></p>
+    <div class="shapes" id="vbOut" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"></div>
+    <p class="cap">Only string groups where all four inversions are reachable are offered. Click a diagram to hear it.</p>
+  </div>
+</div></details>
+<details class="xd" id="open-strings"><summary><b>Shapes with open strings ringing</b><span>Chords that let open strings ring for a fuller, shimmering sound.</span></summary><div class="xbody">
+<p>Letting open strings ring against fretted notes higher up the neck gives a shimmering sound that no barre chord can produce. There is no fixed system for these, so this finder searches for them: it looks for shapes with the root in the bass where every open string used is a note of the chord.</p>
+<div class="card">
+    <div class="ctl"><div class="grp"><span class="lab">Root</span><span class="grp" id="osRoot"></span></div></div>
+    <div class="ctl"><div class="grp"><span class="lab">Chord</span><span class="grp" id="osType"></span></div></div>
+    <p id="osInfo"></p>
+    <div class="shapes" id="osOut" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"></div>
+    <p class="cap">Small dots to the left of the nut are open strings. Keys with sharps that match the open strings (E, A, D, G) give the most results.</p>
+  </div>
+</div></details>
+</div>
 </section>
 <div class="legend"><span><i class="sw" style="background:var(--root)"></i>Root</span><span><i class="sw" style="background:var(--perfect)"></i>4th or 5th</span><span><i class="sw" style="background:var(--major)"></i>Major interval</span><span><i class="sw" style="background:var(--minor)"></i>Minor interval</span><span><i class="sw" style="background:var(--tritone)"></i>Tritone or altered</span></div>
 <footer class="foot"><a href="index.html">All tools</a><a href="learning.html">Learning</a><a href="tools.html">More tools</a><a href="#top">Back to top</a></footer>
@@ -69,5 +151,6 @@
 <script src="common.js?v=13"></script>
 <script src="neck.js?v=3"></script>
 <script src="home.js?v=35"></script>
+<script src="extras.js?v=1"></script>
 </body>
 </html>
