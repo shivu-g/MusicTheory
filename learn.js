@@ -59,7 +59,22 @@ const EAR=[[3,'Minor 3rd','dark and sweet'],[4,'Major 3rd','bright and sweet'],[
 function earDrill(id){drill(id,()=>{const pick=EAR[Math.floor(Math.random()*EAR.length)],lo=55+Math.floor(Math.random()*8),names=EAR.map(x=>x[1]);
  return{q:'Listen to two notes, one after the other. How far apart are they?',o:names,a:names.indexOf(pick[1]),why:`A ${pick[1].toLowerCase()} is ${pick[0]} half steps: ${pick[2]}.`,play:()=>{try{tone(lo,0,.9);tone(lo+pick[0],.75,1.2)}catch(e){}}}},'Hear the interval')}
 
+
+// rhythm reading: 8 eighth-note slots, hear one, pick the grid
+const RH=[[1,0,1,0,1,0,1,0],[1,1,1,1,1,1,1,1],[1,0,0,0,1,0,0,0],[1,0,1,1,1,0,1,1],[1,1,1,0,1,1,1,0],[1,0,0,1,0,0,1,0],[0,1,0,1,0,1,0,1],[1,0,1,0,0,1,1,0],[1,1,0,1,1,0,1,0],[1,0,0,1,1,0,1,0]];
+const CNT=['1','&','2','&','3','&','4','&'];
+function grid(p){return '<span class="rg">'+p.map((x,i)=>`<i class="${x?'on':''}${i%2?'':' bt'}"><em>${CNT[i]}</em></i>`).join('')+'</span>'}
+function playRh(p,bpm){const e=60/bpm/2;try{for(let i=0;i<8;i++)tone(i%2?79:84,i*e,.05);p.forEach((x,i)=>{if(x)tone(52,i*e,.32)})}catch(err){}}
+function rhythmDrill(id){const box=el(id);if(!box)return;let score=0,tries=0,cur,opts,ans;
+ function make(){const idx=[...RH.keys()].sort(()=>Math.random()-.5).slice(0,3);opts=idx.map(i=>RH[i]);ans=Math.floor(Math.random()*3);cur=opts[ans]}
+ function show(){make();box.innerHTML=`<div class="qhead"><b>Read the rhythm</b><span class="dscore">${score} of ${tries}</span></div><p class="qq">The high clicks count 1 & 2 & 3 & 4 &. Which grid matches the low notes?</p><button type="button" class="pbtn go dplay">▶ Play it</button><div class="qopts">${opts.map((o,k)=>`<button type="button" data-k="${k}" aria-label="Pattern ${k+1}">${grid(o)}</button>`).join('')}</div><p class="qwhy" aria-live="polite"></p>`;setTimeout(()=>playRh(cur,84),80)}
+ box.addEventListener('click',e=>{if(e.target.closest('.dplay')){playRh(cur,84);return}if(e.target.closest('.dstart,.dnext')){show();return}
+  const b=e.target.closest('[data-k]');if(!b||b.disabled)return;const k=+b.dataset.k,ok=k===ans;tries++;if(ok)score++;
+  box.querySelectorAll('[data-k]').forEach(x=>{const kk=+x.dataset.k;x.disabled=true;if(kk===ans)x.classList.add('right');else if(kk===k)x.classList.add('wrong')});
+  box.querySelector('.dscore').textContent=score+' of '+tries;
+  box.querySelector('.qwhy').innerHTML=(ok?'<b>Right.</b> ':'<b>It was the highlighted one.</b> ')+'Count it out loud while it plays: '+cur.map((x,i)=>x?'<b>'+CNT[i]+'</b>':CNT[i]).join(' ')+'. <button type="button" class="go dnext">Next</button>'});
+ box.innerHTML='<div class="qhead"><b>Read the rhythm</b></div><p class="qq">Hear a one-bar rhythm and pick the grid that shows it. Turn your sound on.</p><button type="button" class="go dstart">Start</button>'}
 function auto(){const Q=window.GTQ;if(!Q)return;Object.entries(Q).forEach(([sec,qs])=>{const s=document.getElementById(sec);if(!s||!qs||!qs.length)return;const d=document.createElement('div');d.className='quiz';d.id='q-'+sec;s.appendChild(d);quiz(d.id,qs)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',auto);else auto();
-window.GTLearn={tapBoard,quiz,drill,noteDrill,earDrill,auto};
+window.GTLearn={tapBoard,quiz,drill,noteDrill,earDrill,rhythmDrill,auto};
 })();

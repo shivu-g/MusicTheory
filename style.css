@@ -295,3 +295,9 @@ nav{background:rgba(20,27,25,.96)}
 .qnext{margin-top:.6rem}
 .qnext:empty{display:none}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.rg{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;width:100%}
+.rg i{display:flex;align-items:flex-end;justify-content:center;height:34px;border-radius:5px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-style:normal}
+.rg i.bt{border-color:#56655f}
+.rg i.on{background:var(--gold);border-color:var(--gold)}
+.rg em{font-style:normal;font-size:.72rem;color:var(--muted);padding-bottom:2px}
+.rg i.on em{color:#1c1a14;font-weight:700}
