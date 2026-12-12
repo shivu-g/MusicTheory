@@ -345,7 +345,7 @@ function easierWays(pc,t,cur){const out=[];if(!cur||cur.label==='Easy')return ou
 const TR=Object.assign({txt:'G D Em C',shift:0,capo:null},store.get('gtm-home-tr',{}));
 function trCompute(){const ch=parseChords(TR.txt),key=detectKey(ch),toMaj=mod12(key.majPc+TR.shift),names=namesForKey(toMaj),srcNames=namesForKey(key.majPc);
  return{ch,key,toMaj,names,srcNames}}
-function trRender(){if(!has('trIn'))return;const {ch,key,toMaj,names,srcNames}=trCompute(),sh=mod12(TR.shift),toPc=mod12(key.pc+TR.shift);
+function trRender(){if(!has('trIn'))return;try{const q='?chords='+encodeURIComponent(TR.txt.trim().replace(/\s+/g,' ').slice(0,300))+(mod12(TR.shift)?'&up='+mod12(TR.shift):'');if(TR.txt.trim())history.replaceState(null,'',q+location.hash)}catch(e){}const {ch,key,toMaj,names,srcNames}=trCompute(),sh=mod12(TR.shift),toPc=mod12(key.pc+TR.shift);
  const kn=(pc,minor)=>(minor?KEYMIN:KEYMAJ)[pc]+(minor?' minor':' major');
  $('trKey').textContent=ch.some(c=>!c.bad)?kn(key.pc,key.minor):'no chords yet';
  if(has('trNum')){const RN=['I','♭II','II','♭III','III','IV','♯IV','V','♭VI','VI','♭VII','VII'],num=c=>{let r=RN[mod12(c.pc-key.pc)];const q=qualOf(c.t);if(q!=='M')r=r.replace(/[IV]+/,x=>x.toLowerCase());return q==='d'?r+'°':r};
@@ -383,7 +383,7 @@ function capoRender(ok,sh,names,toMaj){const nk=cp=>toMaj==null?NOTES:namesForKe
  $('capoShapes').innerHTML=row.shapes.map(s=>{const N=nk(row.cp),nm=N[s.pc]+s.c.suf+(s.bp>=0?'/'+N[s.bp]:''),real=chordName(s.c,sh,names);
   return `<div class="trway"><b>${esc(nm)}${row.cp?` <span class="cap">sounds ${esc(real)}</span>`:''}</b>${s.v?boxFor(s.v,s.pc,s.c.t,nm+' shape, '+(row.cp?'capo '+row.cp:'no capo'),row.cp):'<p class="cap">no shape</p>'}${s.v?`<span class="frs">${fretStr(s.v)}</span><span class="cap"><i class="dif ${s.v.label}"></i>${s.v.label}</span>`:''}</div>`}).join('')}
 function initTranspose(){if(!has('trIn'))return;
- const qc=new URLSearchParams(location.search).get('chords');if(qc){TR.txt=qc.slice(0,300);TR.shift=0;TR.capo=null}
+ const qc=new URLSearchParams(location.search).get('chords');if(qc){TR.txt=qc.slice(0,300);const u=parseInt(new URLSearchParams(location.search).get('up'),10);TR.shift=u>0&&u<12?u:0;TR.capo=null}
  $('trIn').value=TR.txt;
  const go=()=>{TR.txt=$('trIn').value;TR.capo=null;trRender()};
  $('trIn').addEventListener('input',go);
