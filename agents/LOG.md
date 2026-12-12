@@ -96,3 +96,13 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 ## Cycle S (Dec 12, ~02:22 UTC)
 - Chapter 2 now links the home page metronome, which has the time signature picker, so 3/4 and 6/8 can be heard while reading. Live check at 500px: pass.
 - Live regression: chapter 1, chapter 2, index all render; trytool lines sit under the needs line.
+
+## Dec 12, review fixes (after Shivu's first look)
+- Renamed the site to Fret & Key (repo and URL unchanged).
+- design/: 5 looks (Boutique, Studio rack, Poster, Vintage amp, Drum pads) and 4 metronome clicks to pick from. Not rolled out yet.
+- Home: pedal grid uses minmax(0,1fr) so the circle pedal is the same size as the others on phones.
+- Chord finder: small root picker, one-tap ♯/♭ and Lefty, near-duplicate shapes dropped (keeps the fuller one unless much harder), piano chord in the middle octave.
+- Scale finder: Piano/Guitar toggle for picking notes (tap the neck), piano marks the middle octave.
+- Transposer: "another way" only when it is a different position or open vs closed; capo shows only the ★ fret(s) plus a "Try another fret" drop-down.
+- Circle of fifths: chords in key as one row at the top.
+- Versions now: home.js 35, home.css 25, style.css 10.
