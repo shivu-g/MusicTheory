@@ -301,3 +301,11 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .rg i.on{background:var(--gold);border-color:var(--gold)}
 .rg em{font-style:normal;font-size:.72rem;color:var(--muted);padding-bottom:2px}
 .rg i.on em{color:#1c1a14;font-weight:700}
+/* chapter header matches the four stages on the Learning page */
+.chap{background:var(--card)!important;border:1px solid var(--line);border-left:6px solid var(--stage,#46b5a8);border-bottom:1px solid var(--line);color:var(--ink)}
+.chap span{color:var(--stage,#46b5a8);opacity:1}
+.chap p{color:var(--muted)}
+body[data-page=ch1],body[data-page=ch2],body[data-page=ch3]{--stage:#46b5a8}
+body[data-page=ch4],body[data-page=ch5],body[data-page=ch6]{--stage:#f0a83a}
+body[data-page=ch7],body[data-page=ch8],body[data-page=ch9]{--stage:#ea6a5c}
+body[data-page=ch10],body[data-page=ch11],body[data-page=ch12],body[data-page=ch13]{--stage:#a592e3}
