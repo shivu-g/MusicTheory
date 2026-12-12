@@ -34,13 +34,30 @@ const perBar=()=>meter().n*subsOn();
 const tickDur=()=>{const m=meter();return 60/MT.bpm/m.per/subsOn()};
 function level(i){const s=subsOn();if(i%s)return -1;const p=i/s;if(p===0)return MT.acc?2:0;let c=0;for(const g of meter().g){if(p===c)return MT.acc?1:0;c+=g}return 0}
 let running=false,nextT=0,tickI=0,timerId=null,rafId=0;const queue=[];
-function clickAt(t,lv){try{const c=ctx(),o=c.createOscillator(),g=c.createGain();
- o.frequency.value=lv===2?1600:lv===1?1250:lv===0?1000:760;const pk=lv===2?.5:lv===1?.38:lv===0?.3:.13;
- g.gain.setValueAtTime(pk,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.07)}catch(e){}}
-function sched(){let c;try{c=ctx()}catch(e){return}while(nextT<c.currentTime+.12){const i=tickI%perBar();clickAt(nextT,level(i));queue.push({t:nextT,i});nextT+=tickDur();tickI++}}
+let NOISE=null;
+function noiseBuf(c){if(NOISE&&NOISE.sampleRate===c.sampleRate)return NOISE;const n=Math.floor(c.sampleRate*.03),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);NOISE=b;return b}
+// one click: a short pitched blip plus a filtered noise tick, so it cuts through on small phone speakers.
+// lv 2 = beat 1 (accent), 1 = group start, 0 = beat, -1 = subdivision
+function clickAt(t,lv){try{const c=ctx(),out=AUD.bus||c.destination,o=c.createOscillator(),g=c.createGain(),f=lv===2?1760:lv===1?1320:lv===0?1100:880,pk=lv===2?.9:lv===1?.7:lv===0?.55:.28;
+ o.type='triangle';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.6,t+.04);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(pk,t+.002);g.gain.exponentialRampToValueAtTime(.0005,t+(lv===2?.09:.06));o.connect(g);g.connect(out);o.start(t);o.stop(t+.12);
+ const n=c.createBufferSource(),hp=c.createBiquadFilter(),ng=c.createGain();n.buffer=noiseBuf(c);hp.type='highpass';hp.frequency.value=lv===2?2500:3500;ng.gain.value=pk*.7;n.connect(hp);hp.connect(ng);ng.connect(out);n.start(t);
+ MCOUNT.n++}catch(e){}}
+const MCOUNT={n:0};
+// look further ahead while the page is in the background, where timers fire about once a second
+const ahead=()=>document.hidden?2.2:.12;
+function sched(){let c;try{c=ctx()}catch(e){return}if(c.state!=='running')return;if(nextT<c.currentTime)nextT=c.currentTime+.03;while(nextT<c.currentTime+ahead()){const i=tickI%perBar();clickAt(nextT,level(i));queue.push({t:nextT,i});nextT+=tickDur();tickI++}}
 function frame(){if(!running)return;let c;try{c=ctx()}catch(e){return}while(queue.length&&queue[0].t<=c.currentTime){const q=queue.shift();light(q.i)}rafId=requestAnimationFrame(frame)}
-function mStart(){let c;try{c=ctx()}catch(e){c=null}running=true;tickI=0;queue.length=0;nextT=(c?c.currentTime:0)+.06;sched();timerId=setInterval(sched,25);if(window.requestAnimationFrame)rafId=requestAnimationFrame(frame);mUi()}
-function mStop(){running=false;clearInterval(timerId);timerId=null;queue.length=0;if(window.cancelAnimationFrame)cancelAnimationFrame(rafId);light(-1);mUi()}
+let wake=null,hinted=false;
+function wakeOn(){try{if(navigator.wakeLock&&!wake)navigator.wakeLock.request('screen').then(w=>{wake=w;w.addEventListener('release',()=>{wake=null})}).catch(()=>{})}catch(e){}}
+function wakeOff(){try{if(wake)wake.release()}catch(e){}wake=null}
+function silentHint(){if(hinted)return;hinted=true;const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(!ios||navigator.audioSession)return;
+ const t=document.createElement('div');t.className='mtoast';t.setAttribute('role','status');t.textContent='No click? Turn off silent mode and turn the volume up.';document.body.appendChild(t);setTimeout(()=>t.remove(),5000)}
+function mStart(){unlockAudio(true);let c;try{c=ctx()}catch(e){return}running=true;tickI=0;queue.length=0;
+ const go=()=>{if(!running||timerId)return;nextT=c.currentTime+.08;sched();timerId=setInterval(sched,25);if(window.requestAnimationFrame)rafId=requestAnimationFrame(frame)};
+ if(c.state==='running')go();else{c.resume().then(go,go);setTimeout(go,300)}
+ wakeOn();silentHint();mUi()}
+function mStop(){running=false;clearInterval(timerId);timerId=null;queue.length=0;if(window.cancelAnimationFrame)cancelAnimationFrame(rafId);releaseAudio();wakeOff();light(-1);mUi()}
 function mSave(){store.set('gtm-home-metro',MT);try{localStorage.setItem('gtm-bpm',MT.bpm)}catch(e){}}
 function setBpm(v){MT.bpm=Math.max(30,Math.min(260,Math.round(+v)||MT.bpm));mSave();mUi()}
 function dotsHtml(){const m=meter();let s='',p=0;m.g.forEach(g=>{s+='<span class="mgrp">';for(let k=0;k<g;k++,p++)s+=`<i data-p="${p}" class="${p===0?'one':k===0?'grp1':''}"></i>`;s+='</span>'});return s}
@@ -72,7 +89,7 @@ function initMetro(){if(!has('mPlay'))return;
   if(taps.length>=2){const d=(taps[taps.length-1]-taps[0])/(taps.length-1);setBpm(60000/d)}};
  document.addEventListener('keydown',e=>{if(e.code!=='Space'&&e.key!==' ')return;const t=e.target,tag=t&&t.tagName;
   if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||tag==='BUTTON'||(t&&t.isContentEditable)||(t&&t.closest&&t.closest('[role="button"]')))return;e.preventDefault();running?mStop():mStart()});
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)mStop()});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&running){wakeOn();try{ctx()}catch(e){}}});
  mUi()}
 
 /* =====================================================================
@@ -386,7 +403,8 @@ function initNav(){const links=[...document.querySelectorAll('.tb-nav a[href^="#
  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-45% 0px -50% 0px'});
  links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)})}
 
-window.GTHome={fingerings,easiest,standard,pickShapes,parseChords,detectKey,matchScales,pianoVoicing,toneNames,capoTable,easierWays,CT,CTX,fretStr,meterOf,level:i=>level(i),setMeter:(t,b)=>{MT.top=t;MT.bot=b;mUi()},setSub:s=>{MT.sub=s;mUi()}};
-function init(){initMetro();initChords();initScales();initTranspose();initCircle();initNav()}
+window.GTHome={metroClicks:()=>MCOUNT.n,metroRunning:()=>running,fingerings,easiest,standard,pickShapes,parseChords,detectKey,matchScales,pianoVoicing,toneNames,capoTable,easierWays,CT,CTX,fretStr,meterOf,level:i=>level(i),setMeter:(t,b)=>{MT.top=t;MT.bot=b;mUi()},setSub:s=>{MT.sub=s;mUi()}};
+function audioDebug(){if(location.hash!=='#audiodebug')return;const d=document.createElement('div');d.id='audioDebug';d.style.cssText='position:fixed;left:8px;bottom:8px;z-index:99;background:#000;color:#0f0;font:12px monospace;padding:6px 8px;border-radius:6px';document.body.appendChild(d);setInterval(()=>{d.textContent='audio:'+(typeof ac!=='undefined'&&ac?ac.state+' t='+ac.currentTime.toFixed(2):'none')+' clicks:'+MCOUNT.n+' running:'+running+' session:'+(navigator.audioSession?navigator.audioSession.type:'n/a')},250)}
+function init(){audioDebug();initMetro();initChords();initScales();initTranspose();initCircle();initNav()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

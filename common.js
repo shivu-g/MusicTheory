@@ -34,13 +34,29 @@ const MAJ=[0,2,4,5,7,9,11];
 // ---------- sound ----------
 let ac;
 const AUD={nodes:new Set(),timer:null,btn:null};
-function ctx(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}
+function ctx(){if(!ac){const C=window.AudioContext||window.webkitAudioContext;try{ac=new C({latencyHint:'interactive'})}catch(e){ac=new C()}AUD.bus=ac.createDynamicsCompressor();AUD.bus.threshold.value=-10;AUD.bus.ratio.value=4;AUD.bus.connect(ac.destination)}
+ if(ac.state!=='running'&&ac.state!=='closed'){try{const p=ac.resume();if(p&&p.catch)p.catch(()=>{})}catch(e){}}return ac}
+// ---------- audio unlock ----------
+// Phones only let a page make sound after a tap, and an iPhone on silent mutes Web Audio unless the page is in "playback" mode.
+// unlockAudio() runs inside every tap: it resumes the context, plays one silent sample, asks for playback mode, and starts a
+// silent <audio> element, which moves iOS into the media audio category so the clicks are heard even with the silent switch on.
+let SILENT_URL='';
+function silentUrl(){if(SILENT_URL)return SILENT_URL;const n=4000,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,t)=>{for(let i=0;i<t.length;i++)b[o+i]=t.charCodeAt(i)};
+ w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);
+ SILENT_URL=URL.createObjectURL(new Blob([b],{type:'audio/wav'}));return SILENT_URL}
+function unlockAudio(keep){try{const c=ctx();
+  if(!AUD.unlocked){const buf=c.createBuffer(1,1,22050),src=c.createBufferSource();src.buffer=buf;src.connect(c.destination);src.start(0);AUD.unlocked=true}
+  try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
+  if(!AUD.el){const a=document.createElement('audio');a.src=silentUrl();a.setAttribute('playsinline','');a.setAttribute('x-webkit-airplay','deny');a.preload='auto';a.volume=0.01;AUD.el=a}
+  AUD.el.loop=!!keep;if(keep||AUD.el.paused){const p=AUD.el.play();if(p&&p.catch)p.catch(()=>{})}}catch(e){}}
+function releaseAudio(){if(AUD.el){AUD.el.loop=false}}
+['pointerdown','touchend','keydown','click'].forEach(ev=>document.addEventListener(ev,()=>unlockAudio(false),{capture:true,passive:true}));
 function tone(m,when,dur,t0){try{ctx();
   const t=(t0!=null?t0:ac.currentTime+.03)+when,f=440*Math.pow(2,(m-69)/12),o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),g2=ac.createGain(),lp=ac.createBiquadFilter();
   o.type='triangle';o2.type='sawtooth';o.frequency.value=f;o2.frequency.value=f;g2.gain.value=.22;lp.type='lowpass';
   lp.frequency.setValueAtTime(3400,t);lp.frequency.exponentialRampToValueAtTime(650,t+dur);
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.2,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
-  o.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);g.connect(ac.destination);o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05);
+  o.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);g.connect(AUD.bus||ac.destination);o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05);
   const n={o,o2,g};AUD.nodes.add(n);o.onended=()=>AUD.nodes.delete(n)}catch(e){}}
 function play(spec,t0){const [mode,list]=spec.split(':'),groups=list.split('|').map(g=>g.split(',').map(Number));let t=0;
  groups.forEach((ns,gi)=>{const m=mode.length>1?mode[gi%mode.length]:mode;
