@@ -75,3 +75,4 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 ## Cycle L (01:53 UTC)
 - Home Learning block now shows course progress from the lesson ticks (chapter in progress, chapters done, step bars filled). Checked live after ticking 2 checks in chapter 1.
 - Chord finder links: the address bar now carries the chord (?chord=Bbmaj7), so sharing the page opens the same chord. Checked live.
+- Transposer and scale finder links too: ?chords=G Em C D&up=2 and ?notes=2-4-6-7-9-11-1&home=2 reopen the same song or notes. Transposer checked live.

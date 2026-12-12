@@ -280,7 +280,7 @@ function matchScales(sel,home){const res=[];if(!sel.size)return res;const seen=n
 const SF=Object.assign({sel:[0,4,7],home:-1,names:0,pick:null,all:false},store.get('gtm-home-sf',{}));
 const sSel=new Set(SF.sel);
 function sfSave(){SF.sel=[...sSel];store.set('gtm-home-sf',{sel:SF.sel,home:SF.home,names:SF.names})}
-function sfRender(){if(!has('sfNotes'))return;const names=NAMESETS[SF.names];
+function sfRender(){if(!has('sfNotes'))return;try{const a=[...sSel].sort((x,y)=>x-y);history.replaceState(null,'',(a.length?'?notes='+a.join('-')+(SF.home>=0?'&home='+SF.home:''):location.pathname)+location.hash)}catch(e){}const names=NAMESETS[SF.names];
  noteStrip('sfNotes',names,p=>sSel.has(p)?(SF.home===p?'home':'on'):'',p=>{sSel.has(p)?sSel.delete(p):sSel.add(p);if(sSel.has(p))tone(60+p,0,.6);SF.pick=null;sfRender()},'Notes you are playing');
  btns('sfNames',['Common','♯','♭'],SF.names,i=>{SF.names=i;sfRender()});
  if(SF.home>=0&&!sSel.has(SF.home))SF.home=-1;
@@ -308,6 +308,7 @@ function initScales(){if(!has('sfNotes'))return;
  if(has('sfKeys'))$('sfKeys').addEventListener('click',e=>{const k=e.target.closest('[data-pc]');if(!k)return;const p=+k.dataset.pc;sSel.has(p)?sSel.delete(p):sSel.add(p);SF.pick=null;sfRender()});
  $('sfHome').addEventListener('change',e=>{SF.home=+e.target.value;SF.pick=null;sfRender()});
  $('sfClear').onclick=()=>{sSel.clear();SF.home=-1;SF.pick=null;sfRender()};
+ const qp=new URLSearchParams(location.search),qn=qp.get('notes');if(qn&&/^\d{1,2}(-\d{1,2}){0,11}$/.test(qn)){const ns=qn.split('-').map(Number).filter(n=>n>=0&&n<12);if(ns.length){sSel.clear();ns.forEach(n=>sSel.add(n));const h=parseInt(qp.get('home'),10);SF.home=h>=0&&h<12&&sSel.has(h)?h:-1;SF.pick=null;if(has('sfHome'))$('sfHome').value=String(SF.home)}}
  sfRender()}
 
 /* =====================================================================
