@@ -459,7 +459,7 @@ function initBook(){const b=document.querySelector('a.book'),st=b&&b.querySelect
  const T=[5,5,5,4,6,6,5,5,5,5,5,5,3],cnt=T.map((t,c)=>{let n=0;for(let i=0;i<t;i++)if(P['ch'+(c+1)+'-'+i])n++;return n});if(!cnt.some(n=>n))return;
  st.classList.add('live');[...st.children].forEach((i,c)=>{i.className=cnt[c]>=T[c]?'on':cnt[c]?'half':''});
  const nx=cnt.findIndex((n,c)=>n<T[c]),sp=b.querySelector('span:not(.steps)'),done=cnt.filter((n,c)=>n>=T[c]).length;
- if(sp)sp.textContent=nx<0?'All 13 chapters done. Revisit any chapter or keep drilling on the Practice page.':done+' of 13 chapters done. Next up: chapter '+(nx+1)+'.';
+ if(sp)sp.textContent=nx<0?'All 13 chapters done. Revisit any chapter or keep drilling on the Practice page.':(cnt[nx]?'Chapter '+(nx+1)+' in progress: '+cnt[nx]+' of '+T[nx]+' checks ticked.':'Next up: chapter '+(nx+1)+'.')+(done?' '+done+' of 13 chapters done.':'');
 }
 function init(){audioDebug();initBook();initMetro();initChords();initScales();initTranspose();initCircle();initNav()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
