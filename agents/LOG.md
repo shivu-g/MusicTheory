@@ -32,3 +32,8 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Chapter 1: new lesson 0 "Before you start" (pitch, how diagrams are drawn, tap-to-hear fretboard), quizzes after lessons 0,1,2,3,6, note-name and interval-by-ear drills in the checkpoint. Widgets live in learn.js.
 - Chapters 2-13: 253 check-yourself questions in quiz-data/chapter-N.js, appended to each lesson by learn.js auto().
 - Fixed two lesson claims: ch10 Dorian vamp warning contradicted its own i7-IV7 vamp; ch12 tritone pentatonic includes the b7.
+
+## 2026-12-12 cycle E (Learning drills)
+- Learning start page rebuilt as one path in four stages; checked live at phone width.
+- Chapter headers re-skinned to match the stages; chapter titles in sentence case; "All chapters" now opens the path.
+- New practice drills: rhythm reading (ch2), spell the key and chords in a key (ch3), chord jobs (ch5), pentatonic gaps (ch6), spell the seventh chord (ch8), find the parent key (ch10). Generators tested in node: 300 rounds each, no duplicate or missing options.
