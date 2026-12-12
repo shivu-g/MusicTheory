@@ -16,7 +16,7 @@ function neck(id,dots,label,o={}){const n=o.frets||15,x0=60,fw=792/n,y0=28,sh=32
   if(f)s+=`<text x="${x0+(f-.5)*fw}" y="222" text-anchor="middle" font-size="12" font-weight="600" fill="var(--muted)">${f}</text>`}
  for(let i=0;i<6;i++)s+=`<line x1="${x0}" y1="${y0+i*sh}" x2="${x0+n*fw}" y2="${y0+i*sh}" stroke="var(--string)" stroke-width="${1+i*.45}"/>`;
  dots.slice().sort((a,b)=>(b.dim?1:0)-(a.dim?1:0)).forEach(d=>{const x=d.f?x0+(d.f-.5)*fw:x0-28,y=y0+(5-d.s)*sh,g=dot(x,y,d.txt,d.fam,d.dim?9.5:13,LOWM[d.s]+d.f);s+=d.dim?`<g opacity=".32">${g}</g>`:g});
- $(id).innerHTML=open+lefty(s,880)+'</svg>'}
+ const el=$(id);el.innerHTML=open+lefty(s,880)+'</svg>';if(LEFTY()){const w=el.closest('.scroll,.neckwrap')||el.parentElement;if(w&&w.scrollWidth>w.clientWidth)requestAnimationFrame(()=>{w.scrollLeft=w.scrollWidth})}}
 // chord box, nut to the left, low E at the bottom. dots: {s,f,txt,fam}; unused strings are marked x
 function box(dots,label){const fr=dots.map(d=>d.f),fretted=fr.filter(f=>f>0),mx=Math.max(...fr),start=mx<=4?1:Math.min(...fretted),cols=Math.max(4,mx-start+1),fw=26,sy=15,x0=34,y0=10,W=x0+cols*fw+8;
  const ms=dots.slice().sort((a,b)=>a.s-b.s).map(d=>LOWM[d.s]+d.f);

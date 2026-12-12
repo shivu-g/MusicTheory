@@ -67,3 +67,7 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 ## Cycle J (Dec 12, ~01:45 UTC)
 - Chapter 2 routine: points to the speed trainer on the Practice page; no scale before chapter 3.
 - Chapter pages' small metronome (metro.js, 21 pages) now uses the shared, unlocked audio from common.js (so it plays with the iPhone silent switch on), a louder click, and clicks booked ahead on the audio clock instead of setInterval. Checked: simulated clock gives the right tick count; live start/stop works. Not checked by ear.
+
+## Cycle K (01:50 UTC)
+- Circle of fifths: key name, key signature and a tap-to-hear home chord in the middle of the wheel. Checked live (C major, F minor).
+- Left-handed view: switch in the chord finder (saved on the device) mirrors chord boxes and neck diagrams on every page, labels stay readable. Checked live on D/F♯; mirrored neck now scrolls to the nut on phones.
