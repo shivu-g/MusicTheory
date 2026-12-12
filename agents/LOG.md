@@ -111,3 +111,8 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Shivu dropped the pedal idea and asked for 10 different modern designs to compare first.
 - design/ now holds option-1..10.html (Soft studio, Swiss grid, Night bento, Aurora glass, Loud blocks, Quiet editorial, Colour blocks, Amber display, Sunset poster, Sketchbook), each showing the header metronome, the 4 tool tiles and a chord finder slice. design/index.html lists them with thumbnails and keeps the metronome click picker.
 - Nothing rolled out site-wide; waiting for his pick.
+
+## Dec 12, five Quiet editorial variations
+- Shivu liked look 6 (Quiet editorial), also look 1 (Soft studio, "more basic"), and the Woodblock click.
+- design/index.html now shows 5 Quiet editorial variations (variant-1..5.html): Sage and plum, Linen and ink blue, White and forest, Night edition, Sage and pastel. The first ten looks moved to design/looks.html.
+- Woodblock stays the default click. Main site untouched; no rollout until he picks.
