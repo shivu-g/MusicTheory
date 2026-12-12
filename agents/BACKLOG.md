@@ -22,3 +22,7 @@
 ## Quality
 - [ ] Phone-width visual check of all tool pages.
 - [ ] axe colour-contrast pass on the gold/purple theme.
+
+## Design direction (Dec 12)
+- Shivu picked Sage and pastel (design/variant-5.html). Tokens in design/DESIGN.md.
+- Don't redesign everything at once: restyle each tool and Learning page when he sends his review for it, with his changes.
