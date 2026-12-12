@@ -11,7 +11,7 @@ const PB=(spec,label)=>`<button type="button" class="pbtn" data-play="${spec}" a
 const BOTH=ns=>`mc:${ns.join(',')}|${ns.join(',')}`;
 const CQ={m:[[0,3,7],'m'],M:[[0,4,7],''],'°':[[0,3,6],'°'],'7':[[0,4,7,10],'7'],m7:[[0,3,7,10],'m7'],'ø':[[0,3,6,10],'m7♭5'],maj7:[[0,4,7,11],'maj7'],'°7':[[0,3,6,9],'°7']};
 function chordOf(key,lo,semi,q){const root=spell(key,lo,semi),[iv,suf]=CQ[q],b=48+(pcOf(key)+semi)%12;return{name:root+suf,notes:iv.map((x,i)=>spell(root,i*2,x)).join(' '),midi:iv.map(x=>b+x)}}
-function dot(x,y,txt,fam,r=13,midi){return `<g${midi!=null?` class="snd" data-play="m:${midi}"`:''}><circle cx="${x}" cy="${y}" r="${r}" fill="${col(fam)}"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="${txt.length>2?9:11.5}" font-weight="700" fill="${fam==='root'?'var(--root-ink)':'#fff'}">${txt}</text></g>`}
+function dot(x,y,txt,fam,r=13,midi){return `<g${midi!=null?` class="snd" data-play="m:${midi}"`:''}><circle cx="${x}" cy="${y}" r="${r}" fill="${col(fam)}"${fam==='root'?' stroke="#2a2925" stroke-width="2"':''}/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="${txt.length>2?9:11.5}" font-weight="700" fill="${fam==='root'?'var(--root-ink)':'#fff'}">${txt}</text></g>`}
 function drawFret(id,rp,map,label){const x0=60,fw=66,y0=28,sh=32;
  let s=`<svg viewBox="0 0 880 230" role="img" aria-label="${label} on the guitar fretboard"><rect x="${x0}" y="${y0-12}" width="${fw*12}" height="${sh*5+24}" rx="4" fill="var(--wood)"/>`;
  [3,5,7,9].forEach(f=>s+=`<circle cx="${x0+(f-.5)*fw}" cy="${y0+sh*2.5}" r="6" fill="var(--line)"/>`);
