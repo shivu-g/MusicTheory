@@ -26,3 +26,9 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - 2026-12-12 cycle A (metronome): unlock audio on every tap, iPhone playback mode via silent <audio>, louder triangle+noise click, wake lock, keeps running when tab hidden. Live 23cb57b; desktop Chromium counted clicks at the right rate. Not checked on a real iPhone.
 - 2026-12-12 cycle B (redesign): pedalboard home, slim tempo strip with LED beats and ••• extras, Barlow Condensed + Atkinson Hyperlegible, per-tool colour, piano-key note pickers for chord root, scale notes and transposer key; common chord list with "More chords". Live f59dbc0, 0f1b094.
 - 2026-12-12 cycle C (tools): transposer quick-add chips, key keyboard, single shape when key unchanged, hard capo rows faded; circle gets playable progressions that open in the transposer (?chords=). verify.js updated for new markup (can't run here: no Chrome).
+
+## 2026-12-12 cycle D (Learning)
+- All lesson pages re-skinned to the pedalboard palette and fonts (style.css tokens, sentence-case labels, style.css?v=3).
+- Chapter 1: new lesson 0 "Before you start" (pitch, how diagrams are drawn, tap-to-hear fretboard), quizzes after lessons 0,1,2,3,6, note-name and interval-by-ear drills in the checkpoint. Widgets live in learn.js.
+- Chapters 2-13: 253 check-yourself questions in quiz-data/chapter-N.js, appended to each lesson by learn.js auto().
+- Fixed two lesson claims: ch10 Dorian vamp warning contradicted its own i7-IV7 vamp; ch12 tritone pentatonic includes the b7.
