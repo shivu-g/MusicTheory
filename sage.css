@@ -44,7 +44,7 @@ body[data-theme="sage"] main{max-width:1120px;padding:26px 14px 64px;gap:0}
 .sg-intro h1{font:400 clamp(2.5rem,10vw,4rem)/1.04 var(--display);margin:0;letter-spacing:-.01em}
 .sg-intro p{color:var(--muted);font-size:1.04rem;line-height:1.6;margin:10px 0 0;max-width:34rem}
 nav.sg-board{position:static;z-index:auto;background:none;border:0;padding:0;flex-wrap:nowrap;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:12px}
-@media (min-width:760px){.sg-board{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:760px){nav.sg-board{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .sg-board .sg-tile{display:flex;flex-direction:column;gap:8px;min-width:0;padding:18px;border:0;border-radius:22px;text-decoration:none;color:var(--ink);font:400 1rem/1.5 var(--body);transition:transform .15s}
 .sg-board .sg-tile:hover{border:0}
 .sg-tile:hover{transform:translateY(-2px)}
