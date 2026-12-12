@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=10">
-<link rel="stylesheet" href="home.css?v=23">
+<link rel="stylesheet" href="home.css?v=24">
 <meta name="theme-color" content="#1c2422">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -48,12 +48,11 @@
     <h1 class="tooltitle">Circle of fifths</h1>
     <p class="sub">Tap a key on the wheel. Outer ring: major keys. Inner ring: their relative minors. The coloured keys are the chords that belong to the key you picked.</p>
   </div>
+  <div class="degtop"><div class="chain" id="cfChords"></div>
+  <p class="cap">Chords in this key. Tap one to hear it. The numeral is the step of the scale: capitals are major, small letters minor.</p></div>
   <div class="cfwrap"><div id="cfSvg"></div>
     <div class="cfinfo"><h3 id="cfTitle"></h3><p id="cfSig"></p><p id="cfRel"></p><p class="cap">One step clockwise is a 5th higher and adds one sharp. One step the other way adds one flat. Keys next to each other share all but one note, so songs move between them easily.</p><div class="plays"><button type="button" class="pbtn go" id="cfScale">▶ Play the scale</button></div></div></div>
   <div class="legend"><span><i class="sw" style="background:var(--root);outline:2px solid #2a2925"></i>Home key</span><span><i class="sw" style="background:var(--major)"></i>Major chord in the key</span><span><i class="sw" style="background:var(--minor)"></i>Minor chord in the key</span><span><i class="sw" style="background:var(--tritone)"></i>Diminished chord</span></div>
-  <h2 class="sec">Chords in this key</h2>
-  <p class="cap">Tap a chord to hear it. The Roman numeral says which step of the scale it is built on: capitals are major, small letters are minor.</p>
-  <div class="chain" id="cfChords"></div>
   <h2 class="sec">Progressions to try</h2>
   <p class="cap">Chord orders that thousands of songs use. Play one, or open it in the transposer to see the guitar shapes and a capo.</p>
   <div class="progs" id="cfProgs"></div>
@@ -63,6 +62,6 @@
 </main>
 <script src="common.js?v=13"></script>
 <script src="neck.js?v=3"></script>
-<script src="home.js?v=33"></script>
+<script src="home.js?v=34"></script>
 </body>
 </html>

@@ -205,8 +205,8 @@ body[data-home] .eyebrow{text-transform:none;letter-spacing:0;font:600 .95rem va
 .board-head{display:flex;flex-direction:column;gap:8px;max-width:640px}
 .board-head h1{font:700 clamp(2.6rem,9vw,4.4rem)/.92 var(--display);margin:0;letter-spacing:-.01em}
 .board-head p{color:var(--muted);font-size:1.05rem}
-.board{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:18px;border-radius:18px;background:repeating-linear-gradient(90deg,#161d1b 0 2px,#1a2220 2px 5px);border:2px solid #10161a;box-shadow:inset 0 2px 10px rgba(0,0,0,.5)}
-@media (max-width:900px){.board{grid-template-columns:repeat(2,1fr);gap:12px;padding:12px}}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:18px;border-radius:18px;background:repeating-linear-gradient(90deg,#161d1b 0 2px,#1a2220 2px 5px);border:2px solid #10161a;box-shadow:inset 0 2px 10px rgba(0,0,0,.5)}
+@media (max-width:900px){.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}}
 .pedal{--p:var(--c-chord);position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 12px 14px;border-radius:14px 14px 18px 18px;background:var(--p);color:#16130e;text-decoration:none;min-height:250px;box-shadow:inset 0 -10px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.35),0 6px 0 #0c100f;transition:transform .12s,box-shadow .12s}
 .pedal:hover{transform:translateY(-3px)}
 .pedal:active{transform:translateY(3px);box-shadow:inset 0 -10px 0 rgba(0,0,0,.18),0 2px 0 #0c100f}
@@ -219,7 +219,7 @@ body[data-home] .eyebrow{text-transform:none;letter-spacing:0;font:600 .95rem va
 .pedal .knobs i:nth-child(1)::after{transform:rotate(-40deg)}.pedal .knobs i:nth-child(3)::after{transform:rotate(55deg)}
 .pedal .art{width:100%;height:74px;display:grid;place-items:center;background:rgba(0,0,0,.13);border-radius:8px;color:#16130e}
 .pedal .art svg{height:62px;width:auto}
-.pedal b{font:700 1.8rem/1 var(--display);text-align:center}
+.pedal b{font:700 1.8rem/1 var(--display);text-align:center;overflow-wrap:anywhere}
 .pedal .what{font-size:.86rem;line-height:1.35;text-align:center;color:#2b2519}
 .pedal .stomp{margin-top:auto;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#e9e6df,#9d998f 60%,#6e6b64);box-shadow:0 3px 0 rgba(0,0,0,.35)}
 @media (max-width:520px){.pedal{min-height:0;padding:14px 10px 12px;gap:8px}.pedal b{font-size:1.45rem}.pedal .what{font-size:.8rem}.pedal .art{height:56px}.pedal .art svg{height:46px}.pedal .stomp{width:30px;height:30px}.pedal .knobs{gap:10px}.pedal .knobs i{width:16px;height:16px}.pedal .knobs i::after{height:5px;top:2px;transform-origin:50% 6px}}
@@ -338,3 +338,22 @@ body[data-home] .cfc{cursor:pointer}body[data-home] .cfc:focus-visible{outline:n
 .tunekeep{padding:8px 14px;border-radius:999px;border:1px solid #4a5753;background:transparent;color:#ede6d6;font-weight:700;cursor:pointer}
 .tunekeep[aria-pressed=true]{background:#46b5a8;border-color:#46b5a8;color:#10201d}
 .tpeg:focus-visible,.tunekeep:focus-visible{outline:2px solid #d9caa2;outline-offset:2px}
+
+/* compact pickers and one-tap toggles */
+.octave.mini{height:76px;max-width:400px}
+body[data-home] .octave.mini .ok.w{padding-bottom:6px;font-size:.85rem;box-shadow:inset 0 -4px 0 #cfc6b2}
+body[data-home] .octave.mini .ok.b{font-size:.62rem;padding-bottom:4px}
+@media (max-width:420px){.octave.mini{height:68px}}
+.icotogs{display:inline-flex;gap:8px;flex-wrap:wrap}
+body[data-home] .icotog{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 12px;border-radius:999px;font:700 .95rem var(--display)}
+.icotog svg{width:18px;height:18px}
+body[data-home] .icotog[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+#cfPiano,#sfPiano{margin-inline:auto}
+.pickon{display:grid;gap:10px;justify-items:start;min-width:0}
+.gtrwrap{width:100%}
+#sfGtr{min-width:560px;max-width:820px}
+#sfGtr .gp{cursor:pointer}
+body[data-home] .capopick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px;font-weight:600;color:var(--muted)}
+body[data-home] .capopick select{min-height:36px;padding:4px 10px;border-radius:10px;font:600 .95rem var(--body,inherit);background:var(--key-black,#222);color:var(--ink);border:1.5px solid var(--line)}
+.degtop{display:grid;gap:6px;margin-bottom:6px}
+.degtop .cap{margin:0}
