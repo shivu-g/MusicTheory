@@ -114,6 +114,13 @@ function chordToneDrill(id){drill(id,()=>{const r=rnd(Object.keys(SEV)),q=[0,1,2
  const o=notes.slice().sort(()=>Math.random()-.5);
  return{q:`Which note is the <b>${TN[t]}</b> of <b>${r}${SQ[q]}</b>?`,o,a:o.indexOf(ans),why:`${r}${SQ[q]} is ${notes.join(' ')} (root, 3rd, 5th, 7th). The 3rd and 7th are the strongest notes to land on.`}},'Find the chord tone')}
 
+/* ii - V - I in a key (ch13) */
+const IIK=[0,5,10,3,8,7,2,9];
+function twoFive(i){return `${DOM[(i+2)%12]}m7 · ${DOM[(i+7)%12]}7 · ${DOM[i]}maj7`}
+function iiVIDrill(id){drill(id,()=>{const i=rnd(IIK),ans=twoFive(i);
+ const o=[ans,twoFive((i+7)%12),twoFive((i+5)%12),`${DOM[(i+2)%12]}7 · ${DOM[(i+7)%12]}m7 · ${DOM[i]}maj7`].sort(()=>Math.random()-.5);
+ return{q:`Which chords make a ii – V – I in <b>${DOM[i]} major</b>?`,o,a:o.indexOf(ans),why:`Count up from ${DOM[i]}: the 2nd note is ${DOM[(i+2)%12]} (minor 7), the 5th is ${DOM[(i+7)%12]} (dominant 7), then home on ${DOM[i]}maj7.`}},'Name the ii – V – I')}
+
 // rhythm reading: 8 eighth-note slots, hear one, pick the grid
 const RH=[[1,0,1,0,1,0,1,0],[1,1,1,1,1,1,1,1],[1,0,0,0,1,0,0,0],[1,0,1,1,1,0,1,1],[1,1,1,0,1,1,1,0],[1,0,0,1,0,0,1,0],[0,1,0,1,0,1,0,1],[1,0,1,0,0,1,1,0],[1,1,0,1,1,0,1,0],[1,0,0,1,1,0,1,0]];
 const CNT=['1','&','2','&','3','&','4','&'];
@@ -130,5 +137,5 @@ function rhythmDrill(id){const box=el(id);if(!box)return;let score=0,tries=0,cur
  box.innerHTML='<div class="qhead"><b>Read the rhythm</b></div><p class="qq">Hear a one-bar rhythm and pick the grid that shows it. Turn your sound on.</p><button type="button" class="go dstart">Start</button>'}
 function auto(){const Q=window.GTQ;if(!Q)return;Object.entries(Q).forEach(([sec,qs])=>{const s=document.getElementById(sec);if(!s||!qs||!qs.length)return;const d=document.createElement('div');d.className='quiz';d.id='q-'+sec;s.appendChild(d);quiz(d.id,qs)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',auto);else auto();
-window.GTLearn={tapBoard,quiz,drill,noteDrill,earDrill,rhythmDrill,keyDrill,triadDrill,funcDrill,pentaDrill,seventhDrill,modeDrill,barreDrill,chordEarDrill,tritoneDrill,alteredDrill,chordToneDrill,auto};
+window.GTLearn={tapBoard,quiz,drill,noteDrill,earDrill,rhythmDrill,keyDrill,triadDrill,funcDrill,pentaDrill,seventhDrill,modeDrill,barreDrill,chordEarDrill,tritoneDrill,alteredDrill,chordToneDrill,iiVIDrill,auto};
 })();

@@ -42,3 +42,8 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Full course page (learn.html) restyled to the pedalboard look: same fonts, background, amber accent, solid cards, no glow. Hero pill now says "Every lesson on one page"; second button goes to the guided Learning path.
 - Every "All chapters" link (chapter 1, core, guitar, keyboard, drums, tools page) now goes to Learning.
 - Tools page: header "More tools / Reference toolkit", tool names in sentence case.
+
+## 2026-12-12 cycle G
+- Full course page: sentence-case names, selected chord chip visible again.
+- Chapter top bar is two rows on phones (Prev and Next stay at the foot).
+- New drill "Name the ii – V – I" in chapter 13 lesson 1 and on Practice (15 drills now).
