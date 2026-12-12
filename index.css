@@ -292,3 +292,5 @@ button.pill:hover,a.pill:hover{background:#2c3a36!important}
 .hero h1 .acc{color:#f0a83a}
 a:focus-visible,button:focus-visible,input:focus-visible{outline-color:#f0a83a}
 .cta,.nav-cta{background:#f0a83a!important;color:#1c2422!important;box-shadow:none!important}
+.chip.pill[aria-pressed="true"],.chip[aria-pressed="true"]{background:#f0a83a!important;color:#1c2422!important;border-color:transparent!important}
+.playbtn{box-shadow:none!important}
