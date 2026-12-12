@@ -278,3 +278,17 @@ button.pill:hover,a.pill:hover{background:rgba(255,255,255,.18)}
 .trk h3{margin:.2em 0 .3em;font-size:1.35rem}
 .trk p{margin:0;opacity:.85}
 .trk .eyebrow{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#b9a6d0}
+
+/* ---------- pedalboard override (Dec 12) ----------
+   Brings the full course page in line with the rest of the site:
+   same fonts, background and amber accent, solid cards in place of glass and glow. */
+:root{--ink:#efe8da;--soft:#d9d2c4;--mute:#a7b1ab;--accent:#f0a83a;--root:#efe8da;--major:#f0a83a;--amber:#f0a83a;--display:'Barlow Condensed',system-ui,sans-serif}
+body{background:#1c2422;font-family:'Atkinson Hyperlegible',system-ui,sans-serif}
+.page{background:#1c2422}
+.orb{display:none}
+.glass,.glass-strong,.pill{background:#24302d!important;border-color:#3a4743!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+button.pill:hover,a.pill:hover{background:#2c3a36!important}
+.hero h1,.sechead h2,.refhead h2,.group-head h3,.chap h3,.cname,.brand,.toolchip b{font-weight:700;letter-spacing:0}
+.hero h1 .acc{color:#f0a83a}
+a:focus-visible,button:focus-visible,input:focus-visible{outline-color:#f0a83a}
+.cta,.nav-cta{background:#f0a83a!important;color:#1c2422!important;box-shadow:none!important}

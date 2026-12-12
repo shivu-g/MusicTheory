@@ -37,3 +37,8 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Learning start page rebuilt as one path in four stages; checked live at phone width.
 - Chapter headers re-skinned to match the stages; chapter titles in sentence case; "All chapters" now opens the path.
 - New practice drills: rhythm reading (ch2), spell the key and chords in a key (ch3), chord jobs (ch5), pentatonic gaps (ch6), spell the seventh chord (ch8), find the parent key (ch10). Generators tested in node: 300 rounds each, no duplicate or missing options.
+
+## 2026-12-12 cycle F (consistency)
+- Full course page (learn.html) restyled to the pedalboard look: same fonts, background, amber accent, solid cards, no glow. Hero pill now says "Every lesson on one page"; second button goes to the guided Learning path.
+- Every "All chapters" link (chapter 1, core, guitar, keyboard, drums, tools page) now goes to Learning.
+- Tools page: header "More tools / Reference toolkit", tool names in sentence case.
