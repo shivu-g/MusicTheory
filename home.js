@@ -342,6 +342,7 @@ function trRender(){if(!has('trIn'))return;const {ch,key,toMaj,names,srcNames}=t
   const bv=bestFor(c.pc,c.t,c.bass),av=bestFor(npc,c.t,nb);
   const ways=easierWays(npc,c.t,av);
   let w='';ways.forEach(x=>{const nm=names[x.pc]+x.t.suf;w+=`<div class="trway"><b>${x.kind==='shape'?'Easier shape':'Simpler chord: '+esc(nm)}</b>${boxFor(x.v,x.pc,x.t,nm+' '+fretStr(x.v))}<span class="frs">${fretStr(x.v)}</span><span class="cap"><i class="dif ${x.v.label}"></i>${x.v.label}${x.kind==='chord'?' · leaves out the '+dropNote(c.t,x.t):''}</span></div>`});
+  if(!sh)return `<div class="trcard"><div class="trh"><b>${esc(to)}</b></div><div class="trway">${av?boxFor(av,npc,c.t,to+' '+fretStr(av)):'<p class="cap">no shape</p>'}${av?`<span class="frs">${fretStr(av)}</span><span class="cap"><i class="dif ${av.label}"></i>${av.label}</span>`:''}</div>`+(w?`<div class="trways">${w}</div>`:'')+'</div>';
   return `<div class="trcard"><div class="trh"><span>${esc(from)}</span><i>→</i><b>${esc(to)}</b></div><div class="trpair">`+
    `<div><span class="cap">Before</span>${bv?boxFor(bv,c.pc,c.t,from+' '+fretStr(bv)):'<p class="cap">no shape</p>'}${bv?`<span class="frs">${fretStr(bv)}</span><span class="cap"><i class="dif ${bv.label}"></i>${bv.label}</span>`:''}</div>`+
    `<div><span class="cap">After</span>${av?boxFor(av,npc,c.t,to+' '+fretStr(av)):'<p class="cap">no shape</p>'}${av?`<span class="frs">${fretStr(av)}</span><span class="cap"><i class="dif ${av.label}"></i>${av.label}</span>`:''}</div></div>`+
@@ -358,7 +359,7 @@ function capoTable(ok,sh){const rows=[];for(let cp=0;cp<=9;cp++){let tot=0,miss=
 function capoRender(ok,sh,names){if(!has('capoRows'))return;if(!ok.length){$('capoRows').innerHTML='';$('capoShapes').innerHTML='';return}
  const {rows,best}=capoTable(ok,sh);if(TR.capo==null||TR.capo>9)TR.capo=best.cp;
  $('capoRows').innerHTML=rows.map(r=>{const shapeNames=r.shapes.map(s=>NOTES[s.pc]+s.c.suf+(s.bp>=0?'/'+NOTES[s.bp]:''));
-  return `<button type="button" class="caporow${TR.capo===r.cp?' on':''}" data-cp="${r.cp}" aria-pressed="${TR.capo===r.cp}"><b>${r.cp?'Capo '+r.cp:'No capo'}${r===best?' ★':''}</b><span>${esc(shapeNames.join('  '))}</span><i>${r.easy} of ${r.shapes.length} easy</i></button>`}).join('');
+  return `<button type="button" class="caporow${TR.capo===r.cp?' on':''}${r.easy?'':' meh'}" data-cp="${r.cp}" aria-pressed="${TR.capo===r.cp}"><b>${r.cp?'Capo '+r.cp:'No capo'}${r===best?' ★':''}</b><span>${esc(shapeNames.join('  '))}</span><i>${r.easy} of ${r.shapes.length} easy</i></button>`}).join('');
  const row=rows[TR.capo];
  $('capoNote').textContent=(row.cp?`Capo on fret ${row.cp}: finger these shapes and the song sounds in the new key.`:'Without a capo you play the new chords as they are.')+(row===best?' This is the easiest capo position for these chords.':` The ★ row (${best.cp?'capo '+best.cp:'no capo'}) is the easiest.`);
  $('capoShapes').innerHTML=row.shapes.map(s=>{const nm=NOTES[s.pc]+s.c.suf+(s.bp>=0?'/'+NOTES[s.bp]:''),real=chordName(s.c,sh,names);

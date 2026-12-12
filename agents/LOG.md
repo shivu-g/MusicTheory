@@ -23,3 +23,6 @@ Cycle 5 complete: drums lessons D4-D6 live at f31d540.
 Cycle 6 skipped: cycle 5 already completed all K1-K6/D1-D6 backlog items; loop stopped, scheduled task disabled.
 Cycle 7 skipped: all K1-K6/D1-D6 done at cycle 5; task still enabled, disabled it via update_trigger (delete not possible from its own session). Loop stopped.
 Correction: the disable attempt was denied by permissions; the scheduled task 'Guitar Theory Maps loop cycle' is still enabled and must be paused/deleted by the user.
+- 2026-12-12 cycle A (metronome): unlock audio on every tap, iPhone playback mode via silent <audio>, louder triangle+noise click, wake lock, keeps running when tab hidden. Live 23cb57b; desktop Chromium counted clicks at the right rate. Not checked on a real iPhone.
+- 2026-12-12 cycle B (redesign): pedalboard home, slim tempo strip with LED beats and ••• extras, Barlow Condensed + Atkinson Hyperlegible, per-tool colour, piano-key note pickers for chord root, scale notes and transposer key; common chord list with "More chords". Live f59dbc0, 0f1b094.
+- 2026-12-12 cycle C (tools): transposer quick-add chips, key keyboard, single shape when key unchanged, hard capo rows faded; circle gets playable progressions that open in the transposer (?chords=). verify.js updated for new markup (can't run here: no Chrome).

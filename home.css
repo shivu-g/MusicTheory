@@ -255,3 +255,5 @@ body[data-home] .cfprog{min-width:0;display:flex;flex-wrap:wrap;gap:8px 16px;ali
 .cfprog .prn span{font-size:.85rem;color:var(--muted)}
 body[data-home] a.pbtn{display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;border:1.5px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:.9rem;background:var(--card)}
 body[data-home] a.pbtn:hover{border-color:var(--muted)}
+body[data-home] .caporow.meh:not([aria-pressed="true"]){opacity:.55}
+body[data-home] .trcards{grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))}
