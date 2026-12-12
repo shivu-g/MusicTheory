@@ -1,4 +1,4 @@
-/* Guitar Theory Maps - index page behaviour.
+/* Fret & Key - index page behaviour.
    1. chord explorer (guitar + piano light up together, with sound)
    2. lesson progress, saved in this browser, with a "continue" button
    3. lesson search

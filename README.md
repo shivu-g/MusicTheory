@@ -1,4 +1,4 @@
-# Guitar Theory Maps
+# Fret & Key
 
 An interactive visual study guide to music theory for guitar, with a piano reference beside every fretboard and clickable sound throughout.
 

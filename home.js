@@ -1,4 +1,4 @@
-/* Guitar Theory Maps home page: the sticky metronome and the main tools.
+/* Fret & Key home page: the sticky metronome and the main tools.
    Needs common.js (sound, spelling, piano helpers) and neck.js (fretboard and chord boxes).
    Sections: metronome (top bar), chord finder, scale finder, transposer + capo helper, circle of fifths.
    window.GTHome exposes the pure helpers so scripts/verify.js can test them. */
