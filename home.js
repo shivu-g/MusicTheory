@@ -248,10 +248,14 @@ function cfRenderNeckOnly(){const keep=CF.sel;const y=window.scrollY;cfRender();
 /* =====================================================================
    3. Scale finder
    ===================================================================== */
-const SCALES=[['Major (Ionian)',[0,2,4,5,7,9,11]],['Natural minor (Aeolian)',[0,2,3,5,7,8,10]],['Dorian',[0,2,3,5,7,9,10]],['Phrygian',[0,1,3,5,7,8,10]],['Lydian',[0,2,4,6,7,9,11]],['Mixolydian',[0,2,4,5,7,9,10]],['Locrian',[0,1,3,5,6,8,10]],
- ['Major pentatonic',[0,2,4,7,9]],['Minor pentatonic',[0,3,5,7,10]],['Blues',[0,3,5,6,7,10]],['Major blues',[0,2,3,4,7,9]],['Harmonic minor',[0,2,3,5,7,8,11]],['Melodic minor',[0,2,3,5,7,9,11]],
- ['Phrygian dominant',[0,1,4,5,7,8,10]],['Lydian dominant',[0,2,4,6,7,9,10]],['Altered',[0,1,3,4,6,8,10]],['Dorian ♭2',[0,1,3,5,7,9,10]],['Lydian augmented',[0,2,4,6,8,9,11]],['Mixolydian ♭6',[0,2,4,5,7,8,10]],['Locrian ♮2',[0,2,3,5,6,8,10]],
- ['Harmonic major',[0,2,4,5,7,8,11]],['Double harmonic',[0,1,4,5,7,8,11]],['Hungarian minor',[0,2,3,6,7,8,11]],['Whole tone',[0,2,4,6,8,10]],['Diminished (whole-half)',[0,2,3,5,6,8,9,11]],['Diminished (half-whole)',[0,1,3,4,6,7,9,10]],['Chromatic',[0,1,2,3,4,5,6,7,8,9,10,11]]];
+const SCALES=[['major (Ionian)',[0,2,4,5,7,9,11]],['natural minor (Aeolian)',[0,2,3,5,7,8,10]],['Dorian',[0,2,3,5,7,9,10]],['Phrygian',[0,1,3,5,7,8,10]],['Lydian',[0,2,4,6,7,9,11]],['Mixolydian',[0,2,4,5,7,9,10]],['Locrian',[0,1,3,5,6,8,10]],
+ ['major pentatonic',[0,2,4,7,9]],['minor pentatonic',[0,3,5,7,10]],['blues',[0,3,5,6,7,10]],['major blues',[0,2,3,4,7,9]],['harmonic minor',[0,2,3,5,7,8,11]],['melodic minor',[0,2,3,5,7,9,11]],
+ ['Phrygian dominant',[0,1,4,5,7,8,10]],['Lydian dominant',[0,2,4,6,7,9,10]],['altered',[0,1,3,4,6,8,10]],['Dorian ♭2',[0,1,3,5,7,9,10]],['Lydian augmented',[0,2,4,6,8,9,11]],['Mixolydian ♭6',[0,2,4,5,7,8,10]],['Locrian ♮2',[0,2,3,5,6,8,10]],
+ ['harmonic major',[0,2,4,5,7,8,11]],['double harmonic',[0,1,4,5,7,8,11]],['Hungarian minor',[0,2,3,6,7,8,11]],['whole tone',[0,2,4,6,8,10]],['diminished (whole-half)',[0,2,3,5,6,8,9,11]],['diminished (half-whole)',[0,1,3,4,6,7,9,10]],['chromatic',[0,1,2,3,4,5,6,7,8,9,10,11]]];
+// when the picked notes are exactly a chord, say which (scale finder)
+function chordHint(set,names){if(set.size<3||set.size>4)return'';const out=[];
+ for(const r of [...set].sort((a,b)=>a-b))for(const t of CT){const iv=t[4].map(mod12);if(new Set(iv).size!==set.size)continue;if(iv.every(x=>set.has(mod12(r+x))))out.push(t[2]?names[r]+t[2]+' ('+t[3]+')':names[r]+' major')}
+ return out.length?'These notes make '+out.slice(0,2).join(' or ')+'. ':''}
 const DEGL=['1','♭2','2','♭3','3','4','♭5','5','♭6','6','♭7','7'];
 function degLabels(iv){if(iv.length!==7)return iv.map(x=>DEGL[x]);return iv.map((x,i)=>{const d=x-MAJ[i];return (d<0?'♭'.repeat(-d):d>0?'♯'.repeat(d):'')+(i+1)})}
 function scaleNames(rootName,iv,names){const pc=pcOf(rootName);if(iv.length===7){const sp=iv.map((x,i)=>spell(rootName,i,x));if(sp.every(n=>!/♯♯|♭♭/.test(n)))return sp}return iv.map(x=>names[mod12(pc+x)])}
@@ -275,7 +279,7 @@ function sfRender(){if(!has('sfNotes'))return;const names=NAMESETS[SF.names];
  const res=matchScales(sSel,SF.home);const shown=SF.all?res:res.slice(0,12);
  if(!sSel.size){$('sfOut').innerHTML='<p class="cap">Tap at least one note above, on the buttons or on the keys.</p>'}
  else if(!res.length){$('sfOut').innerHTML='<p class="cap">No scale in the list holds all of these notes'+(SF.home>=0?' with that home note':'')+'.</p>'}
- else $('sfOut').innerHTML=`<p class="cap">${res.length} match${res.length>1?'es':''}. Best fits first: fewest extra notes, and the home note among your notes.</p><div class="sfres">`+shown.map((x,k)=>{const rn=names[x.r],id=x.r+'|'+x.si,on=(SF.pick||((res[0].r+'|'+res[0].si)))===id;
+ else $('sfOut').innerHTML=`<p class="cap">${esc(chordHint(sSel,names))}${res.length} match${res.length>1?'es':''}. Best fits first: fewest extra notes, and the home note among your notes.</p><div class="sfres">`+shown.map((x,k)=>{const rn=names[x.r],id=x.r+'|'+x.si,on=(SF.pick||((res[0].r+'|'+res[0].si)))===id;
   return `<button type="button" class="sfr${on?' on':''}" data-id="${id}" aria-pressed="${on}"><b>${esc(rn+' '+x.name)}</b><span>${x.extra?'+'+x.extra+' other note'+(x.extra>1?'s':''):'exact match'}</span></button>`}).join('')+'</div>'+
   (res.length>12?`<button type="button" class="pbtn" id="sfMore">${SF.all?'Show fewer':'Show all '+res.length}</button>`:'');
  const pk=res.find(x=>x.r+'|'+x.si===SF.pick)||res[0];sfDraw(pk);sfSave()}

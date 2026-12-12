@@ -63,7 +63,7 @@ function homeChecks(name) {
     if (!$('cfPiano').querySelector('svg')) out.push('chord finder has no piano');
   }
   if (name === 'scale-finder') {
-    if (H.matchScales(new Set([9, 0, 2, 4, 7]), 9)[0].name !== 'Minor pentatonic') out.push('scale finder does not find A minor pentatonic');
+    if (H.matchScales(new Set([9, 0, 2, 4, 7]), 9)[0].name !== 'minor pentatonic') out.push('scale finder does not find A minor pentatonic');
     if (!document.querySelector('#sfOut .sfr')) out.push('scale finder shows no results');
   }
   if (name === 'transposer') {
