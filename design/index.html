@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick a look · Fret &amp; Key</title>
+<meta name="robots" content="noindex">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f5f5f4;color:#1f1f1f;line-height:1.5}
+main{max-width:1060px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.15;margin:0 0 8px}
+h2{font-size:1.25rem;margin:0}
+p{margin:0}
+.lead{color:#4a4a4a;max-width:40rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+a{color:#1a56c4}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1a56c4;outline-offset:2px}
+.opts{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:16px}
+@media (min-width:720px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1020px){.opts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.opt{background:#fff;border:1px solid #dcdcda;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.thumb{width:195px;height:360px;overflow:hidden;border-radius:10px;border:1px solid #cfcfcc;align-self:center;background:#e9e9e7;flex:none}
+.thumb iframe{width:390px;height:720px;border:0;transform:scale(.5);transform-origin:0 0;pointer-events:none;display:block}
+.info{display:flex;flex-direction:column;gap:8px}
+.fonts{font-size:.92rem;color:#444}
+.k{color:#6a6a6a}
+.sw{list-style:none;margin:2px 0 0;padding:0;display:flex;gap:6px;flex-wrap:wrap}
+.sw li{width:30px;height:30px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.open{font-weight:700;align-self:flex-start;padding:4px 0}
+.clicks{margin-top:44px}
+.clicks .lead{margin-top:4px}
+.crow{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px;max-width:720px}
+.cr{background:#fff;border:1px solid #dcdcda;border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.cr.on{border-color:#1a56c4;box-shadow:inset 0 0 0 1px #1a56c4}
+.cr h3{margin:0;font-size:1.05rem}
+.cr p{color:#4a4a4a;font-size:.93rem;grid-column:1/-1}
+.ctl{display:flex;gap:10px;align-items:center;grid-row:1;grid-column:2}
+.cr button{font:inherit;font-weight:700;min-height:40px;min-width:72px;padding:6px 14px;border-radius:8px;border:1px solid #1a56c4;background:#1a56c4;color:#fff;cursor:pointer}
+.cr button.busy{background:#fff;color:#1a56c4}
+.cr label{display:flex;align-items:center;gap:6px;font-weight:600;cursor:pointer;min-height:40px}
+.cr input{width:20px;height:20px;accent-color:#1a56c4;margin:0}
+.note{margin-top:12px;font-size:.9rem;color:#555}
+@media (max-width:420px){.cr{grid-template-columns:1fr}.ctl{grid-row:auto;grid-column:1}}
+</style>
+</head>
+<body>
+<main>
+<h1>Pick a look for Fret &amp; Key</h1>
+<p class="lead">Five directions for the redesign. Each preview shows the header with the metronome, the four tools and a slice of the chord finder. Open one to try it, then tell me which number you like.</p>
+<ul class="opts">
+<li class="opt">
+  <div class="thumb"><iframe src="option-1.html" title="Small preview of option 1, Boutique" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></div>
+  <div class="info">
+   <h2>1. Boutique</h2>
+   <p>Hand-painted boutique pedals in candy hammertone colours, sitting on a warm walnut board.</p>
+   <p class="fonts"><span class="k">Fonts:</span> Shrikhand for names, Figtree for reading</p>
+   <p class="fonts"><span class="k">Tools shown as:</span> pedals</p>
+   <ul class="sw" aria-label="Colours"><li style="background:#3b2a1f" title="#3b2a1f"><span class="vh">#3b2a1f</span></li><li style="background:#f4b532" title="#f4b532"><span class="vh">#f4b532</span></li><li style="background:#63cfae" title="#63cfae"><span class="vh">#63cfae</span></li><li style="background:#ef5b46" title="#ef5b46"><span class="vh">#ef5b46</span></li><li style="background:#69aef0" title="#69aef0"><span class="vh">#69aef0</span></li><li style="background:#fbf1e2" title="#fbf1e2"><span class="vh">#fbf1e2</span></li></ul>
+   <a class="open" href="option-1.html">Open full preview</a>
+  </div>
+ </li>
+<li class="opt">
+  <div class="thumb"><iframe src="option-2.html" title="Small preview of option 2, Studio rack" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></div>
+  <div class="info">
+   <h2>2. Studio rack</h2>
+   <p>Brushed-aluminium studio modules in a rack, with wide engraved lettering and an amber tempo window.</p>
+   <p class="fonts"><span class="k">Fonts:</span> Archivo, wide for names and normal width for reading</p>
+   <p class="fonts"><span class="k">Tools shown as:</span> rack modules</p>
+   <ul class="sw" aria-label="Colours"><li style="background:#eceef0" title="#eceef0"><span class="vh">#eceef0</span></li><li style="background:#dfe2e5" title="#dfe2e5"><span class="vh">#dfe2e5</span></li><li style="background:#2b3138" title="#2b3138"><span class="vh">#2b3138</span></li><li style="background:#18212b" title="#18212b"><span class="vh">#18212b</span></li><li style="background:#1f4fd1" title="#1f4fd1"><span class="vh">#1f4fd1</span></li><li style="background:#f0a020" title="#f0a020"><span class="vh">#f0a020</span></li></ul>
+   <a class="open" href="option-2.html">Open full preview</a>
+  </div>
+ </li>
+<li class="opt">
+  <div class="thumb"><iframe src="option-3.html" title="Small preview of option 3, Poster" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></div>
+  <div class="info">
+   <h2>3. Poster</h2>
+   <p>Flat pedals in red, blue, yellow and black, with huge condensed type like a concert poster.</p>
+   <p class="fonts"><span class="k">Fonts:</span> Bricolage Grotesque, condensed for headings and normal for reading</p>
+   <p class="fonts"><span class="k">Tools shown as:</span> pedals</p>
+   <ul class="sw" aria-label="Colours"><li style="background:#fbfaf6" title="#fbfaf6"><span class="vh">#fbfaf6</span></li><li style="background:#000000" title="#000000"><span class="vh">#000000</span></li><li style="background:#e2231a" title="#e2231a"><span class="vh">#e2231a</span></li><li style="background:#1c3fc0" title="#1c3fc0"><span class="vh">#1c3fc0</span></li><li style="background:#ffc81e" title="#ffc81e"><span class="vh">#ffc81e</span></li><li style="background:#55524d" title="#55524d"><span class="vh">#55524d</span></li></ul>
+   <a class="open" href="option-3.html">Open full preview</a>
+  </div>
+ </li>
+<li class="opt">
+  <div class="thumb"><iframe src="option-4.html" title="Small preview of option 4, Vintage amp" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></div>
+  <div class="info">
+   <h2>4. Vintage amp</h2>
+   <p>Black tolex, gold grille cloth, chicken-head knobs and a red jewel lamp, with script names like an old amp badge.</p>
+   <p class="fonts"><span class="k">Fonts:</span> Yellowtail for names, Karla for reading</p>
+   <p class="fonts"><span class="k">Tools shown as:</span> pedals</p>
+   <ul class="sw" aria-label="Colours"><li style="background:#221f1d" title="#221f1d"><span class="vh">#221f1d</span></li><li style="background:#2c2825" title="#2c2825"><span class="vh">#2c2825</span></li><li style="background:#eee4cc" title="#eee4cc"><span class="vh">#eee4cc</span></li><li style="background:#c9b07a" title="#c9b07a"><span class="vh">#c9b07a</span></li><li style="background:#c9a24c" title="#c9a24c"><span class="vh">#c9a24c</span></li><li style="background:#d42a2a" title="#d42a2a"><span class="vh">#d42a2a</span></li></ul>
+   <a class="open" href="option-4.html">Open full preview</a>
+  </div>
+ </li>
+<li class="opt">
+  <div class="thumb"><iframe src="option-5.html" title="Small preview of option 5, Drum pads" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></div>
+  <div class="info">
+   <h2>5. Drum pads</h2>
+   <p>Soft rubber pads on a navy drum machine; the pads light up in time with the metronome.</p>
+   <p class="fonts"><span class="k">Fonts:</span> Chakra Petch for names and numbers, Instrument Sans for reading</p>
+   <p class="fonts"><span class="k">Tools shown as:</span> drum pads</p>
+   <ul class="sw" aria-label="Colours"><li style="background:#1f2a3c" title="#1f2a3c"><span class="vh">#1f2a3c</span></li><li style="background:#283650" title="#283650"><span class="vh">#283650</span></li><li style="background:#ff9d76" title="#ff9d76"><span class="vh">#ff9d76</span></li><li style="background:#7fdcc0" title="#7fdcc0"><span class="vh">#7fdcc0</span></li><li style="background:#ffd76a" title="#ffd76a"><span class="vh">#ffd76a</span></li><li style="background:#ff8fb0" title="#ff8fb0"><span class="vh">#ff8fb0</span></li></ul>
+   <a class="open" href="option-5.html">Open full preview</a>
+  </div>
+ </li>
+</ul>
+<section class="clicks" aria-labelledby="h-click">
+<h2 id="h-click">Pick a metronome click</h2>
+<p class="lead">Play plays one bar of 4/4 at 100 bpm, louder on beat 1. The one you choose is used by every preview on this device.</p>
+<ul class="crow" id="clicks"></ul>
+<p class="note">No sound on an iPhone? Turn off silent mode and turn the volume up.</p>
+</section>
+</main>
+<script src="clicks.js"></script>
+<script>
+(function(){
+var list=document.getElementById('clicks'),ctx=null;
+function ac(){if(!ctx){var C=window.AudioContext||window.webkitAudioContext;ctx=new C();
+  try{var s=ctx.createBufferSource();s.buffer=ctx.createBuffer(1,1,22050);s.connect(ctx.destination);s.start(0)}catch(e){}}
+  if(ctx.state!=='running'){try{var p=ctx.resume();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+  return ctx}
+document.addEventListener('pointerdown',function f(){ac();document.removeEventListener('pointerdown',f,true)},true);
+var cur=FKClick.get();
+list.innerHTML=FKClick.sounds.map(function(s){
+  return '<li class="cr'+(s.id===cur?' on':'')+'" data-id="'+s.id+'"><h3 id="cn-'+s.id+'">'+s.name+'</h3>'+
+  '<div class="ctl"><button type="button" class="pl" aria-describedby="cn-'+s.id+'">Play</button>'+
+  '<label><input type="radio" name="fk-click" value="'+s.id+'"'+(s.id===cur?' checked':'')+' aria-describedby="cn-'+s.id+'">Use this</label></div>'+
+  '<p>'+s.note+'</p></li>'}).join('');
+list.addEventListener('click',function(e){var b=e.target.closest('button.pl');if(!b)return;
+  var id=b.closest('li').getAttribute('data-id'),c=ac(),play=function(){var t=c.currentTime+0.06,i;
+    for(i=0;i<4;i++)FKClick.play(id,i===0,t+i*0.6,c);
+    b.classList.add('busy');b.textContent='Playing';setTimeout(function(){b.classList.remove('busy');b.textContent='Play'},2600)};
+  if(c.state==='running')play();else c.resume().then(play,play)});
+list.addEventListener('change',function(e){if(e.target.name!=='fk-click')return;FKClick.set(e.target.value);
+  Array.prototype.forEach.call(list.children,function(li){li.classList.toggle('on',li.getAttribute('data-id')===e.target.value)})});
+})();
+</script>
+</body>
+</html>
