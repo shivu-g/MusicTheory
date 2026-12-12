@@ -276,7 +276,9 @@ function matchScales(sel,home){const res=[];if(!sel.size)return res;const seen=n
  for(let r=0;r<12;r++){if(home!=null&&home>=0&&r!==home)continue;SCALES.forEach(([name,iv],si)=>{const set=new Set(iv.map(x=>mod12(r+x)));for(const p of sel)if(!set.has(p))return;
   const sig=r+'|'+[...set].sort((a,b)=>a-b).join(',')+'|'+name;if(seen.has(sig))return;seen.add(sig);
   res.push({r,name,iv,si,extra:iv.length-sel.size,rootIn:sel.has(r)})})}
- res.sort((a,b)=>(a.si===26)-(b.si===26)||a.extra-b.extra||(b.rootIn-a.rootIn)||a.si-b.si||a.r-b.r);return res}
+ res.sort((a,b)=>(a.si===26)-(b.si===26)||a.extra-b.extra||(b.rootIn-a.rootIn)||a.si-b.si||a.r-b.r);
+ // the chromatic scale holds every note, so it only shows when nothing else fits
+ const nc=res.filter(x=>x.si!==26);return nc.length?nc:res}
 const SF=Object.assign({sel:[0,4,7],home:-1,names:0,pick:null,all:false},store.get('gtm-home-sf',{}));
 const sSel=new Set(SF.sel);
 function sfSave(){SF.sel=[...sSel];store.set('gtm-home-sf',{sel:SF.sel,home:SF.home,names:SF.names})}

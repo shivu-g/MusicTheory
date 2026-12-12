@@ -87,3 +87,4 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Checked chapter 5 live at phone width: every lesson has its quiz, checkpoint ticks and a pager. No layout problems.
 - Chapter 13 now ends with "You've finished the course": a short plan for using the theory on real songs (transposer, Practice page, guide tones, checkpoints), and the last pager goes to the Practice page instead of the old tools list.
 - Practice page: "Tune up first" strip with the six open-string notes (E2 to E4); tap to hear one, Keep ringing repeats it every few seconds while you tune. Stops when the page is hidden.
+- Scale finder (seen live): the home-note key was cream and looked unpicked next to the white keys. It is now the accent colour with a cream ring. "Chromatic" no longer shows as a match when a real scale fits.
