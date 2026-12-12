@@ -91,6 +91,29 @@ const MODES=['Ionian','Dorian','Phrygian','Lydian','Mixolydian','Aeolian','Locri
 function modeDrill(id){drill(id,()=>{const ks=Object.keys(KEYS),k=rnd(ks),sc=KEYS[k].split(' '),d=1+Math.floor(Math.random()*6),o=pickN(ks,4,k);
  return{q:`<b>${sc[d]} ${MODES[d]}</b> uses the notes of which major scale?`,o:o.map(x=>x+' major'),a:o.indexOf(k),why:`${MODES[d]} starts on the ${ORD[d]} note of its parent major scale, and ${sc[d]} is the ${ORD[d]} note of ${k} major (${sc.join(' ')}).`}},'Find the parent key')}
 
+/* barre chord names (ch4) */
+function barreDrill(id){drill(id,()=>{const a=Math.random()<.5,f=1+Math.floor(Math.random()*10),m=Math.random()<.5,root=DUAL[((a?9:4)+f)%12].split(' / ')[0],ans=root+(m?'m':'');
+ const o=pickN(DUAL.map(x=>x.split(' / ')[0]+(m?'m':'')),4,ans);
+ return{q:`You play an <b>${a?'A':'E'}-shape ${m?'minor':'major'}</b> barre chord with the barre at <b>fret ${f}</b>. Which chord is it?`,o,a:o.indexOf(ans),why:`The root sits on the ${a?'A':'low E'} string under the barre. ${a?'A':'E'} plus ${f} half step${f===1?'':'s'} is ${root}, so the chord is ${ans}.`}},'Name the barre chord')}
+/* chord quality by ear (ch7) */
+const TQ=[['Major',[0,4,7],'bright and settled'],['Minor',[0,3,7],'darker, still settled'],['Diminished',[0,3,6],'tight and tense'],['Augmented',[0,4,8],'floating, unresolved']];
+function chordEarDrill(id){drill(id,()=>{const pick=rnd(TQ),lo=48+Math.floor(Math.random()*7),o=TQ.map(x=>x[0]);
+ return{q:'Listen to the chord, first one note at a time, then together. What kind of chord is it?',o,a:o.indexOf(pick[0]),why:`${pick[0]} triads sound ${pick[2]}.`,play:()=>{try{pick[1].forEach((x,i)=>tone(lo+x,i*.32,.9));pick[1].forEach(x=>tone(lo+x,1.1,1.6))}catch(e){}}}},'Hear the chord type')}
+/* tritone substitution (ch9) */
+const DOM=['C','D♭','D','E♭','E','F','G♭','G','A♭','A','B♭','B'];
+function tritoneDrill(id){drill(id,()=>{const i=Math.floor(Math.random()*12),ans=DOM[(i+6)%12]+'7';
+ const o=[ans,DOM[(i+7)%12]+'7',DOM[(i+1)%12]+'7',DOM[(i+5)%12]+'7'].sort(()=>Math.random()-.5);
+ return{q:`What is the <b>tritone substitute</b> for <b>${DOM[i]}7</b>?`,o,a:o.indexOf(ans),why:`Move the root a tritone (six half steps): ${DOM[i]} to ${DOM[(i+6)%12]}. Both chords share the same 3rd and 7th, swapped.`}},'Tritone swaps')}
+/* altered dominant (ch11) */
+function alteredDrill(id){drill(id,()=>{const i=Math.floor(Math.random()*12),ans=DOM[(i+1)%12]+' melodic minor';
+ const o=[ans,DOM[i]+' melodic minor',DOM[(i+5)%12]+' melodic minor',DOM[(i+7)%12]+' melodic minor'].sort(()=>Math.random()-.5);
+ return{q:`Over <b>${DOM[i]}7alt</b>, the altered scale uses the notes of which scale?`,o,a:o.indexOf(ans),why:`The altered scale is the 7th mode of melodic minor, so take the melodic minor a half step above the root: ${DOM[(i+1)%12]}.`}},'Altered scale source')}
+/* chord tones to target (ch12) */
+const TN=['root','3rd','5th','7th'];
+function chordToneDrill(id){drill(id,()=>{const r=rnd(Object.keys(SEV)),q=[0,1,2][Math.floor(Math.random()*3)],notes=SEV[r][q].split(' '),t=1+Math.floor(Math.random()*3),ans=notes[t];
+ const o=notes.slice().sort(()=>Math.random()-.5);
+ return{q:`Which note is the <b>${TN[t]}</b> of <b>${r}${SQ[q]}</b>?`,o,a:o.indexOf(ans),why:`${r}${SQ[q]} is ${notes.join(' ')} (root, 3rd, 5th, 7th). The 3rd and 7th are the strongest notes to land on.`}},'Find the chord tone')}
+
 // rhythm reading: 8 eighth-note slots, hear one, pick the grid
 const RH=[[1,0,1,0,1,0,1,0],[1,1,1,1,1,1,1,1],[1,0,0,0,1,0,0,0],[1,0,1,1,1,0,1,1],[1,1,1,0,1,1,1,0],[1,0,0,1,0,0,1,0],[0,1,0,1,0,1,0,1],[1,0,1,0,0,1,1,0],[1,1,0,1,1,0,1,0],[1,0,0,1,1,0,1,0]];
 const CNT=['1','&','2','&','3','&','4','&'];
@@ -107,5 +130,5 @@ function rhythmDrill(id){const box=el(id);if(!box)return;let score=0,tries=0,cur
  box.innerHTML='<div class="qhead"><b>Read the rhythm</b></div><p class="qq">Hear a one-bar rhythm and pick the grid that shows it. Turn your sound on.</p><button type="button" class="go dstart">Start</button>'}
 function auto(){const Q=window.GTQ;if(!Q)return;Object.entries(Q).forEach(([sec,qs])=>{const s=document.getElementById(sec);if(!s||!qs||!qs.length)return;const d=document.createElement('div');d.className='quiz';d.id='q-'+sec;s.appendChild(d);quiz(d.id,qs)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',auto);else auto();
-window.GTLearn={tapBoard,quiz,drill,noteDrill,earDrill,rhythmDrill,keyDrill,triadDrill,funcDrill,pentaDrill,seventhDrill,modeDrill,auto};
+window.GTLearn={tapBoard,quiz,drill,noteDrill,earDrill,rhythmDrill,keyDrill,triadDrill,funcDrill,pentaDrill,seventhDrill,modeDrill,barreDrill,chordEarDrill,tritoneDrill,alteredDrill,chordToneDrill,auto};
 })();

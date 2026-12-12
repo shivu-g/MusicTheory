@@ -54,14 +54,19 @@
     <button type="button" class="pr-chip" data-d="dTri" data-fn="triadDrill"><b>Chords in a key</b><span>Which chord sits on ii, IV or vii° in any key.</span><em>From chapter 3</em></button>
    </div></div>
    <div class="pr-stage lv-mid"><h2>Around the neck</h2><div class="pr-chips">
+    <button type="button" class="pr-chip" data-d="dBarre" data-fn="barreDrill"><b>Name the barre chord</b><span>E and A shapes at any fret.</span><em>From chapter 4</em></button>
     <button type="button" class="pr-chip" data-d="dFunc" data-fn="funcDrill"><b>Chord jobs</b><span>Is this chord home, away or tension?</span><em>From chapter 5</em></button>
     <button type="button" class="pr-chip" data-d="dPent" data-fn="pentaDrill"><b>Pentatonic gaps</b><span>Fill the missing note in a minor pentatonic.</span><em>From chapter 6</em></button>
    </div></div>
    <div class="pr-stage lv-up"><h2>Real music</h2><div class="pr-chips">
+    <button type="button" class="pr-chip" data-d="dChEar" data-fn="chordEarDrill"><b>Hear the chord type</b><span>Major, minor, diminished or augmented.</span><em>From chapter 7</em></button>
     <button type="button" class="pr-chip" data-d="dSev" data-fn="seventhDrill"><b>Spell the seventh chord</b><span>maj7, 7, m7 or m7♭5 on any root, with sound.</span><em>From chapter 8</em></button>
+    <button type="button" class="pr-chip" data-d="dTri9" data-fn="tritoneDrill"><b>Tritone swaps</b><span>Find the substitute for any dominant 7th.</span><em>From chapter 9</em></button>
    </div></div>
    <div class="pr-stage lv-adv"><h2>Deep theory</h2><div class="pr-chips">
     <button type="button" class="pr-chip" data-d="dMode" data-fn="modeDrill"><b>Find the parent key</b><span>Which major scale a mode borrows its notes from.</span><em>From chapter 10</em></button>
+    <button type="button" class="pr-chip" data-d="dAlt" data-fn="alteredDrill"><b>Altered scale source</b><span>Which melodic minor to use over a 7alt chord.</span><em>From chapter 11</em></button>
+    <button type="button" class="pr-chip" data-d="dTone" data-fn="chordToneDrill"><b>Find the chord tone</b><span>The 3rd, 5th or 7th of any seventh chord.</span><em>From chapter 12</em></button>
    </div></div>
   </div>
   <div class="pr-stagebox"><div class="quiz" id="prBox"><p class="qq">Pick a drill above to start.</p></div><p class="pr-more" id="prMore" hidden></p></div>
@@ -71,7 +76,7 @@
 <script src="common.js?v=13"></script>
 <script src="neck.js"></script>
 <script src="home.js?v=10"></script>
-<script src="learn.js?v=6"></script>
+<script src="learn.js?v=7"></script>
 <script>
 (function(){const more=document.getElementById('prMore');
 document.querySelector('.pr-pick').addEventListener('click',e=>{const b=e.target.closest('.pr-chip');if(!b)return;
