@@ -78,3 +78,7 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Transposer and scale finder links too: ?chords=G Em C D&up=2 and ?notes=2-4-6-7-9-11-1&home=2 reopen the same song or notes. Both checked live (G Em C D up 2 gives A F♯m D E with capo 2 starred; the D major notes give D major as an exact match).
 - Circle of fifths links: ?key=Eb or ?key=F#m opens that key. Checked live (F♯m, 3 sharps).
 - Copy link button at the top of each of the four tools, so the shareable link is easy to find.
+
+## Cycle M (02:05 UTC)
+- Found live: Am7 listed 5 0 5 5 5 0 as the first open shape and the classic x 0 2 0 1 0 was missing; C7 showed x 3 5 3 5 0 as easiest.
+- Fix: open strings with fretted notes at fret 5 now cost as much as higher ones, and thin 3-string shapes sort after fuller ones. Checked with a node script over 49 common chords: Am7 x02010, C7 x32310, G7 320001, Dsus4 xx0233.

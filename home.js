@@ -160,7 +160,7 @@ function fingerings(rootPc,iv,bassIv){
   // lower is easier: fingers, stretch, barres, muted strings inside or on top, thin voicings and odd open strings all cost.
   // a muted string right above an open one is hard to damp, because no finger sits next to it
   let sc=fingers+span*1.1+(barre>=4?1.6:barre>=2?.6:0)+inner*2.5+hardMute*1.5+top*.9+inOpen*1.5+Math.max(0,fm-7)*.12-opens*.35-played.length*.3+(span>=3?1.2:0)+(played.length<4?.8:0);
-  if(opens&&maxF>5)sc+=2.5;
+  if(opens&&maxF>4)sc+=2.5;
   if(barre&&barre<4&&fingers===fretted.length)barre=0;
   // open strings far up the neck are possible but rarely used, so they stay out of the shape lists
   const cat=opens?(maxF<=5?'open':'high'):barre>=4?'barre':'closed';
@@ -173,7 +173,7 @@ const standard=(rootPc,iv,bassIv)=>{const l=fingerings(rootPc,iv,bassIv),ok=l.fi
 // a short, varied list per category: one shape per neck position and bass string
 function pickShapes(list){const res={open:[],barre:[],closed:[]},seen=new Set();
  for(const v of list){if(!res[v.cat])continue;const k=v.cat+'|'+(v.cat==='open'?v.bassS+'|'+v.played:v.fm+'|'+v.bassS);if(seen.has(k))continue;seen.add(k);if(res[v.cat].length<8)res[v.cat].push(v)}
- Object.values(res).forEach(a=>a.sort((x,y)=>x.fm-y.fm||x.sc-y.sc));return res}
+ Object.values(res).forEach(a=>a.sort((x,y)=>(x.played<4)-(y.played<4)||x.fm-y.fm||x.sc-y.sc));return res}
 const fretStr=v=>v.fr.map(f=>f<0?'x':f).join(' ');
 function boxFor(v,rootPc,t,label,shiftPlay){const map={};t.iv.forEach(x=>map[mod12(x)]=x);
  const dots=[];v.fr.forEach((f,s)=>{if(f<0)return;const x=map[mod12(OPEN6[s]+f-rootPc)];dots.push({s,f,txt:ivLab(t,x),fam:ivFam(t,x)})});
