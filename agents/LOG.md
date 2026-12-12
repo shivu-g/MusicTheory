@@ -116,3 +116,10 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Shivu liked look 6 (Quiet editorial), also look 1 (Soft studio, "more basic"), and the Woodblock click.
 - design/index.html now shows 5 Quiet editorial variations (variant-1..5.html): Sage and plum, Linen and ink blue, White and forest, Night edition, Sage and pastel. The first ten looks moved to design/looks.html.
 - Woodblock stays the default click. Main site untouched; no rollout until he picks.
+
+## Dec 12, tool cleanup (approved by Shivu)
+- More tools is now 3 pages: ear-trainer.html, arpeggios.html, scale-harmonizer.html. tools.html is a small hub with a "where the other tools went" list, and it forwards old #lesson-N links to the new homes.
+- Removed as duplicates of the main tools: old circle of fifths, scale finder, transposer.
+- Chord finder gained "More with chords": What chord is this? (old chord finder, notes or fingering), Chord library, Inversions and string sets, Drop voicing builder, Shapes with open strings ringing. All collapsed by default; #what-chord etc. open them.
+- Lesson-style tools moved into chapters as "Explore further" widgets: ch 10 #fourths-explorer, ch 11 #minor-modes, ch 12 #triad-sets and #notes-per-string.
+- Tool code lives in extras.js (one guarded block per tool). Checked live at 500px on every page. Style kept as is; Sage and pastel waits for page-by-page review.

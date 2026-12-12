@@ -315,3 +315,4 @@ body[data-page=ch10],body[data-page=ch11],body[data-page=ch12],body[data-page=ch
 .trytool a{color:var(--ink);font-weight:600}
 /* small screens: keep the top bar to two rows; Prev and Next are also at the foot of each chapter */
 @media (max-width:560px){nav>span:last-child:not(.metro){display:none!important}nav{padding:8px 0;row-gap:6px}nav a{padding:4px 12px}}
+.xexplore{scroll-margin-top:130px}

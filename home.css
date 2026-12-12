@@ -379,3 +379,12 @@ body[data-home] .degtop .cfch{min-width:0;padding:8px 4px;text-align:center}
 .xmoved{line-height:1.6;padding-left:1.2em;color:var(--muted)}
 .xmoved a,.xjump{color:var(--acc)}
 .crumb a+a{margin-left:12px}
+/* chord namer results inside the chord finder */
+#chfOut{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+#chfOut .clchip{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:inherit;font-size:1rem}
+#chfOut .clchip b{font:700 1.3rem var(--display);color:var(--acc)}
+#chfOut .clchip .cap{color:var(--muted)}
+/* ear trainer answer pads wrap on phones */
+.xtool .etans{grid-template-columns:repeat(auto-fit,minmax(46px,1fr));max-width:100%}
+.xtool .etb{min-width:0;padding:12px 4px}
+.xtool > *,.xtool .card{min-width:0;max-width:100%}
