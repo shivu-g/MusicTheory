@@ -221,7 +221,7 @@ function cfRender(){if(!has('cfRoot'))return;const t=CTX[CF.t],names=NAMESETS[CF
  const list=fingerings(rp,t.iv,CF.b),groups=pickShapes(list);
  const CAT=[['open','Open position','Uses open strings near the nut. Usually the easiest.'],['barre','Barre','One finger lies across several strings. Movable up and down the neck.'],['closed','Closed (movable)','No open strings and no full barre. Slide it anywhere.']];
  let html='';if(!list.length)html='<p class="cap">No comfortable guitar shape for this chord with that bass note. Try another inversion.</p>';
- CAT.forEach(([k,h,p])=>{const a=groups[k];if(!a.length)return;
+ const LR={Easy:0,Medium:1,Hard:2};CAT.forEach(([k,h,p])=>{const a=groups[k].slice().sort((x,y)=>LR[x.label]-LR[y.label]||x.fm-y.fm);groups[k]=a;if(!a.length)return;
   html+=`<div class="shgrp"><h4>${h} <span class="cap">${a.length} shape${a.length>1?'s':''}. ${p}</span></h4><div class="shrow">`+
   a.map(v=>{const id=fretStr(v);return `<button type="button" class="shcard${CF.sel===id?' on':''}" data-fr="${id}" aria-label="${esc(symbol(root,t,bassName))} shape ${id}, ${v.label}">${boxFor(v,rp,t,symbol(root,t,bassName)+' '+id)}<span class="frs">${id}</span><span class="cap"><i class="dif ${v.label}"></i>${v.label}${v.fm>1?' · fret '+v.fm:''}${v.barre>=4?' · barre':''}</span></button>`}).join('')+'</div></div>'});
  $('cfShapes').innerHTML=html;
