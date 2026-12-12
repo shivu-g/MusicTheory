@@ -60,6 +60,17 @@ function earDrill(id){drill(id,()=>{const pick=EAR[Math.floor(Math.random()*EAR.
  return{q:'Listen to two notes, one after the other. How far apart are they?',o:names,a:names.indexOf(pick[1]),why:`A ${pick[1].toLowerCase()} is ${pick[0]} half steps: ${pick[2]}.`,play:()=>{try{tone(lo,0,.9);tone(lo+pick[0],.75,1.2)}catch(e){}}}},'Hear the interval')}
 
 
+/* major keys: spell a scale degree, name a chord in the key */
+const KEYS={C:'C D E F G A B',G:'G A B C D E F♯',D:'D E F♯ G A B C♯',A:'A B C♯ D E F♯ G♯',E:'E F♯ G♯ A B C♯ D♯',F:'F G A B♭ C D E','B♭':'B♭ C D E♭ F G A','E♭':'E♭ F G A♭ B♭ C D','A♭':'A♭ B♭ C D♭ E♭ F G'};
+const ORD=['1st','2nd','3rd','4th','5th','6th','7th'],ROM=['I','ii','iii','IV','V','vi','vii°'],QS=['','m','m','','','m','dim'];
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+function keyDrill(id){drill(id,()=>{const k=rnd(Object.keys(KEYS)),sc=KEYS[k].split(' '),d=1+Math.floor(Math.random()*6),ans=sc[d];
+ const o=pickN(sc,4,ans);return{q:`What is the <b>${ORD[d]} note</b> of <b>${k} major</b>?`,o,a:o.indexOf(ans),why:`${k} major is ${sc.join(' ')}. Steps: whole, whole, half, whole, whole, whole, half.`}},'Spell the key')}
+function triadDrill(id){drill(id,()=>{const k=rnd(Object.keys(KEYS)),sc=KEYS[k].split(' '),d=1+Math.floor(Math.random()*6),ch=sc.map((n,i)=>n+QS[i]),ans=ch[d];
+ const wrong=[sc[d]+(QS[d]?'':'m'),sc[(d+1)%7]+QS[(d+1)%7],sc[(d+6)%7]+QS[(d+6)%7]];
+ const o=[ans,...wrong.filter(x=>x!==ans)].slice(0,4).sort(()=>Math.random()-.5);
+ return{q:`In <b>${k} major</b>, which chord is <b>${ROM[d]}</b>?`,o,a:o.indexOf(ans),why:`The chords of ${k} major are ${ch.map((c,i)=>ROM[i]+' '+c).join(', ')}. Major on I, IV and V; minor on ii, iii and vi; diminished on vii°.`}},'Chords in a key')}
+
 // rhythm reading: 8 eighth-note slots, hear one, pick the grid
 const RH=[[1,0,1,0,1,0,1,0],[1,1,1,1,1,1,1,1],[1,0,0,0,1,0,0,0],[1,0,1,1,1,0,1,1],[1,1,1,0,1,1,1,0],[1,0,0,1,0,0,1,0],[0,1,0,1,0,1,0,1],[1,0,1,0,0,1,1,0],[1,1,0,1,1,0,1,0],[1,0,0,1,1,0,1,0]];
 const CNT=['1','&','2','&','3','&','4','&'];
@@ -72,9 +83,9 @@ function rhythmDrill(id){const box=el(id);if(!box)return;let score=0,tries=0,cur
   const b=e.target.closest('[data-k]');if(!b||b.disabled)return;const k=+b.dataset.k,ok=k===ans;tries++;if(ok)score++;
   box.querySelectorAll('[data-k]').forEach(x=>{const kk=+x.dataset.k;x.disabled=true;if(kk===ans)x.classList.add('right');else if(kk===k)x.classList.add('wrong')});
   box.querySelector('.dscore').textContent=score+' of '+tries;
-  box.querySelector('.qwhy').innerHTML=(ok?'<b>Right.</b> ':'<b>It was the highlighted one.</b> ')+'Count it out loud while it plays: '+cur.map((x,i)=>x?'<b>'+CNT[i]+'</b>':CNT[i]).join(' ')+'. <button type="button" class="go dnext">Next</button>'});
+  box.querySelector('.qwhy').innerHTML=(ok?'<b>Right.</b> ':'<b>The green one is right.</b> ')+'Count it out loud while it plays: '+cur.map((x,i)=>x?'<b>'+CNT[i]+'</b>':CNT[i]).join(' ')+'. <button type="button" class="go dnext">Next</button>'});
  box.innerHTML='<div class="qhead"><b>Read the rhythm</b></div><p class="qq">Hear a one-bar rhythm and pick the grid that shows it. Turn your sound on.</p><button type="button" class="go dstart">Start</button>'}
 function auto(){const Q=window.GTQ;if(!Q)return;Object.entries(Q).forEach(([sec,qs])=>{const s=document.getElementById(sec);if(!s||!qs||!qs.length)return;const d=document.createElement('div');d.className='quiz';d.id='q-'+sec;s.appendChild(d);quiz(d.id,qs)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',auto);else auto();
-window.GTLearn={tapBoard,quiz,drill,noteDrill,earDrill,rhythmDrill,auto};
+window.GTLearn={tapBoard,quiz,drill,noteDrill,earDrill,rhythmDrill,keyDrill,triadDrill,auto};
 })();
