@@ -133,3 +133,4 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Not checked: sound by ear, a real MIDI keyboard (simulated notes only).
 - ?v=: sage.css 9, lesson.js 2.
 - Shivu said yes to publishing; pushed 4f439ae. Then: on chapter pages the MIDI light sits in the top metronome row instead of floating over the text at the bottom left. ?v=: midi.js 3, sage.css 10.
+- Checkpoint lists now mark items that come from an optional lesson ("from an optional lesson"), and progress (chapter pill, Learning page, home Learning block) counts only the core items, so a chapter counts as done without the optional lessons. ?v=: common.js 14, home.js 38, sage.css 11.

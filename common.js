@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const ul=sec.querySelector('ul');if(!ul)return;const head=ul.previousElementSibling&&ul.previousElementSibling.tagName==='H3'?ul.previousElementSibling:sec.querySelector('.card h3');
   const lis=[...ul.children].filter(x=>x.tagName==='LI');
   const pill=document.createElement('span');pill.className='chk-pill';pill.setAttribute('role','status');
-  const upd=()=>{const n=lis.filter(l=>l.querySelector('input').checked).length;pill.textContent=n+' / '+lis.length+' completed';pill.classList.toggle('all',n===lis.length)};
+  const core=lis.filter(l=>!l.classList.contains('opt')),upd=()=>{const n=core.filter(l=>l.querySelector('input').checked).length;pill.textContent=n+' / '+core.length+' completed';pill.classList.toggle('all',n===core.length)};
   lis.forEach((li,idx)=>{const id=page+'-'+idx,lab=document.createElement('label'),cb=document.createElement('input'),sp=document.createElement('span');
    cb.type='checkbox';cb.dataset.chk=id;cb.checked=!!st[id];sp.innerHTML=li.innerHTML;lab.className='chk-item';lab.append(cb,sp);li.innerHTML='';li.append(lab);li.classList.add('chk-li');
    cb.addEventListener('change',()=>{if(cb.checked)st[id]=true;else delete st[id];save();upd()})});
