@@ -134,3 +134,34 @@ body[data-theme="sage"] #chfOut .clchip{background:#fff;border-color:var(--line)
 body[data-theme="sage"] #chfOut .clchip b{font:italic 500 1.35rem var(--display);color:var(--acc)}
 body[data-theme="sage"] .xd{background:#fff;border:0;border-radius:18px}
 body[data-theme="sage"] .xd>summary b{font:italic 500 1.25rem var(--display)}
+/* learning path */
+body[data-theme="sage"] .stage{--lv:#2f8f7f}
+body[data-theme="sage"] .stage.lv-mid{--lv:#c07a12}body[data-theme="sage"] .stage.lv-up{--lv:#c2475a}body[data-theme="sage"] .stage.lv-adv{--lv:#7d5cb8}
+body[data-theme="sage"] .stagehd h2{font:400 1.7rem/1.1 var(--display)}
+body[data-theme="sage"] .path::before{background:#efe6d6}
+body[data-theme="sage"] .fretno{background:#fff;font:500 1.15rem var(--body)}
+body[data-theme="sage"] .stop.done .fretno{color:#fff}
+body[data-theme="sage"] .stop.next .fretno{border-color:var(--acc);box-shadow:0 0 0 5px rgba(122,31,75,.18)}
+body[data-theme="sage"] .stop.next .stopst{color:var(--acc)}
+body[data-theme="sage"] .stop:hover,body[data-theme="sage"] .stop:focus-visible{background:rgba(255,255,255,.6)}
+body[data-theme="sage"] .stoptx b{font-weight:600}
+body[data-theme="sage"] .pathnext a{color:var(--acc)}
+body[data-theme="sage"] .later{color:var(--muted);background:#fff;border-radius:16px;padding:12px 16px;margin:1.4rem 0 .8rem}
+/* practice */
+body[data-theme="sage"] .pr-stage.lv-beg{--lv:#2f8f7f}body[data-theme="sage"] .pr-stage.lv-mid{--lv:#c07a12}body[data-theme="sage"] .pr-stage.lv-up{--lv:#c2475a}body[data-theme="sage"] .pr-stage.lv-adv{--lv:#7d5cb8}
+body[data-theme="sage"] .pr-stage h2{font:400 1.5rem/1.1 var(--display)}
+body[data-theme="sage"] .pr-pick .pr-chip{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line);border-left:4px solid var(--lv)!important}
+body[data-theme="sage"] .pr-pick .pr-chip[aria-pressed=true]{background:#fff!important;color:var(--ink)!important;box-shadow:0 0 0 2px var(--lv) inset}
+body[data-theme="sage"] .pr-chip span,body[data-theme="sage"] .pr-more{color:var(--muted)}
+body[data-theme="sage"] .pr-chip:hover{background:#f7f9f6!important}
+body[data-theme="sage"] .tune{background:#fff;border:0;border-radius:22px}
+body[data-theme="sage"] .tune h2{font:400 1.5rem/1.1 var(--display);color:var(--ink)}
+body[data-theme="sage"] .tune p{color:var(--muted)}
+body[data-theme="sage"] .tpeg{background:#f4f6f3;border-color:var(--line);color:var(--ink)}
+body[data-theme="sage"] .tpeg b{font:500 1.5rem/1 var(--display)}
+body[data-theme="sage"] .tpeg span{color:var(--muted)}
+body[data-theme="sage"] .tpeg[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+body[data-theme="sage"] .tpeg[aria-pressed=true] span{color:rgba(255,255,255,.85)}
+body[data-theme="sage"] .tunekeep{border-color:var(--line);color:var(--ink)}
+body[data-theme="sage"] .tunekeep[aria-pressed=true]{background:#1f8a5f;border-color:#1f8a5f;color:#fff}
+body[data-theme="sage"] .tpeg:focus-visible,body[data-theme="sage"] .tunekeep:focus-visible{outline-color:var(--acc)}
