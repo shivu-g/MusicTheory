@@ -39,7 +39,7 @@ body[data-theme="sage"] .mtoast{background:var(--ink);color:#fff}
 @media (max-width:440px){body[data-theme="sage"] .mbpm>button{width:32px;height:32px;min-height:32px}body[data-theme="sage"] .mmore{width:34px;height:34px;min-height:34px}body[data-theme="sage"] .mbpmnum input{font-size:1.3rem}}
 
 /* home page */
-body[data-theme="sage"]:not([data-tool]) main{max-width:1120px;padding:26px 14px 64px;gap:0}
+body[data-theme="sage"][data-home]:not([data-tool]) main{max-width:1120px;padding:26px 14px 64px;gap:0}
 .sg-intro{max-width:38rem;margin:0 0 22px}
 .sg-intro h1{font:400 clamp(2.5rem,10vw,4rem)/1.04 var(--display);margin:0;letter-spacing:-.01em}
 .sg-intro p{color:var(--muted);font-size:1.04rem;line-height:1.6;margin:10px 0 0;max-width:34rem}
@@ -206,3 +206,15 @@ body[data-theme="sage"] .tb .tbt:hover rect,body[data-theme="sage"] .tb .tbt:foc
 body[data-theme="sage"] .stripe{display:none}
 body[data-theme="sage"] .legend{font-weight:500;color:var(--muted)}
 body[data-theme="sage"] .lrow .sym{font-family:var(--display);font-weight:500}
+body[data-theme="sage"][data-page] main{gap:30px;padding-top:18px}
+body[data-theme="sage"] .trytool{margin-top:-24px}
+/* folded optional lessons */
+body[data-theme="sage"] .deeprow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0}
+body[data-theme="sage"] .deeptog{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;color:var(--acc);font-weight:600}
+body[data-theme="sage"] .deeptog[aria-expanded="true"]{color:var(--muted)}
+body[data-theme="sage"] .deepnote{color:var(--muted);font-size:.95rem}
+body[data-theme="sage"] .deepbody{display:flex;flex-direction:column;gap:16px}
+body[data-theme="sage"] .deepbody[hidden]{display:none}
+body[data-theme="sage"] .toc .opt{font:italic 400 .85rem var(--display);color:var(--muted)}
+body[data-theme="sage"] section.deep>h2{color:var(--muted)}
+body[data-theme="sage"] .badge.deep{color:var(--muted);border-color:var(--line)}

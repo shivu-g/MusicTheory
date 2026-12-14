@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=12">
-<link rel="stylesheet" href="sage.css?v=7">
+<link rel="stylesheet" href="sage.css?v=8">
 </head>
 <body data-page="ch1" data-theme="sage">
 <main>
@@ -32,7 +32,7 @@
     <div id="tapBoard" style="max-width:640px"></div>
     <p class="cap">The letters on the left are the open strings, played without pressing anything: E A D G B E from thick to thin. One way to remember them: <i>Eddie Ate Dynamite, Good Bye Eddie</i>.</p>
   </div>
-  <div class="tip"><b>Colours mean jobs.</b> In later pictures each dot is coloured by the job its note does. The home note of a chord or scale, called the <b>root</b>, is always the light dot marked R. You do not need the other colours yet: each lesson explains them when they come up.</div>
+  <div class="tip"><b>Colours mean jobs.</b> In later pictures each dot is coloured by the job its note does. The home note of a chord or scale, called the <b>root</b>, is always the dark red dot marked R. You do not need the other colours yet: each lesson explains them when they come up.</div>
   <div class="quiz" id="q0"></div>
 </section>
 <section id="lesson-1">
@@ -112,7 +112,7 @@
   <div class="tip"><b>Worked example: the octave.</b> Root on the low E string: skip a string, two frets up (lands on the D string). Root on the A string: same shape, landing on the G string. Root on the D string: the upper note lands on the B string, so it is <b>three</b> frets up. Root on the G string: lands on the high E string, also three frets up, because that shape crosses the B string too.</div>
 </section>
 <section id="lesson-6">
-  <div class="lhd"><span class="num">6</span><span class="badge core">Core</span></div>
+  <div class="lhd"><span class="num">6</span><span class="badge deep">Optional</span></div>
   <h2>Naming an interval properly</h2>
   <p>Find the number first, then the quality. The number comes only from the letters; sharps and flats do not change it.</p>
   <div class="card">
@@ -154,7 +154,7 @@
   <div class="quiz" id="q6"></div>
 </section>
 <section id="lesson-7">
-  <div class="lhd"><span class="num">7</span><span class="badge deep">Go deeper</span></div>
+  <div class="lhd"><span class="num">7</span><span class="badge deep">Optional</span></div>
   <h2>Flipped and stretched intervals</h2>
   <p><b>Inversion.</b> Take the lower note of an interval and move it up an octave, and you get its inversion. The two always add up to an octave: the numbers add to 9, the half steps add to 12, major swaps with minor, augmented swaps with diminished, and perfect stays perfect.</p>
   <div class="card">
@@ -288,6 +288,7 @@ G.noteDrill('dNote');G.earDrill('dEar');
 })();
 </script>
 <script src="metro.js?v=2"></script>
+<script src="lesson.js?v=1"></script>
 <script src="midi.js?v=2"></script>
 </body>
 </html>

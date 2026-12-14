@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=12">
-<link rel="stylesheet" href="sage.css?v=7">
+<link rel="stylesheet" href="sage.css?v=8">
 </head>
 <body data-page="ch4" data-theme="sage">
 <main>
@@ -71,7 +71,7 @@
   </div>
 </section>
 <section id="lesson-5">
-  <div class="lhd"><span class="num">5</span><span class="badge deep">Go deeper</span></div>
+  <div class="lhd"><span class="num">5</span><span class="badge deep">Optional</span></div>
   <h2>Spread triads and pedal points</h2>
   <p>Two more things to do with three notes and a bass. A <b>spread triad</b> takes the middle note of a triad and moves it up an octave, so the chord covers more than an octave. It sounds open and piano-like. A <b>pedal point</b> does the opposite job: the bass holds one note while the chords above it change, building tension until the bass finally moves.</p>
   <div class="card">
@@ -156,6 +156,7 @@ drawSP();
   return '<div class="shape">'+box(dots,n+' open chord')+'<b>'+n+(n.length>1?' (minor)':' (major)')+'</b><span>Strum from the '+SNM[first]+' string '+PB(BOTH(ms),'Play '+n)+'</span></div>'}).join('')})();
 </script>
 <script src="metro.js?v=2"></script>
+<script src="lesson.js?v=1"></script>
 <script src="midi.js?v=2"></script>
 </body>
 </html>
