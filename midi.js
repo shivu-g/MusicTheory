@@ -21,7 +21,7 @@ function toast(msg){const old=document.querySelector('.mtoast.fkm');if(old)old.r
 /* ---------- the light / switch ---------- */
 function makeButton(){
  const pianos=document.querySelector('[data-play^="m:"],.octave [data-pc],#sfKeys,#chfNotes');
- const bar=document.querySelector('.metro2');
+ const bar=document.querySelector('.metro2')||document.querySelector('nav .metro');
  if(!bar&&!pianos)return null;
  const b=document.createElement('button');b.type='button';b.className='midibtn'+(bar?'':' float');
  b.innerHTML='<span class="mlight" aria-hidden="true"></span><span class="mlab">MIDI</span>';

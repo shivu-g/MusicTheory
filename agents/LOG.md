@@ -132,3 +132,4 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Checked live at 500px: chapter 1 (folding), Learning, ear trainer, chord finder, practice, arpeggios, harmonizer.
 - Not checked: sound by ear, a real MIDI keyboard (simulated notes only).
 - ?v=: sage.css 9, lesson.js 2.
+- Shivu said yes to publishing; pushed 4f439ae. Then: on chapter pages the MIDI light sits in the top metronome row instead of floating over the text at the bottom left. ?v=: midi.js 3, sage.css 10.
