@@ -134,3 +134,4 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - ?v=: sage.css 9, lesson.js 2.
 - Shivu said yes to publishing; pushed 4f439ae. Then: on chapter pages the MIDI light sits in the top metronome row instead of floating over the text at the bottom left. ?v=: midi.js 3, sage.css 10.
 - Checkpoint lists now mark items that come from an optional lesson ("from an optional lesson"), and progress (chapter pill, Learning page, home Learning block) counts only the core items, so a chapter counts as done without the optional lessons. ?v=: common.js 14, home.js 38, sage.css 11.
+- Phone width: the 3-column reference tables (ch 7, 8, 9, 11, 12) stack into one column instead of scrolling sideways. ch 12 line-building intro no longer leans on the optional lesson. sage.css 12.
