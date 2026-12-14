@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=12">
-<link rel="stylesheet" href="sage.css?v=8">
+<link rel="stylesheet" href="sage.css?v=9">
 </head>
 <body data-page="ch3" data-theme="sage">
 <main>
@@ -170,9 +170,9 @@ const SETS=[[0,1,2],[1,2,3],[2,3,4],[3,4,5]];
 function drawTriShapes(){btns('tsType',TR.map(x=>x[0]),tsT,i=>{tsT=i;drawTriShapes()});btns('tsSet',SETS.map(s=>s.map(i=>SNM[i].toUpperCase()).join('–')),tsS,i=>{tsS=i;drawTriShapes()});
  const sm=TR[tsT][2],lb=TR[tsT][1].split(' ').map((x,i)=>i?x:'R'),fams=['root',TR[tsT][6][0],TR[tsT][6][1]],set=SETS[tsS];
  $('tsOut').innerHTML=['Root position','First inversion','Second inversion'].map((nm,inv)=>{let ms=[],prev=0;
-  for(let j=0;j<3;j++){const t=(inv+j)%3;let m=LOWM[set[j]]+(((sm[t]-LOWM[set[j]])%12)+12)%12;while(m<=prev)m+=12;prev=m;ms.push([m,t])}
-  let fr=ms.map(([m],j)=>m-LOWM[set[j]]);while(Math.max(...fr)-Math.min(...fr)>5){const mi=fr.indexOf(Math.min(...fr));for(let j=mi;j<3;j++){ms[j][0]+=0}break}
-  if(Math.min(...fr)>=12){fr=fr.map(f=>f-12);ms=ms.map(([m,t])=>[m-12,t])}
+  const cand=j=>{const t=(inv+j)%3,r=[];for(let f=0;f<=15;f++)if((LOWM[set[j]]+f)%12===sm[t]%12)r.push(f);return r};let bk=1e9,fr=null;
+  for(const a of cand(0))for(const b of cand(1))for(const c of cand(2)){const f=[a,b,c],m=f.map((x,j)=>LOWM[set[j]]+x);if(!(m[0]<m[1]&&m[1]<m[2]))continue;const k=(Math.max(...f)-Math.min(...f))*100+Math.min(...f);if(k<bk){bk=k;fr=f}}
+  ms=fr.map((f,j)=>[LOWM[set[j]]+f,(inv+j)%3]);
   const mn=Math.min(...fr),cols=Math.max(5,Math.max(...fr)-mn+1);
   return `<div class="shape">${mini(ms.map(([m,t],j)=>({s:set[j],c:fr[j]-mn,txt:lb[t],fam:fams[t]})),cols,BOTH(ms.map(x=>x[0])),mn?'fret '+mn:'open',set.includes(3)&&set.includes(4))}<b>${nm}</b><span>${lb[inv]==='R'?'root':lb[inv]} in the bass · frets ${fr.join(' ')}</span></div>`}).join('')}
 let DG=0;
@@ -189,7 +189,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;cons
 })();
 </script>
 <script src="metro.js?v=2"></script>
-<script src="lesson.js?v=1"></script>
+<script src="lesson.js?v=2"></script>
 <script src="midi.js?v=2"></script>
 </body>
 </html>

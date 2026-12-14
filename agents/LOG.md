@@ -123,3 +123,12 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Chord finder gained "More with chords": What chord is this? (old chord finder, notes or fingering), Chord library, Inversions and string sets, Drop voicing builder, Shapes with open strings ringing. All collapsed by default; #what-chord etc. open them.
 - Lesson-style tools moved into chapters as "Explore further" widgets: ch 10 #fourths-explorer, ch 11 #minor-modes, ch 12 #triad-sets and #notes-per-string.
 - Tool code lives in extras.js (one guarded block per tool). Checked live at 500px on every page. Style kept as is; Sage and pastel waits for page-by-page review.
+
+## Dec 14, whole site in Sage and pastel, guitar Learning check
+- Shivu asked for the whole UI updated without page-by-page review, the guitar Learning checked for accuracy and made less daunting, and Keyboard and Drums skipped.
+- Sage and pastel now on every page (tools, Arpeggio library, Scale harmonizer, Practice, Learning, chapters 1-13). core/guitar/keyboard/drums/learn.html redirect to learning.html; Learning says keyboard and drums lessons are coming later.
+- lesson.js folds lessons marked Optional and adds a line under each chapter's contents with the count of core lessons.
+- Accuracy pass over chapters 1-13 (text, widget data, every quiz answer). Fixed: ch 3 triad shapes picked unplayable frets on some string sets (now smallest span, 4 frets or less); ch 8 voice-leading V7 shell now keeps the 3rd and 7th still or a step down; wording in ch 4, 8, 12.
+- Checked live at 500px: chapter 1 (folding), Learning, ear trainer, chord finder, practice, arpeggios, harmonizer.
+- Not checked: sound by ear, a real MIDI keyboard (simulated notes only).
+- ?v=: sage.css 9, lesson.js 2.

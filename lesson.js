@@ -20,6 +20,12 @@
    set(!!want);
    sec.classList.add('deep');
   });
+  var toc=document.querySelector('ol.toc');
+  if(toc&&!document.querySelector('.tocnote')){
+   var all=0,opt=0;toc.querySelectorAll('a[href^="#"]').forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(!s||s.querySelector('.badge.check'))return;all++;if(s.classList.contains('deep'))opt++});
+   var core=all-opt,n=document.createElement('p');n.className='tocnote';
+   n.textContent=core+' core lesson'+(core===1?'':'s')+(opt?'. The '+opt+' optional one'+(opt===1?' is':'s are')+' folded, so skip '+(opt===1?'it':'them')+' on a first read.':'.')+' Finish with the checkpoint.';
+   toc.after(n)}
   document.querySelectorAll('.toc a[href^="#"]').forEach(function(a){
    var s=document.getElementById(a.getAttribute('href').slice(1));
    if(s&&s.classList.contains('deep')&&!a.querySelector('.opt')){var o=document.createElement('span');o.className='opt';o.textContent='optional';a.appendChild(document.createTextNode(' '));a.appendChild(o);

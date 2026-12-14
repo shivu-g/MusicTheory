@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=12">
-<link rel="stylesheet" href="sage.css?v=8">
+<link rel="stylesheet" href="sage.css?v=9">
 </head>
 <body data-page="ch4" data-theme="sage">
 <main>
@@ -21,7 +21,7 @@
 <section id="lesson-1">
   <div class="lhd"><span class="num">1</span><span class="badge core">Core</span></div>
   <h2>The eight essential open chords</h2>
-  <p>Most first songs use just eight chords: five major (C, A, G, E, D) and three minor (Am, Em, Dm). They are called open chords because they use open strings, which is why they ring so freely. In each box the lowest string is at the bottom, the nut is on the left, and a number shows the finger position as an interval: <b>R</b> is the root. A <b>×</b> marks a string you leave out, and a ring on the left means an open string. Click any box to hear it.</p>
+  <p>Most first songs use just eight chords: five major (C, A, G, E, D) and three minor (Am, Em, Dm). They are called open chords because they use open strings, which is why they ring so freely. In each box the lowest string is at the bottom, the nut is on the left, and each dot shows the note's job in the chord: <b>R</b> is the root, 3 the third, 5 the fifth. A <b>×</b> marks a string you leave out, and a ring on the left means an open string. Click any box to hear it.</p>
   <div class="card"><div class="shapes" id="ocGrid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"></div></div>
   <div class="tip"><b>Major or minor is one fret.</b> Compare A with Am: only the B string moves, from fret 2 to fret 1. The 3rd of the chord drops by one half step, and that is the whole difference between bright and dark. E to Em and D to Dm work the same way: find the 3rd and move it down one fret.</div>
 </section>
@@ -156,7 +156,7 @@ drawSP();
   return '<div class="shape">'+box(dots,n+' open chord')+'<b>'+n+(n.length>1?' (minor)':' (major)')+'</b><span>Strum from the '+SNM[first]+' string '+PB(BOTH(ms),'Play '+n)+'</span></div>'}).join('')})();
 </script>
 <script src="metro.js?v=2"></script>
-<script src="lesson.js?v=1"></script>
+<script src="lesson.js?v=2"></script>
 <script src="midi.js?v=2"></script>
 </body>
 </html>
