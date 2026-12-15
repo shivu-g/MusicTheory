@@ -100,6 +100,7 @@ function drawTones(){const el=$('jTones');if(!el||typeof neck!=='function')retur
  for(let str=0;str<6;str++)for(let f=lo;f<=hi;f++){const pc=(LOWM[str]+f)%12,t=byPc[pc];
   if(t)dots.push({s:str,f,txt:t.lab,fam:t.iv===0?'root':FAM[t.iv]});else if(scPc.has(pc))dots.push({s:str,f,txt:'',fam:'perfect',dim:true})}
  neck('jTones',dots,c.name+' chord tones over '+sc.name,{frets:12,win:st.tv?[5,12]:null});
+ {const w=el.closest('.neckwrap');if(w&&!LEFTY())w.scrollLeft=st.tv?Math.max(0,(60+4*66)/880*el.offsetWidth-12):0}
  const out=tn.filter(t=>!scPc.has((c.pc+t.iv)%12));
  $('jTonesCap').innerHTML='<b>'+c.name+'</b>'+(J.on?'':' (first chord)')+': '+tn.map(t=>t.nm+' ('+t.lab+')').join(', ')+'. Scale: '+sc.name+'.'+
   (out.length?' '+out.map(t=>t.nm).join(' and ')+(out.length>1?' are not in the scale. They are the colour notes of this chord, so try them while it plays.':' is not in the scale. It is the colour note of this chord, so try it while it plays.'):'')}
