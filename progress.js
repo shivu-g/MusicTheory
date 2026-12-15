@@ -18,6 +18,7 @@ streak('Rhythm reader','rhythm.html','fk-rhythm',null,' clean bars');
 streak('Play it back','echo.html','fk-echo',null,' melodies');
 streak('Drone and modes quiz','drone.html?quiz=1','fk-drone');
 streak('Barre chords quiz','barre.html','fk-barre');
+streak('Key signatures quiz','keysig.html?quiz=1','fk-keysig');
 // one-minute changes: best per chord pair
 const ch=get('fk-changes');if(ch&&ch.pairs){let bk=null,b=0;for(const k in ch.pairs){const v=ch.pairs[k]&&ch.pairs[k].best;if(typeof v==='number'&&v>b){b=v;bk=k}}
  if(bk)rows.push(['One-minute changes','#chg',b+' changes, '+bk])}

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Key signatures · Fret &amp; Key</title>
+<meta name="description" content="See every key signature on the staff with the scale it makes, learn the two rules for reading one, and quiz yourself: name the key from the signature, or count the sharps and flats.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="home.css?v=27">
+<link rel="stylesheet" href="sage.css?v=30">
+<meta name="theme-color" content="#eef1ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+#ks .lab{display:block;font-weight:600;font-size:.9rem;margin:10px 0 4px}
+#ksView,#ksLv,#ksMode,#ksKind{display:flex;flex-wrap:wrap;gap:6px}
+#ksKeys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#ks .kskey{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;line-height:1.15}
+#ks .kskey b{font:500 1.05rem var(--display)}
+#ks .kskey i{font-style:normal;font-size:.72rem;font-weight:600;opacity:.65}
+#ks .kskey[aria-pressed="true"] i{opacity:.9}
+#ks .kstitle{font:500 1.6rem var(--display);margin:16px 0 2px}
+#ks .ksalso{margin:0 0 8px;font-size:.9rem;color:var(--muted)}
+#ks .ksstaff{overflow-x:auto;margin:6px 0 4px;color:var(--ink)}
+#ks .ksstaff svg{width:100%;max-width:470px;min-width:330px;display:block}
+#ks .ksq svg{max-width:280px;min-width:0}
+#ks .kslab{font:600 12px var(--body);text-anchor:middle;fill:var(--muted)}
+#ks .ksnote.hi{color:var(--acc)}#ks .ksnote.hi .kslab{fill:var(--acc)}
+#ks .ksorder span{font-weight:600;opacity:.45}
+#ks .ksorder span.on{opacity:1;color:var(--acc)}
+#ks .ksrule{padding:10px 12px;border-radius:12px;background:var(--t-green);margin:10px 0}
+#ks .ksopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+#ks .ksopts.count{grid-template-columns:repeat(auto-fill,minmax(58px,1fr))}
+#ks .ksopts button{padding:10px 6px;font-weight:600}
+#ks .ksopts button.right{background:var(--t-green);border-color:var(--acc2,#2f8f6a)}
+#ks .ksopts button.wrong{opacity:.5;text-decoration:line-through}
+#ks .ksask{font:500 1.2rem var(--display);margin:14px 0 4px}
+#ks .ksscore{font-size:.86rem;font-weight:600;opacity:.7;margin:4px 0 0}
+#ks .ksres{min-height:1.4em;margin:6px 0}
+@media (max-width:420px){#ksKeys{grid-template-columns:repeat(4,1fr)}}
+</style>
+
+</head>
+<body data-home="1" data-tool="1" data-theme="sage">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar" id="top">
+  <div class="tb-in">
+    <a class="brand" href="index.html" aria-label="Fret &amp; Key, all tools"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12.5h26M3 19.5h26" stroke="currentColor" stroke-width="1.2" opacity=".6"/><path d="M11.5 6v20M20.5 6v20" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="3.2" fill="var(--acc)"/></svg><span class="brand-word">Fret &amp; Key</span></a>
+    <div class="metro2" role="group" aria-label="Metronome">
+      <button type="button" class="mplay" id="mPlay" aria-pressed="false" aria-label="Start the metronome">▶</button>
+      <div class="mbpm">
+        <button type="button" id="mDn" aria-label="1 bpm slower">−</button>
+        <label class="mbpmnum"><input type="number" id="mBpm" min="30" max="260" inputmode="numeric" aria-label="Tempo in beats per minute"><span class="munit" id="mUnit">bpm</span></label>
+        <button type="button" id="mUp" aria-label="1 bpm faster">+</button>
+      </div>
+      <div class="msig" id="mSig" role="group" aria-label="Time signature"><div class="msrow"><button type="button" id="mTopDn" aria-label="Fewer beats in a bar">−</button><b id="mTop" title="Beats in a bar">4</b><button type="button" id="mTopUp" aria-label="More beats in a bar">+</button></div><div class="msrow"><button type="button" id="mBotDn" aria-label="Longer note gets the beat">−</button><b id="mBot" title="The note that gets the beat">4</b><button type="button" id="mBotUp" aria-label="Shorter note gets the beat">+</button></div></div>
+      <span class="mdots" id="mDots" aria-hidden="true"></span><span class="mcount" id="mCount" aria-live="off"></span>
+      <button type="button" class="mmore" id="mMore" aria-expanded="false" aria-controls="mExtra" aria-label="More metronome settings"><span aria-hidden="true">•••</span></button>
+      <div class="mextra" id="mExtra">
+        <span class="mstep"><button type="button" id="mDn5" aria-label="5 bpm slower">−5</button><button type="button" id="mUp5" aria-label="5 bpm faster">+5</button></span>
+        <input type="range" id="mSlide" min="30" max="260" aria-label="Tempo slider">
+        <span class="mtempo" id="mTempoName"></span>
+        <label class="mlab">Clicks <select id="mSub" aria-label="Clicks per beat"></select></label>
+        <button type="button" id="mAcc" aria-pressed="true" title="Louder click on beat 1 and on each group">Accent</button>
+        <button type="button" id="mTap" title="Tap this button in time to set the tempo">Tap tempo</button>
+        <button type="button" id="mRamp" aria-pressed="false" title="Practise getting faster: the tempo goes up a little every 4 bars">Speed up: off</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<main id="main" class="toolmain">
+<p class="crumb"><a href="index.html">All tools</a></p>
+<section class="toolsec toolpage xtool">
+  <div class="toolhead"><h1 class="tooltitle">Key signatures</h1>
+  <p class="sub">The sharps or flats at the start of each line of music tell you the key. Pick a key to see its signature and the scale it makes, then quiz yourself until you can read one at a glance.</p></div>
+<div class="card" id="ks">
+  <div id="ksView" role="group" aria-label="Explore or quiz"></div>
+  <div id="ksExplore">
+    <span class="lab">Key</span>
+    <div class="ctl"><button type="button" id="ksMi" aria-pressed="false">Show minor key names</button></div>
+    <div id="ksKeys" role="group" aria-label="Key, from seven flats to seven sharps"></div>
+    <h2 class="kstitle" id="ksTitle"></h2>
+    <p class="ksalso" id="ksAlso"></p>
+    <div class="ksstaff" id="ksStaff"></div>
+    <p id="ksCount"></p>
+    <p class="ksrule" id="ksRule"></p>
+    <p class="ksorder" id="ksOrder"></p>
+    <div class="ctl"><button type="button" id="ksPlayMaj" class="snd"></button><button type="button" id="ksPlayMin" class="snd"></button></div>
+    <p class="muted">See this key's chords on the <a id="ksCircle" href="circle-of-fifths.html">circle of fifths</a>, or its scale on the neck in the <a id="ksScale" href="scale-finder.html">scale finder</a>.</p>
+  </div>
+  <div id="ksQuiz" hidden>
+    <span class="lab">Keys</span><div id="ksLv" role="group" aria-label="Which keys to include"></div>
+    <span class="lab">Question</span><div id="ksMode" role="group" aria-label="Question type"></div>
+    <span class="lab">Major or minor</span><div id="ksKind" role="group" aria-label="Major or minor keys"></div>
+    <p class="ksask" id="ksAsk"></p>
+    <div class="ksstaff ksq" id="ksQStaff"></div>
+    <div class="ksopts" id="ksOpts"></div>
+    <p class="ksres" id="ksRes" aria-live="polite"></p>
+    <div class="ctl"><button type="button" id="ksNext" hidden>Next key</button></div>
+    <p class="ksscore" id="ksScore"></p>
+  </div>
+</div>
+<div class="card tutips">
+  <h2>Reading key signatures faster</h2>
+  <ul>
+    <li>Sharps: the key is one half step above the last sharp. Flats: the key is the second-to-last flat. One flat is F major, and none is C major.</li>
+    <li>Each major key shares its signature with a minor key, its relative minor. It starts on the 6th note of the major scale, three half steps lower.</li>
+    <li>To tell major from minor in real music, look at the last chord and the lowest notes. A piece in A minor usually ends on A.</li>
+    <li>Moving one key round the <a href="circle-of-fifths.html">circle of fifths</a> adds or removes one sharp or flat, so neighbouring keys share most of their notes.</li>
+    <li>The <a href="sheetmusic.html">sheet music lesson</a> shows how a key signature changes the notes you read, and <a href="notereader.html">Note reader</a> trains the notes themselves.</li>
+  </ul>
+</div>
+</section>
+<footer class="foot"><a href="index.html">All tools</a><a href="circle-of-fifths.html">Circle of fifths</a><a href="#top">Back to top</a></footer>
+</main>
+<script src="common.js?v=15"></script>
+<script src="neck.js?v=4"></script>
+<script src="home.js?v=46"></script>
+<script src="keysig.js?v=1"></script>
+<script src="midi.js?v=3"></script>
+</body>
+</html>

@@ -39,7 +39,7 @@
    Tapping it shows the plain meaning in a small card, with a link to the full entry. */
 (function(){
  var MAXLINKS=30,pop=null,cur=null;
- function load(cb){if(window.FK_GLOSS)return cb();var s=document.createElement('script');s.src='glossary-data.js?v=3';s.onload=cb;document.head.appendChild(s)}
+ function load(cb){if(window.FK_GLOSS)return cb();var s=document.createElement('script');s.src='glossary-data.js?v=4';s.onload=cb;document.head.appendChild(s)}
  function esc(t){return t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
  function close(){if(pop){pop.remove();pop=null}if(cur){cur.setAttribute('aria-expanded','false');cur=null}}
  function open(a,term){close();cur=a;a.setAttribute('aria-expanded','true');

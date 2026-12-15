@@ -34,7 +34,7 @@ const T=[
 ['Interval','The distance between two notes, such as a 3rd or a 5th.',[['Interval shapes','intervals.html'],['Ear trainer','ear-trainer.html'],C(1)]],
 ['Inversion','A chord with a note other than the root at the bottom. C/E is C major with E in the bass.',[['Triads up the neck','triads.html'],C(4)]],
 ['Key','The home note and scale a song is built on, such as G major or A minor.',[['Circle of fifths','circle-of-fifths.html'],C(3)]],
-['Key signature','The sharps or flats at the start of each line of sheet music, telling you the key.',[['Reading sheet music','sheetmusic.html']]],
+['Key signature','The sharps or flats at the start of each line of sheet music, telling you the key.',[['Key signatures','keysig.html'],['Reading sheet music','sheetmusic.html']]],
 ['Lick','A short, reusable melodic phrase you can drop into a solo.',[['Guitar licks','licks.html']]],
 ['Major scale','The do-re-mi scale: whole, whole, half, whole, whole, whole, half steps.',[['Scale finder','scale-finder.html'],C(3)]],
 ['Minor pentatonic','A five-note scale (1 ♭3 4 5 ♭7) used in most rock and blues solos.',[['Scale finder','scale-finder.html?notes=0-3-5-7-10&home=0&pos=1'],C(6)]],
