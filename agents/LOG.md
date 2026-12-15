@@ -160,3 +160,4 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - 12-15 00:50Z Ear trainer: new Chords and intervals workout (hear.js v1): chord levels (major/minor up to all 7ths), interval levels (2nds-3rds up to all 12), together or one after another, wrong answers play your pick, auto next; home tile text updated; sage.css v27.
 - 12-15 00:52Z Ear trainer intro links down to Chords and intervals; right/wrong answers stay fully visible (sage.css v28).
 - 12-15 00:53Z Ear trainer takes ?hear=c|i&lvl=N and scrolls to the workout (hear.js v2); ch 1 links intervals, ch 4 major/minor, ch 8 sevenths.
+- 12-15 00:55Z Today's routine gains an Ear step (1/2/3 min, opens the chord workout); scale step opens position 1; totals still 10/20/30 (routine.js v2).
