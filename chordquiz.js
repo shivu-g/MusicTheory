@@ -48,7 +48,9 @@ function boxSvg(fr,b,opt){opt=opt||{};const {x0,dx,y0,dy,rows}=BX,w=x0*2+dx*5,h=
 
 // ---------- checking a built shape by its notes ----------
 const DEG={0:'root',2:'2nd',3:'minor 3rd',4:'3rd',5:'4th',6:'flat 5th',7:'5th',10:'7th',11:'major 7th'};
-function nn(pc,r){const fl=/♭/.test(r)||r==='F';return (fl?['C','D♭','D','E♭','E','F','G♭','G','A♭','A','B♭','B']:['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'])[pc]}
+const STEP={0:0,2:1,3:2,4:2,5:3,6:4,7:4,10:6,11:6},LET='CDEFGAB',LPC=[0,2,4,5,7,9,11];
+function nn(pc,r){const rp=PC[r],iv=mod12(pc-rp);if(!(iv in STEP))return ['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'][pc];
+ const li=(LET.indexOf(r[0])+STEP[iv])%7,d=((pc-LPC[li])%12+18)%12-6;return LET[li]+(d===0?'':d===1?'♯':d===-1?'♭':d===2?'𝄪':'𝄫')}
 function judge(fr,ch){const [,r,q]=ch,rp=PC[r],want=QI[q].map(x=>mod12(rp+x)),ms=midis(fr);
  if(ms.length<3)return {ok:false,why:'Play at least three strings.'};
  const pcs=[...new Set(ms.map(mod12))],extra=pcs.filter(p=>!want.includes(p));
