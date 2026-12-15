@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=12">
 <link rel="stylesheet" href="home.css?v=27">
-<link rel="stylesheet" href="sage.css?v=30">
+<link rel="stylesheet" href="sage.css?v=31">
 <meta name="theme-color" content="#eef1ec">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -46,20 +46,18 @@
 <p class="crumb"><a href="index.html">All tools</a></p>
 <section class="toolsec toolpage xtool">
   <div class="toolhead"><h1 class="tooltitle">Tuner</h1>
-  <p class="sub">Press Start, allow the microphone, then pluck one open string at a time. Tap a string below to hear its note.</p></div>
+  <p class="sub">Turn on Live tuner, allow the microphone, then pluck one open string at a time. Tap a string below to hear its note.</p></div>
 <div class="card tuner" id="tuner">
   <div class="tudial">
-    <svg class="tuarc" viewBox="0 0 200 120" aria-hidden="true">
-      <path d="M22 110 A78 78 0 0 1 178 110" class="tutrack"/>
-      <path d="M91.3 32.5 A78 78 0 0 1 108.7 32.5" class="tuzone"/>
-      <g class="tuticks"><line x1="100" y1="18" x2="100" y2="32" transform="rotate(-80.0 100 110)" class="maj"/><line x1="100" y1="24" x2="100" y2="32" transform="rotate(-72.0 100 110)" class=""/><line x1="100" y1="24" x2="100" y2="32" transform="rotate(-64.0 100 110)" class=""/><line x1="100" y1="24" x2="100" y2="32" transform="rotate(-56.0 100 110)" class=""/><line x1="100" y1="24" x2="100" y2="32" transform="rotate(-48.0 100 110)" class=""/><line x1="100" y1="18" x2="100" y2="32" transform="rotate(-40.0 100 110)" class="maj"/><line x1="100" y1="24" x2="100" y2="32" transform="rotate(-32.0 100 110)" class=""/><line x1="100" y1="24" x2="100" y2="32" transform="rotate(-24.0 100 110)" class=""/><line x1="100" y1="24" x2="100" y2="32" transform="rotate(-16.0 100 110)" class=""/><line x1="100" y1="24" x2="100" y2="32" transform="rotate(-8.0 100 110)" class=""/><line x1="100" y1="18" x2="100" y2="32" transform="rotate(0.0 100 110)" class="maj"/><line x1="100" y1="24" x2="100" y2="32" transform="rotate(8.0 100 110)" class=""/><line x1="100" y1="24" x2="100" y2="32" transform="rotate(16.0 100 110)" class=""/><line x1="100" y1="24" x2="100" y2="32" transform="rotate(24.0 100 110)" class=""/><line x1="100" y1="24" x2="100" y2="32" transform="rotate(32.0 100 110)" class=""/><line x1="100" y1="18" x2="100" y2="32" transform="rotate(40.0 100 110)" class="maj"/><line x1="100" y1="24" x2="100" y2="32" transform="rotate(48.0 100 110)" class=""/><line x1="100" y1="24" x2="100" y2="32" transform="rotate(56.0 100 110)" class=""/><line x1="100" y1="24" x2="100" y2="32" transform="rotate(64.0 100 110)" class=""/><line x1="100" y1="24" x2="100" y2="32" transform="rotate(72.0 100 110)" class=""/><line x1="100" y1="18" x2="100" y2="32" transform="rotate(80.0 100 110)" class="maj"/></g>
-      <text x="22" y="118" class="tulab">♭</text><text x="178" y="118" class="tulab" text-anchor="end">♯</text>
-      <g class="tuneedle" id="tuNeedle"><line x1="100" y1="110" x2="100" y2="40"/><circle cx="100" cy="110" r="6"/></g>
-    </svg>
-    <div class="turead" aria-live="polite"><span class="tunote" id="tuNote">–</span><sub id="tuOct"></sub></div>
-    <p class="tucents"><span id="tuCents"></span> <span id="tuHz"></span></p>
+    <div class="tuscale"><span class="tuend" id="tuLo">−50</span><span class="tuarw" id="tuArL" aria-hidden="true">›</span><span class="tureadout" id="tuRead">0</span><span class="tuarw" id="tuArR" aria-hidden="true">‹</span><span class="tuend" id="tuHi">+50</span></div>
+    <div class="tubar" aria-hidden="true"><span class="tuzone2"></span><span class="tuline"></span><span class="tuticks2"></span><span class="tudot" id="tuDot"></span></div>
+    <div class="turow"><span class="tunb" id="tuPrev"></span><span class="turead" aria-live="polite"><span class="tunote" id="tuNote">–</span><sub id="tuOct"></sub></span><span class="tunb" id="tuNext"></span></div>
     <p class="tuhint" id="tuHint" aria-live="polite"></p>
-    <button type="button" class="pbtn tustart" id="tuStart" aria-pressed="false">Start</button>
+    <div class="tubot">
+      <span class="grp seg tuunit" role="group" aria-label="Show the reading in"><button type="button" id="tuUnitC" aria-pressed="true">Cents</button><button type="button" id="tuUnitH" aria-pressed="false">Hz</button></span>
+      <button type="button" class="tusw" id="tuStart" role="switch" aria-checked="false"><span class="tuknob" aria-hidden="true"></span><span class="tuswlab">Live tuner</span></button>
+      <span class="tua4" role="group" aria-label="A4 reference pitch"><button type="button" id="tuA4Dn" aria-label="Lower A4 by 0.5 Hz">−</button><label><input type="number" id="tuA4" min="415" max="466" step="0.1" inputmode="decimal" aria-label="A4 reference in hertz"><small>A4 Hz</small></label><button type="button" id="tuA4Up" aria-label="Raise A4 by 0.5 Hz">+</button></span>
+    </div>
   </div>
   <div class="tuopts">
     <div class="ctl"><div class="grp"><span class="lab">Mode</span><span class="grp seg"><button type="button" id="tuModeG" aria-pressed="true">Guitar strings</button><button type="button" id="tuModeC" aria-pressed="false">Any note</button></span></div></div>
@@ -68,7 +66,6 @@
       <div class="tustrings" id="tuStrings" role="group" aria-label="Strings, low to high"></div>
       <button type="button" class="tuauto" id="tuAuto" aria-pressed="true">Picks the string for you</button>
     </div>
-    <div class="ctl"><label class="grp"><span class="lab">A4 pitch</span><select id="tuA4"></select></label></div>
   </div>
 </div>
 <div class="card tutips">
@@ -87,7 +84,7 @@
 <script src="common.js?v=15"></script>
 <script src="neck.js?v=4"></script>
 <script src="home.js?v=46"></script>
-<script src="tuner.js?v=3"></script>
+<script src="tuner.js?v=4"></script>
 <script src="midi.js?v=3"></script>
 </body>
 </html>

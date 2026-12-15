@@ -47,8 +47,8 @@ const $=id=>document.getElementById(id);
 const root=$('tuner');if(!root)return;
 const KEY='fk-tuner';let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
 try{const qt=new URLSearchParams(location.search).get('t');if(qt)S.tun=qt}catch(e){}
-S.tun=TUNINGS.some(t=>t.id===S.tun)?S.tun:'std';S.a4=[432,438,440,442,444].includes(+S.a4)?+S.a4:440;S.mode=S.mode==='chrom'?'chrom':'gtr';
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({tun:S.tun,a4:S.a4,mode:S.mode}))}catch(e){}};
+S.tun=TUNINGS.some(t=>t.id===S.tun)?S.tun:'std';S.a4=(+S.a4>=415&&+S.a4<=466)?Math.round(+S.a4*10)/10:440;S.unit=S.unit==='hz'?'hz':'c';S.mode=S.mode==='chrom'?'chrom':'gtr';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({tun:S.tun,a4:S.a4,mode:S.mode,unit:S.unit}))}catch(e){}};
 const tun=()=>TUNINGS.find(t=>t.id===S.tun);
 const nm=(m,flat)=>(flat?FL:SH)[((m%12)+12)%12];
 
@@ -71,10 +71,20 @@ function sel(id,items,cur,on){const s=$(id);s.innerHTML='';items.forEach(([v,l])
 function setMode(){$('tuModeG').setAttribute('aria-pressed',String(S.mode==='gtr'));$('tuModeC').setAttribute('aria-pressed',String(S.mode==='chrom'));
  root.classList.toggle('chrom',S.mode==='chrom')}
 
-function show(st){// st: null for silence, else {m (midi float)}
- const note=$('tuNote'),oct=$('tuOct'),hz=$('tuHz'),hint=$('tuHint'),nd=$('tuNeedle'),ce=$('tuCents');
- if(!st){root.classList.remove('live','good');note.textContent='–';oct.textContent='';hz.textContent=stream?'Play one string':'';ce.textContent='';
-  hint.textContent=stream?'Pluck one open string and let it ring.':'Press Start and allow the microphone.';nd.style.setProperty('--c','0');
+// neighbour names show both spellings for a black key, as tuners usually do: G♯/A♭
+const both=m=>{const i=((m%12)+12)%12;return SH[i]===FL[i]?SH[i]:SH[i]+'/'+FL[i]};
+const fmt=(x,d)=>(x<0?'−':x>0?'+':'')+Math.abs(x).toFixed(d);
+function setUnit(){$('tuUnitC').setAttribute('aria-pressed',String(S.unit!=='hz'));$('tuUnitH').setAttribute('aria-pressed',String(S.unit==='hz'))}
+let lastTarget=null;
+function ends(target){// scale ends: −50 and +50 cents, or the frequencies those stand for in Hz view
+ if(S.unit==='hz'&&target!=null){$('tuLo').textContent=freqOf(target-.5,S.a4).toFixed(1);$('tuHi').textContent=freqOf(target+.5,S.a4).toFixed(1)}
+ else{$('tuLo').textContent='−50';$('tuHi').textContent='+50'}}
+function show(st){// st: null for silence, else {m (midi float), f}
+ const note=$('tuNote'),oct=$('tuOct'),hint=$('tuHint'),dot=$('tuDot'),rd=$('tuRead');
+ if(!st){root.classList.remove('live','good','flat','sharp');note.textContent=lastTarget!=null&&stream?nm(lastTarget,S.mode!=='chrom'&&tun().flat):'–';oct.textContent='';
+  $('tuPrev').textContent='';$('tuNext').textContent='';
+  rd.textContent=S.unit==='hz'?'–':'0';ends(null);
+  hint.textContent=stream?'Pluck one open string and let it ring.':'Turn on Live tuner and allow the microphone.';dot.style.setProperty('--c','0');
   document.querySelectorAll('.tustr').forEach(b=>b.classList.remove('near'));return}
  const t=tun();let target;
  if(S.mode==='chrom'){target=Math.round(st.m)}
@@ -82,19 +92,23 @@ function show(st){// st: null for silence, else {m (midi float)}
  else{let bi=0;t.m.forEach((m,i)=>{if(Math.abs(st.m-m)<Math.abs(st.m-t.m[bi]))bi=i});target=t.m[bi];
   // far from every open string: fall back to the nearest note so the reading still means something
   if(Math.abs(st.m-target)>3.5)target=Math.round(st.m)}
- const cents=Math.max(-99,Math.min(99,Math.round((st.m-target)*100)));
+ lastTarget=target;
+ const raw=(st.m-target)*100,cents=Math.max(-99,Math.min(99,Math.round(raw)));
  const flat=S.mode!=='chrom'&&t.flat;
  note.textContent=nm(target,flat);oct.textContent=String(Math.floor(target/12)-1);
- hz.textContent=st.f.toFixed(1)+' Hz';
- ce.textContent=(cents>0?'+':cents<0?'−':'')+Math.abs(cents)+' cents';
- nd.style.setProperty('--c',String(Math.max(-50,Math.min(50,cents))/50));
+ $('tuPrev').textContent=both(target-1);$('tuNext').textContent=both(target+1);
+ rd.textContent=S.unit==='hz'?st.f.toFixed(1):fmt(Math.max(-99,Math.min(99,Math.round(raw*10)/10)),1);
+ ends(target);
+ dot.style.setProperty('--c',String(Math.max(-50,Math.min(50,raw))/50));
  const good=Math.abs(cents)<=4;root.classList.add('live');root.classList.toggle('good',good);
+ root.classList.toggle('flat',!good&&cents<0);root.classList.toggle('sharp',!good&&cents>0);
  const semis=Math.round(st.m-target);
  if(good)hint.textContent='In tune';
  else if(Math.abs(semis)>=1)hint.textContent='You are playing '+nm(Math.round(st.m),flat)+'. '+(semis<0?'Tune up a lot':'Tune down a lot')+(lock>=0?', or check you picked string '+(6-lock)+'.':'.');
  else hint.textContent=cents<0?'A little flat: tighten the string':'A little sharp: loosen the string';
  document.querySelectorAll('.tustr').forEach(b=>b.classList.toggle('near',S.mode!=='chrom'&&t.m[+b.dataset.i]===target));
 }
+let lastSt=null;
 
 function loop(){raf=requestAnimationFrame(loop);if(!an)return;
  an.getFloatTimeDomainData(buf);const r=yin(buf,ac.sampleRate,0.12);const now=performance.now();
@@ -102,8 +116,8 @@ function loop(){raf=requestAnimationFrame(loop);if(!an)return;
   // a plucked string can jump an octave for a frame; keep a short median to steady the needle
   hist.push(m);if(hist.length>5)hist.shift();
   const s=hist.slice().sort((a,b)=>a-b),med=s[s.length>>1];
-  lastSeen=now;show({m:med,f:freqOf(med,S.a4)})}
- else if(now-lastSeen>900){hist=[];show(null)}
+  lastSeen=now;lastSt={m:med,f:freqOf(med,S.a4)};show(lastSt)}
+ else if(now-lastSeen>900){hist=[];lastSt=null;show(null)}
 }
 
 async function start(){const b=$('tuStart');
@@ -112,24 +126,33 @@ async function start(){const b=$('tuStart');
  // #tuner-test: a built-in test tone (A string, 12 cents flat) instead of the microphone, to check the display
  if(location.hash==='#tuner-test'){const c=ctx(),o=c.createOscillator(),g=c.createGain();o.type='sawtooth';o.frequency.value=110*Math.pow(2,-12/1200);g.gain.value=.3;o.connect(g);
   an=c.createAnalyser();an.fftSize=4096;g.connect(an);o.start();stream={getTracks:()=>[{stop:()=>{try{o.stop()}catch(e){}}}]};src=g;buf=new Float32Array(an.fftSize);
-  b.textContent='Stop';b.setAttribute('aria-pressed','true');root.classList.add('on');hist=[];show(null);loop();return}
+  b.setAttribute('aria-checked','true');root.classList.add('on');hist=[];show(null);loop();return}
  b.disabled=true;$('tuHint').textContent='Waiting for the microphone…';
  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
  catch(e){stream=null;b.disabled=false;
-  $('tuHint').textContent=e&&e.name==='NotAllowedError'?'The microphone is blocked. Allow it for this site in the browser settings, then press Start again.':'No microphone was found.';return}
+  $('tuHint').textContent=e&&e.name==='NotAllowedError'?'The microphone is blocked. Allow it for this site in the browser settings, then turn on Live tuner again.':'No microphone was found.';return}
  const c=ctx();src=c.createMediaStreamSource(stream);an=c.createAnalyser();an.fftSize=4096;src.connect(an);buf=new Float32Array(an.fftSize);
- b.disabled=false;b.textContent='Stop';b.setAttribute('aria-pressed','true');root.classList.add('on');hist=[];show(null);loop();
+ b.disabled=false;b.setAttribute('aria-checked','true');root.classList.add('on');hist=[];show(null);loop();
 }
 function stop(){cancelAnimationFrame(raf);raf=0;try{src&&src.disconnect()}catch(e){}
  if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;an=null;src=null;
- const b=$('tuStart');b.textContent='Start';b.setAttribute('aria-pressed','false');root.classList.remove('on','live','good');show(null)}
+ const b=$('tuStart');b.setAttribute('aria-checked','false');root.classList.remove('on','live','good','flat','sharp');lastSt=null;lastTarget=null;show(null)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&stream)stop()});
 
 sel('tuTun',TUNINGS.map(t=>[t.id,t.name+'  ('+t.m.map(m=>nm(m,t.flat)).join(' ')+')']),S.tun,v=>{S.tun=v;lock=-1;save();drawStrings()});
-sel('tuA4',[[432,'432 Hz'],[438,'438 Hz'],[440,'440 Hz (usual)'],[442,'442 Hz'],[444,'444 Hz']],S.a4,v=>{S.a4=+v;save()});
+const a4in=$('tuA4');
+function setA4(v){v=Math.round(Math.max(415,Math.min(466,+v||440))*10)/10;S.a4=v;a4in.value=v.toFixed(1);save();
+ // the reading is in MIDI numbers against A4, so restart the short history when the reference moves
+ hist=[];if(lastSt)show({m:midiOf(lastSt.f,S.a4),f:lastSt.f});else show(null)}
+a4in.value=S.a4.toFixed(1);a4in.onchange=()=>setA4(a4in.value);
+$('tuA4Dn').onclick=()=>setA4(S.a4-.5);$('tuA4Up').onclick=()=>setA4(S.a4+.5);
+$('tuUnitC').onclick=()=>{S.unit='c';save();setUnit();lastSt?show(lastSt):show(null)};
+$('tuUnitH').onclick=()=>{S.unit='hz';save();setUnit();lastSt?show(lastSt):show(null)};
+// ticks every 10 cents along the line
+(function(){const tk=root.querySelector('.tuticks2');for(let c=-50;c<=50;c+=10){const i=document.createElement('i');i.style.left=(50+c)+'%';if(c%50===0)i.className='maj';tk.appendChild(i)}})();
 $('tuModeG').onclick=()=>{S.mode='gtr';save();setMode()};
 $('tuModeC').onclick=()=>{S.mode='chrom';save();setMode()};
 $('tuAuto').onclick=()=>{lock=-1;drawStrings()};
 $('tuStart').onclick=start;
-drawStrings();setMode();show(null);
+drawStrings();setMode();setUnit();show(null);
 })();
