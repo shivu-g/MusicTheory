@@ -109,7 +109,7 @@ function box(sh,label,ivs){const fr=sh.fr,fretted=fr.filter(f=>f>0),mn=fretted.l
  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}. Tap to hear." class="tgbox snd" data-play="c:${sh.ms.join(',')}">`;
  for(let i=0;i<6;i++)s+=`<line x1="${x0+i*dx}" y1="${y0}" x2="${x0+i*dx}" y2="${y0+dy*5}" stroke="var(--string)" stroke-width="1.4"/>`;
  for(let k=0;k<=5;k++)s+=`<line x1="${x0}" y1="${y0+k*dy}" x2="${x0+5*dx}" y2="${y0+k*dy}" stroke="${k===0&&base===1?'var(--ink)':'var(--string)'}" stroke-width="${k===0&&base===1?5:1.4}"/>`;
- if(base>1)s+=`<text x="${x0-7}" y="${y0+dy*.65}" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--muted)">${base}fr</text>`;
+ if(base>1)s+=`<text x="${x0-11}" y="${y0+dy*.65}" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--muted)">${base}fr</text>`;
  fr.forEach((f,i)=>{const x=x0+i*dx;if(f<0)s+=`<text x="${x}" y="${y0-10}" text-anchor="middle" font-size="12" fill="var(--muted)">×</text>`;
   else if(f===0)s+=`<circle cx="${x}" cy="${y0-14}" r="5" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
   else{const y=y0+(f-base+.5)*dy,iv=m12(tun().m[i]+f-st.r);s+=`<circle cx="${x}" cy="${y}" r="7.6" fill="${col(FAM[iv])}"${iv===0?' stroke="#2a2925" stroke-width="1.6"':''}/><text x="${x}" y="${y+3.4}" text-anchor="middle" font-size="${IVL[iv].length>1?7.5:9}" font-weight="700" fill="${iv===0?'var(--root-ink)':'#fff'}">${IVL[iv]}</text>`}});
@@ -122,7 +122,7 @@ function drawShapes(){const t=tun(),q=qt(),name=ROOTS[st.r]+q[2];
  g('tgShapes').innerHTML=list.map((sh,k)=>{const fretted=sh.fr.filter(f=>f>0),lab=`${name} in ${t.name}, shape ${k+1}`;
   const tag=!fretted.length?'All open strings':sh.opens>=2?sh.opens+' open strings ring':'';
   return `<figure class="tgfig">${box(sh,lab)}<figcaption>${!sh.full?'5th left out':tag||'&nbsp;'}</figcaption></figure>`}).join('');
- g('tgShapeCap').textContent=`Shapes for ${name} that take four fingers or fewer, found for ${t.name}. The open-string ones are the reason people use this tuning. Tap a shape to hear it.`}
+ g('tgShapeCap').textContent=st.t==='std'?`Shapes for ${name} in standard tuning that take four fingers or fewer. Switch the tuning above to compare. Tap a shape to hear it.`:`Shapes for ${name} that take four fingers or fewer, found for ${t.name}. The ones with open strings ringing are the reason people use this tuning. Tap a shape to hear it.`}
 
 function drawAll(){chips('tgT',TUN.map(t=>[t.id,t.name]),st.t,v=>{st.t=v;up()});
  chips('tgR',ROOTS.map((r,i)=>[i,r]),st.r,v=>{st.r=+v;up()});
