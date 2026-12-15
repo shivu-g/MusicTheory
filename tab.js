@@ -91,6 +91,9 @@ function drawNeck(k){const s=P.slots[k];if(!s)return;const n=Math.min(24,Math.ma
  const notes=s.notes.filter(x=>!x.mute);
  neck('tpNeck',notes.map(x=>({s:x.li,f:x.fret,txt:NM[mod12(x.m+(x.bend||0))],fam:'perfect'})),notes.length?'Notes: '+notes.map(x=>NM[mod12(x.m)]).join(', '):'The neck',{frets:n});
  if(notes.length){$('tpNow').textContent=notes.map(x=>NM[mod12(x.m)]+(x.bend?' bent up to '+NM[mod12(x.m+x.bend)]:'')+' ('+['low E','A','D','G','B','high e'][x.li]+' string, '+(x.fret?'fret '+x.fret:'open')+')').join(', ')}
+ if(notes.length){const fs=notes.map(x=>x.fret).filter(f=>f>0),w=$('tpNeck').parentElement;
+  if(fs.length&&w.scrollWidth>w.clientWidth){const mid=(Math.min(...fs)+Math.max(...fs))/2,x=(60+(mid-.5)*792/n)/880*w.scrollWidth,l=w.scrollLeft;
+   if(x<l+w.clientWidth*.15||x>l+w.clientWidth*.85)w.scrollLeft=Math.max(0,x-w.clientWidth/2)}else if(!fs.length)w.scrollLeft=0}
  lastNeck=k}
 function light(k,tt){const ms=Math.max(0,(tt-ctx().currentTime)*1000);J.timers.push(setTimeout(()=>{if(!J.on)return;
  document.querySelectorAll('#tpView .tpc.now').forEach(e=>e.classList.remove('now'));const el=document.querySelector(`#tpView .tpc[data-k="${k}"]`);
@@ -105,9 +108,9 @@ function tick(t,i,pb,td,lv){if(!J.on||lv<0||J.ending)return;
   playSlot(J.pos,t+q*step,step);J.pos++}}
 function go(){if(J.on){halt();return}
  if(!P||!P.slots.some(s=>s.notes.length)){$('tpStat').textContent='There are no notes to play yet.';return}
- unlockAudio(true);J.on=true;J.ending=false;J.pos=J.start;J.ph='wait';J.started=!H.metroRunning();H.onTick(tick);H.start();
+ unlockAudio(true);J.on=true;J.ending=false;J.pos=J.start;J.ph='wait';J.started=!H.metroRunning();
  $('tpGo').textContent='■ Stop';$('tpGo').setAttribute('aria-pressed','true');
- $('tpStat').textContent=J.started?'Starting…':'Starting at the next bar…';
+ $('tpStat').textContent=J.started?'Starting…':'Starting at the next bar…';H.onTick(tick);H.start();
  J.watch=setInterval(()=>{if(J.on&&!H.metroRunning())halt(true)},400)}
 function halt(fromMetro){const was=J.on;J.on=false;clearInterval(J.watch);J.timers.forEach(clearTimeout);J.timers=[];H.offTick(tick);
  if(was&&J.started&&!fromMetro)H.stop();if(was)try{stopSound()}catch(e){}
