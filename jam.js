@@ -46,6 +46,12 @@ const st={k:Number.isInteger(S.k)&&S.k>=0&&S.k<12?S.k:7,q:S.q==='min'?'min':'maj
  own:Array.isArray(S.own)?S.own.filter(n=>NUM[n]).slice(0,16):[],per:[0.5,1,2].includes(S.per)?S.per:1,
  sty:['bar','beat','arp'].includes(S.sty)?S.sty:'beat',cnt:S.cnt!==false};
 if(st.p>=PRESETS[st.q].length&&st.p!==-1)st.p=0;
+// links from other tools: jam.html?key=7&q=maj&prog=I-V-vi-IV opens that progression (a matching preset if there is one)
+(function(){const q=new URLSearchParams(location.search),k=+q.get('key'),qq=q.get('q'),pr=q.get('prog');
+ if(Number.isInteger(k)&&k>=0&&k<12&&q.get('key')!==null)st.k=k;if(qq==='maj'||qq==='min')st.q=qq;
+ if(pr){const ns=pr.split('-').slice(0,16);if(ns.length&&ns.every(n=>NUM[n])){const i=PRESETS[st.q].findIndex(p=>p[1]===ns.join(' '));
+  if(i>=0)st.p=i;else{st.p=-1;st.own=ns}}}
+ if(q.get('key')!==null||pr)try{history.replaceState(null,'',location.pathname)}catch(e){}})();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 
 const keyName=()=>(st.q==='min'?RMIN:RMAJ)[st.k];
