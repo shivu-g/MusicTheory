@@ -44,7 +44,7 @@ const PICK={maj:['I','ii','iii','IV','V','vi','vii°','I7','IV7','V7','ii7','Ima
 const KEY='fk-jam';let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
 const st={k:Number.isInteger(S.k)&&S.k>=0&&S.k<12?S.k:7,q:S.q==='min'?'min':'maj',p:Number.isInteger(S.p)?S.p:0,
  own:Array.isArray(S.own)?S.own.filter(n=>NUM[n]).slice(0,16):[],per:[0.5,1,2].includes(S.per)?S.per:1,
- sty:['bar','beat','arp'].includes(S.sty)?S.sty:'beat',cnt:S.cnt!==false};
+ sty:['bar','beat','arp'].includes(S.sty)?S.sty:'beat',cnt:S.cnt!==false,tv:S.tv===1?1:0};
 if(st.p>=PRESETS[st.q].length&&st.p!==-1)st.p=0;
 // links from other tools: jam.html?key=7&q=maj&prog=I-V-vi-IV opens that progression (a matching preset if there is one)
 (function(){const q=new URLSearchParams(location.search),k=+q.get('key'),qq=q.get('q'),pr=q.get('prog');
@@ -84,6 +84,25 @@ function drawSeq(){const s=seq(),el=$('jSeq');
  $('jGo').disabled=!s.length;drawSolo()}
 // which scale to improvise with over the progression, with a link that opens it in the scale finder
 function sfLink(iv,home,txt){const ns=[...new Set(iv.map(x=>(home+x)%12))].sort((a,b)=>a-b);return '<a href="scale-finder.html?notes='+ns.join('-')+'&amp;home='+home+'&amp;pos=1">'+txt+'</a>'}
+function soloScale(){const k=st.k,MP=[0,2,4,7,9],mP=[0,3,5,7,10],name=st.q==='maj'&&st.p>=0?PRESETS.maj[st.p][0]:'';
+ if(st.q==='min')return{iv:mP,home:k,name:RMIN[k]+' minor pentatonic'};
+ if(name==='Twelve-bar blues')return{iv:mP,home:k,name:RMAJ[k]+' minor pentatonic'};
+ if(name==='Rock with ♭VII')return{iv:[0,2,4,5,7,9,10],home:k,name:RMAJ[k]+' Mixolydian'};
+ return{iv:MP,home:k,name:RMAJ[k]+' major pentatonic'}}
+const LSTEP=[0,1,1,2,2,3,4,4,5,5,6,6];
+function toneNames(c){const r=c.name.slice(0,c.name.length-c.ct.suf.length);return c.ct.iv.map(x=>({iv:x%12,lab:IVL[x%12],nm:spell(r,LSTEP[x%12],x%12)}))}
+function drawTones(){const el=$('jTones');if(!el||typeof neck!=='function')return;const s=seq();
+ btns('jTv',['Whole neck','Frets 5 to 12'],st.tv?1:0,i=>{st.tv=i;save();drawTones()});
+ if(!s.length){el.innerHTML='';$('jTonesCap').textContent='';return}
+ const i=J.on&&J.idx>=0?J.idx:0,c=chordOf(s[i]),sc=soloScale(),scPc=new Set(sc.iv.map(x=>(sc.home+x)%12)),tn=toneNames(c),byPc={};
+ tn.forEach(t=>{byPc[(c.pc+t.iv)%12]=t});
+ const lo=st.tv?5:0,hi=st.tv?12:12,dots=[];
+ for(let str=0;str<6;str++)for(let f=lo;f<=hi;f++){const pc=(LOWM[str]+f)%12,t=byPc[pc];
+  if(t)dots.push({s:str,f,txt:t.lab,fam:t.iv===0?'root':FAM[t.iv]});else if(scPc.has(pc))dots.push({s:str,f,txt:'',fam:'perfect',dim:true})}
+ neck('jTones',dots,c.name+' chord tones over '+sc.name,{frets:12,win:st.tv?[5,12]:null});
+ const out=tn.filter(t=>!scPc.has((c.pc+t.iv)%12));
+ $('jTonesCap').innerHTML='<b>'+c.name+'</b>'+(J.on?'':' (first chord)')+': '+tn.map(t=>t.nm+' ('+t.lab+')').join(', ')+'. Scale: '+sc.name+'.'+
+  (out.length?' '+out.map(t=>t.nm).join(' and ')+(out.length>1?' are':' is')+' not in the scale, so '+(out.length>1?'they are':'it is')+' the colour notes of this chord: try them as it plays.':'')}
 function drawSolo(){const el=$('jSolo');if(!el)return;const k=st.k,MP=[0,2,4,7,9],mP=[0,3,5,7,10];
  if(st.q==='min'){const n=RMIN[k];el.innerHTML='To solo over it, try '+sfLink(mP,k,n+' minor pentatonic')+', or the full '+sfLink([0,2,3,5,7,8,10],k,n+' natural minor')+' scale once that feels easy.';return}
  const n=RMAJ[k],rel=RMIN[(k+9)%12],name=st.p>=0?PRESETS.maj[st.p][0]:'';
@@ -91,11 +110,11 @@ function drawSolo(){const el=$('jSolo');if(!el)return;const k=st.k,MP=[0,2,4,7,9
  if(name==='Rock with ♭VII'){el.innerHTML='To solo over it, try '+sfLink([0,2,4,5,7,9,10],k,n+' Mixolydian')+', the major scale with a lowered 7th, which fits the ♭VII chord.';return}
  el.innerHTML='To solo over it, try '+sfLink(MP,k,n+' major pentatonic')+'. It has the same notes as '+rel+' minor pentatonic, so the same shapes work.'}
 function shapeSvg(c,label){if(!c.v)return '<p class="muted">No shape found.</p>';return H.boxFor(c.v,c.pc,c.ct,label)}
-function drawShapes(){const s=seq();if(!s.length){$('jNow').innerHTML='';$('jNext').innerHTML='';return}
+function drawShapes(){const s=seq();if(!s.length){$('jNow').innerHTML='';$('jNext').innerHTML='';drawTones();return}
  const i=J.on&&J.idx>=0?J.idx:0,a=chordOf(s[i]),b=chordOf(s[(i+1)%s.length]);
  $('jNowName').textContent=a.name;$('jNowNum').textContent=a.lab;$('jNextName').textContent=b.name;$('jNextNum').textContent=b.lab;
  $('jNow').innerHTML=shapeSvg(a,a.name);$('jNext').innerHTML=shapeSvg(b,b.name);
- $('jNowFr').textContent=a.v?H.fretStr(a.v):'';$('jNextFr').textContent=b.v?H.fretStr(b.v):''}
+ $('jNowFr').textContent=a.v?H.fretStr(a.v):'';$('jNextFr').textContent=b.v?H.fretStr(b.v):'';drawTones()}
 function drawAll(){drawKey();drawPresets();drawOwn();drawOpts();drawSeq();drawShapes()}
 
 // ---------- playing ----------
