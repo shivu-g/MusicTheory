@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=12">
 <link rel="stylesheet" href="home.css?v=27">
-<link rel="stylesheet" href="sage.css?v=26">
+<link rel="stylesheet" href="sage.css?v=27">
 <meta name="theme-color" content="#eef1ec">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -70,12 +70,27 @@
   <div class="tip"><b>Why the tonic plays first.</b> Scale degrees only make sense against a home note. Listen for how each note leans: the 7 leans up to the root, the 5 feels stable, the 4 wants to fall to the 3. When a degree is hard, replay the tonic and sing up to it.</div>
 </section>
 <div class="legend"><span><i class="sw" style="background:var(--root)"></i>Root</span><span><i class="sw" style="background:var(--perfect)"></i>4th or 5th</span><span><i class="sw" style="background:var(--major)"></i>Major interval</span><span><i class="sw" style="background:var(--minor)"></i>Minor interval</span><span><i class="sw" style="background:var(--tritone)"></i>Tritone or altered</span></div>
+<section class="toolsec xtool" id="hear">
+  <h2 class="sec">Chords and intervals</h2>
+  <p class="sub">Hear a chord or two notes, then name what you heard. Start on the first level and move on once you get 8 of your last 10 right.</p>
+  <div class="card">
+    <div class="ctl"><div class="grp"><span class="lab">Hear</span><span class="grp" id="eqMode"></span></div></div>
+    <div class="ctl"><div class="grp"><span class="lab">Level</span><span class="grp" id="eqLvl"></span></div></div>
+    <div class="ctl"><div class="grp"><span class="lab">Notes play</span><span class="grp" id="eqHow"></span></div></div>
+    <div class="ctl" style="justify-content:center"><button type="button" class="pbtn go" id="eqNew">▶ New question</button><button type="button" class="pbtn" id="eqAgain" disabled>↻ Hear it again</button></div>
+    <p class="cap" id="eqMsg" aria-live="polite" style="text-align:center;margin:10px 0 6px"></p>
+    <div class="etans" id="eqAns"></div>
+    <p class="cap" id="eqStats" style="text-align:center"></p>
+  </div>
+  <div class="tip"><b>What to listen for.</b> Major sounds bright, minor darker. Diminished sounds squeezed and tense, augmented sounds like it is floating. For intervals, sing the two notes: a perfect 5th is the first two notes of the Star Wars theme, a perfect 4th starts Here Comes the Bride, and an octave starts Somewhere Over the Rainbow.</div>
+</section>
 <footer class="foot"><a href="index.html">All tools</a><a href="learning.html">Learning</a><a href="#top">Back to top</a></footer>
 </main>
 <script src="common.js?v=14"></script>
 <script src="neck.js?v=3"></script>
 <script src="home.js?v=46"></script>
 <script src="extras.js?v=2"></script>
+<script src="hear.js?v=1"></script>
 <script src="midi.js?v=3"></script>
 </body>
 </html>

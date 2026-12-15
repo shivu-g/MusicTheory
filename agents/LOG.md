@@ -157,3 +157,4 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - 12-15 00:45Z Scale finder takes &pos=N and keeps it in the link; ch 6 opens A minor pentatonic position 1 and explains the five boxes, ch 3 mentions the 7 positions (home.js v45).
 - 12-15 00:47Z Scale finder positions also for the two blues scales: pentatonic boxes plus the blue note inside each box (home.js v46).
 - 12-15 00:48Z Progression player solo-scale links open the scale finder at position 1 (jam.js v4).
+- 12-15 00:50Z Ear trainer: new Chords and intervals workout (hear.js v1): chord levels (major/minor up to all 7ths), interval levels (2nds-3rds up to all 12), together or one after another, wrong answers play your pick, auto next; home tile text updated; sage.css v27.
