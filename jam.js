@@ -68,11 +68,18 @@ function drawPresets(){const el=$('jPre');const list=PRESETS[st.q];
  el.innerHTML=list.map((p,i)=>`<button type="button" class="jpre" data-i="${i}" aria-pressed="${st.p===i}"><b>${p[0]}</b><span>${p[1].split(' ').map(n=>LABEL[n]||n).join(' – ')}</span></button>`).join('')+
   `<button type="button" class="jpre" data-i="-1" aria-pressed="${st.p===-1}"><b>Make your own</b><span>Tap numerals to build one</span></button>`;
  el.onclick=e=>{const b=e.target.closest('.jpre');if(!b)return;st.p=+b.dataset.i;if(st.p===-1&&!st.own.length)st.own=PRESETS[st.q][0][1].split(' ').slice(0,4);save();drawAll()}}
+// chords that usually sound natural after each one (by its numeral, ignoring 7ths)
+const NEXT={maj:{I:['IV','V','vi','ii'],ii:['V','vii°','IV'],iii:['vi','IV'],IV:['V','I','ii'],V:['I','vi'],vi:['ii','IV','V'],'vii°':['I','iii'],'♭VII':['I','IV'],'♭VI':['♭VII','V'],'♭III':['♭VI','IV'],iv:['I'],II:['V'],III:['vi'],I7:['IV']},
+ min:{i:['iv','VI','VII','v'],'ii°':['V','v'],IIIm:['VI','iv'],iv:['V','i','VII'],v:['i','VI'],VI:['VII','iv','ii°'],VII:['i','IIIm'],V:['i'],'♭VI':['VII','V']}};
+const baseN=n=>n==='I7'?'I7':n==='iiø7'?'ii°':n.replace(/(maj7|7)$/,'');
+function suggest(){const el=$('jSugg');if(!el)return;const last=st.own[st.own.length-1],nx=last?(NEXT[st.q][baseN(last)]||[]):[];
+ $('jPick').querySelectorAll('[data-n]').forEach(b=>b.classList.toggle('nx',nx.includes(baseN(b.dataset.n))));
+ el.textContent=last&&nx.length?`After ${LABEL[last]||last}, the chords marked with a dot usually sound natural next: ${nx.map(n=>LABEL[n]||n).join(', ')}. Any chord is allowed, so trust your ear.`:'Tap any chord to start.'}
 function drawOwn(){const box=$('jOwn');box.hidden=st.p!==-1;if(box.hidden)return;
  $('jPick').innerHTML=PICK[st.q].map(n=>{const c=chordOf(n);return `<button type="button" data-n="${n}"><b>${c.lab}</b><span>${c.name}</span></button>`}).join('');
- $('jPick').onclick=e=>{const b=e.target.closest('[data-n]');if(!b||st.own.length>=16)return;st.own.push(b.dataset.n);save();drawSeq();drawShapes()};
- $('jUndo').onclick=()=>{st.own.pop();save();drawSeq();drawShapes()};
- $('jClear').onclick=()=>{st.own=[];save();drawSeq();drawShapes()}}
+ $('jPick').onclick=e=>{const b=e.target.closest('[data-n]');if(!b||st.own.length>=16)return;st.own.push(b.dataset.n);save();drawSeq();drawShapes();suggest()};
+ $('jUndo').onclick=()=>{st.own.pop();save();drawSeq();drawShapes();suggest()};
+ $('jClear').onclick=()=>{st.own=[];save();drawSeq();drawShapes();suggest()};suggest()}
 function drawOpts(){
  btns('jPer',['Half a bar','1 bar','2 bars'],[0.5,1,2].indexOf(st.per),i=>{st.per=[0.5,1,2][i];save();drawOpts()});
  btns('jSty',['One strum','Every beat','Picked'],['bar','beat','arp'].indexOf(st.sty),i=>{st.sty=['bar','beat','arp'][i];save();drawOpts()});
