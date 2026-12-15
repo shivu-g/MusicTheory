@@ -43,7 +43,7 @@ function build(){const L=LICKS[st.l];let o=mod12(st.r-9);const fs=L.ns.map(x=>x[
  // each note lasts until the next note on its string, or the end of the lick; legato and slides start from the note before
  ns.forEach(n=>{const nx=ns.filter(x=>x.s===n.s&&x.c>n.c).sort((a,b)=>a.c-b.c)[0];n.d=(nx?nx.c:len)-n.c;
   if(n.leg||n.sl){const pv=ns.filter(x=>x.s===n.s&&x.c<n.c).sort((a,b)=>b.c-a.c)[0];if(pv){n.from=pv.m+pv.bend;n.down=n.m<n.from}}});
- return {L,ns,bar,len,o}}
+ return {L,ns,bar,len,o,res:L.res}}
 let B=build();
 const keyName=()=>(B.L.sc==='mi'?RMIN:RMAJ)[st.r];
 const chordIn=ch=>ch.replace(/\bA|\bE/g,x=>(B.L.sc==='mi'?RMIN:RMAJ)[mod12((x==='A'?9:4)+B.o)]);
