@@ -24,6 +24,7 @@
 #ec .ecdot.got{border:2px solid #2f7d55;background:#2f7d55;color:#fff;opacity:1}
 #ec .ecdot.cur{border-style:solid;border-color:var(--acc);opacity:1}
 #ec .ecres{font-size:1.05rem;min-height:1.6em;margin:6px 0}
+#ecNeck .fbcell:focus:not(:focus-visible){outline:none}
 #ec .ecbig{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 </style>
 
@@ -76,7 +77,7 @@
   <div class="ecdots" id="ecDots" role="img"></div>
   <p class="ecres" id="ecRes" aria-live="polite"></p>
   <div id="ecNeck" class="fbneck"></div>
-  <div class="ecbig"><button type="button" id="ecShow" hidden>Show me</button><button type="button" class="pbtn" id="ecNext" hidden>Next melody</button></div>
+  <div class="ecbig"><button type="button" id="ecShow" hidden>Show me</button><button type="button" class="pbtn jgobtn" id="ecNext" hidden>Next melody</button></div>
   <p class="muted" id="ecScore" aria-live="polite"></p>
 </div>
 <div class="card tutips">
@@ -85,7 +86,7 @@
     <li>Sing the melody back first, even quietly. If you can sing it, you can find it.</li>
     <li>Ask one question per note: does it go up or down, and is it a small step or a jump? The hint after a wrong note answers the first one for you.</li>
     <li>Press Hear the box before you start. It plays every note in the box, low to high and back, so your ear knows the notes on offer.</li>
-    <li>Darker dots on the neck are the home note of the key. Most melodies start or end there.</li>
+    <li>Filled dots on the neck are the home note of the key; rings are the other notes in the box. Most melodies start or end there.</li>
     <li>When it gets easy, turn off Show the box, move to another position, or go up a level.</li>
     <li>Sing scale degrees in the <a href="ear-trainer.html">Ear trainer</a>, and see each box whole in the <a href="scale-finder.html">Scale finder</a>.</li>
   </ul>
@@ -96,7 +97,7 @@
 <script src="common.js?v=14"></script>
 <script src="neck.js?v=3"></script>
 <script src="home.js?v=46"></script>
-<script src="echo.js?v=1"></script>
+<script src="echo.js?v=2"></script>
 <script src="midi.js?v=3"></script>
 </body>
 </html>

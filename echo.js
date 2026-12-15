@@ -60,11 +60,11 @@ function drawNeck(){const [a,b]=WIN,n=b-a+1,fw=Math.max(46,520/n),x0=46,sh=32,y0
  g+=`<rect x="${x0}" y="${y0-8}" width="${W-x0-12}" height="${5*sh+16}" rx="4" fill="var(--t-peach)"/>`;
  for(let f=base+1;f<=b;f++)g+=`<line x1="${x0+(f-base)*fw}" y1="${y0-8}" x2="${x0+(f-base)*fw}" y2="${y0+5*sh+8}" stroke="var(--muted)" stroke-width="1.4" opacity=".55"/>`;
  if(!base)g+=`<rect x="${x0-4}" y="${y0-8}" width="5" height="${5*sh+16}" fill="var(--ink)"/>`;
- [3,5,7,9,15].forEach(f=>{if(f>base&&f<=b)g+=`<circle cx="${X(f)}" cy="${y0+2.5*sh}" r="5" fill="var(--muted)" opacity=".3"/>`});
- if(b>=12&&base<12)[1.5,3.5].forEach(k=>g+=`<circle cx="${X(12)}" cy="${y0+k*sh}" r="5" fill="var(--muted)" opacity=".3"/>`);
+ [3,5,7,9,15].forEach(f=>{if(f>base&&f<=b)g+=`<rect x="${X(f)-3}" y="${y0+2.5*sh-3}" width="6" height="6" transform="rotate(45 ${X(f)} ${y0+2.5*sh})" fill="var(--muted)" opacity=".22"/>`});
+ if(b>=12&&base<12)[1.5,3.5].forEach(k=>g+=`<rect x="${X(12)-3}" y="${y0+k*sh-3}" width="6" height="6" transform="rotate(45 ${X(12)} ${y0+k*sh})" fill="var(--muted)" opacity=".22"/>`);
  for(let s=0;s<6;s++)g+=`<line x1="${base?x0:x0-34}" y1="${Y(s)}" x2="${W-12}" y2="${Y(s)}" stroke="var(--ink)" stroke-width="${1+(5-s)*.35}" opacity=".85"/><text x="${base?20:6}" y="${Y(s)+4}" class="fbsn">${SNM[s]}</text>`;
  for(let f=a;f<=b;f++)if(f)g+=`<text x="${X(f)}" y="${Hh-4}" text-anchor="middle" class="fbnum">${f}</text>`;
- if(st.box)P.forEach(d=>g+=`<circle cx="${X(d.f)}" cy="${Y(d.s)}" r="6" fill="var(--ink)" opacity="${mod12(d.m-st.r)?.18:.4}"/>`);
+ if(st.box)P.forEach(d=>g+=mod12(d.m-st.r)?`<circle cx="${X(d.f)}" cy="${Y(d.s)}" r="6.5" fill="var(--paper,#fff)" stroke="var(--ink)" stroke-width="1.6" opacity=".55"/>`:`<circle cx="${X(d.f)}" cy="${Y(d.s)}" r="7" fill="var(--ink)" opacity=".5"/>`);
  for(let s=0;s<6;s++)for(let f=a;f<=b;f++)g+=`<rect class="fbcell" data-s="${s}" data-f="${f}" role="button" tabindex="0" aria-label="${SN[s]} string, ${f?'fret '+f:'open'}" x="${X(f)-(f===0?18:fw/2)}" y="${Y(s)-sh/2}" width="${f===0?36:fw}" height="${sh}" fill="transparent"/>`;
  g+='<g id="ecMarks"></g></svg>';$('ecNeck').innerHTML=g;
  $('ecNeck').querySelectorAll('.fbcell').forEach(el=>{const go=()=>tap(+el.dataset.s,+el.dataset.f);el.addEventListener('click',go);
