@@ -27,7 +27,7 @@ function clef(x,y,k){return `<g transform="translate(${x} ${y}) scale(${k})" fil
 const sharp=(x,y)=>`<g stroke="currentColor" stroke-linecap="round"><path d="M${x-2.6} ${y-11}v21M${x+2.6} ${y-12}v21" stroke-width="1.3"/><path d="M${x-6} ${y-2.5}l12-3.4M${x-6} ${y+4.5}l12-3.4" stroke-width="3"/></g>`;
 const flat=(x,y)=>`<g stroke="currentColor" fill="none" stroke-linecap="round"><path d="M${x-3} ${y-15}v20" stroke-width="1.4"/><path d="M${x-3} ${y+5}C${x+1} ${y+2} ${x+7} ${y-2} ${x+5} ${y-5}C${x+3} ${y-8} ${x-1} ${y-5} ${x-3} ${y-2}" stroke-width="2.2"/></g>`;
 // notes: array of {d (staff position), lab, hi}
-function staff(k,notes,label,opt){opt=opt||{};const n=Math.abs(k),sigW=n*13,x0=50,nx=x0+sigW+(n?14:6),step=opt.step||36;
+function staff(k,notes,label,opt){opt=opt||{};const n=Math.abs(k),sigW=n*13,x0=50,nx=x0+sigW+(n?14:6),step=opt.step||(n>4?31:36);
  const W=notes.length?nx+notes.length*step+8:Math.max(opt.min||170,nx+30),H=notes.length?132:118;
  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">`;
  for(let i=0;i<5;i++)s+=`<line x1="4" y1="${YT+i*G}" x2="${W-4}" y2="${YT+i*G}" stroke="var(--string)" stroke-width="1.4"/>`;
