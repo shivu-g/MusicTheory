@@ -29,7 +29,7 @@ function shape(s,rf,p){const dt=p.t-s,df=p.f-rf,str=['Same string','One string u
 const crossesB=(s,t)=>s<=3&&t>=4;
 const BNOTE='Shapes that cross from the G string onto the B string move one fret higher, because those two strings are a major 3rd apart instead of a 4th.';
 function drawNeck(dots,label,lo){const mx=Math.max(...dots.map(d=>d.f)),n=Math.max(15,mx+1);neck('ivNeck',dots,label,{frets:n});
- if(!LEFTY()){const w=g('ivNeck').parentElement;requestAnimationFrame(()=>{w.scrollLeft=Math.max(0,(60+(Math.max(lo,1)-1)*792/n)/880*w.scrollWidth-24)})}}
+ if(!LEFTY()){const w=g('ivNeck').parentElement;requestAnimationFrame(()=>{w.scrollLeft=lo<1?0:Math.max(0,(60+(lo-1)*792/n)/880*w.scrollWidth-24)})}}
 const nameOf=k=>spell(ROOTS[st.root],IV[k][2],k%12);
 
 // ---------- see the shapes ----------
