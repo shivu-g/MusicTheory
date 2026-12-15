@@ -165,5 +165,5 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Interval shapes: roots sit at their lowest fret (open strings move to 12); caption wording.
 - Interval shapes quiz: mostly cross-string shapes (same-string ones are just fret counting); open-string dots stay in view.
 - Dec 15: Song sheet (songsheet.html, sheet.js). Paste lyrics with chords above the words or inline [G]; headings like [Chorus]; key up/down keeps chord columns aligned; capo picker with the easiest one starred (shows the shapes you finger and what they sound as); chord shapes strip; tap a chord to hear it; text size; auto-scroll at three speeds; copy the new sheet. Example is Amazing Grace (public domain). Home tile (14 tiles).
-- Dec 15: Song sheet fixes: ties in the capo list go to the lowest fret (no capo for G songs), one-tap 'Use capo N' button, shorter example title. sheet.js v3.
+- Dec 15: Song sheet fixes: the ★ goes to the lowest capo with the most easy shapes (no capo for G songs), one-tap 'Use capo N' button, shorter example title. sheet.js v4.
 - Dec 15: Progression player: new 'Solo on the chord tones' neck. Faint dots show the solo scale, bright dots the chord playing now (interval labels), follows the chords while playing; names notes outside the scale. Whole neck or frets 5-12. jam.js v5.

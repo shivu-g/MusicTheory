@@ -65,7 +65,7 @@ function render(){P=parse(st.txt);KEYI=H.detectKey(P.chords);const have=P.chords
  g('ssKey').textContent=!have?'No chords found yet.':sg===0?`Key: ${kn(KEYI.pc,KEYI.minor)}`:`Key: ${kn(KEYI.pc,KEYI.minor)} moved ${sg>0?'up':'down'} ${Math.abs(sg)} to ${kn(KEYI.pc+st.shift,KEYI.minor)}`;
  // capo choices, with the easiest marked
  const uniq=[],seen=new Set();P.chords.forEach(c=>{const k=c.pc+'|'+c.suf+'|'+c.bass;if(!seen.has(k)){seen.add(k);uniq.push(c)}});
- let best=null;if(uniq.length){const ct=H.capoTable(uniq,st.shift),b0=ct.best;best=ct.rows.find(r=>r.easy===b0.easy&&r.tot<=b0.tot+.6)||b0;
+ let best=null;if(uniq.length){const ct=H.capoTable(uniq,st.shift),b0=ct.best,mx=Math.max(...ct.rows.map(r=>r.easy));best=mx?ct.rows.find(r=>r.easy===mx):b0;
   g('ssCapo').innerHTML=ct.rows.map(r=>`<option value="${r.cp}"${r.cp===st.cp?' selected':''}>${r.cp?'Capo '+r.cp:'No capo'}: ${r.easy} of ${r.shapes.length} easy${r.cp===best.cp?' ★':''}</option>`).join('')}
  else g('ssCapo').innerHTML='<option value="0">No capo</option>';
  g('ssCapoTip').innerHTML=!best?'':best.cp===st.cp?(st.cp?'★ This capo gives the easiest shapes for these chords.':'★ No capo is already the easiest way to play these chords.'):`★ Easiest: ${best.cp?'capo '+best.cp:'no capo'}. <button type="button" class="sscapogo" data-cp="${best.cp}">Use ${best.cp?'capo '+best.cp:'no capo'}</button>`;
