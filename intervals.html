@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interval shapes · Fret &amp; Key</title>
+<meta name="description" content="See the shape of every interval on the guitar neck, from any root, and test yourself with a quick game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="home.css?v=27">
+<link rel="stylesheet" href="sage.css?v=28">
+<meta name="theme-color" content="#eef1ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body data-home="1" data-tool="1" data-theme="sage">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar" id="top">
+  <div class="tb-in">
+    <a class="brand" href="index.html" aria-label="Fret &amp; Key, all tools"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12.5h26M3 19.5h26" stroke="currentColor" stroke-width="1.2" opacity=".6"/><path d="M11.5 6v20M20.5 6v20" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="3.2" fill="var(--acc)"/></svg><span class="brand-word">Fret &amp; Key</span></a>
+    <div class="metro2" role="group" aria-label="Metronome">
+      <button type="button" class="mplay" id="mPlay" aria-pressed="false" aria-label="Start the metronome">▶</button>
+      <div class="mbpm">
+        <button type="button" id="mDn" aria-label="1 bpm slower">−</button>
+        <label class="mbpmnum"><input type="number" id="mBpm" min="30" max="260" inputmode="numeric" aria-label="Tempo in beats per minute"><span class="munit" id="mUnit">bpm</span></label>
+        <button type="button" id="mUp" aria-label="1 bpm faster">+</button>
+      </div>
+      <div class="msig" id="mSig" role="group" aria-label="Time signature"><div class="msrow"><button type="button" id="mTopDn" aria-label="Fewer beats in a bar">−</button><b id="mTop" title="Beats in a bar">4</b><button type="button" id="mTopUp" aria-label="More beats in a bar">+</button></div><div class="msrow"><button type="button" id="mBotDn" aria-label="Longer note gets the beat">−</button><b id="mBot" title="The note that gets the beat">4</b><button type="button" id="mBotUp" aria-label="Shorter note gets the beat">+</button></div></div>
+      <span class="mdots" id="mDots" aria-hidden="true"></span><span class="mcount" id="mCount" aria-live="off"></span>
+      <button type="button" class="mmore" id="mMore" aria-expanded="false" aria-controls="mExtra" aria-label="More metronome settings"><span aria-hidden="true">•••</span></button>
+      <div class="mextra" id="mExtra">
+        <span class="mstep"><button type="button" id="mDn5" aria-label="5 bpm slower">−5</button><button type="button" id="mUp5" aria-label="5 bpm faster">+5</button></span>
+        <input type="range" id="mSlide" min="30" max="260" aria-label="Tempo slider">
+        <span class="mtempo" id="mTempoName"></span>
+        <label class="mlab">Clicks <select id="mSub" aria-label="Clicks per beat"></select></label>
+        <button type="button" id="mAcc" aria-pressed="true" title="Louder click on beat 1 and on each group">Accent</button>
+        <button type="button" id="mTap" title="Tap this button in time to set the tempo">Tap tempo</button>
+        <button type="button" id="mRamp" aria-pressed="false" title="Practise getting faster: the tempo goes up a little every 4 bars">Speed up: off</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="toolmain">
+<p class="crumb"><a href="index.html">All tools</a></p>
+<section class="toolsec toolpage xtool">
+  <div class="toolhead"><h1 class="tooltitle">Interval shapes</h1>
+  <p class="sub">Every interval has a shape you can see on the neck. Learn the shapes once and you can find any 3rd, 5th or octave from any root without counting frets.</p></div>
+<div class="card" id="iv">
+  <div class="ctl"><div class="grp"><span class="grp seg" id="ivMode"></span></div></div>
+  <div id="ivSee">
+    <div class="pickrow small"><span class="lab">Root</span><span class="grp chips" id="ivRoot"></span></div>
+    <div class="pickrow small"><span class="lab">On string</span><span class="grp chips" id="ivStr"></span></div>
+    <div class="pickrow small"><span class="lab">Interval</span><span class="grp chips" id="ivPick"></span></div>
+  </div>
+  <div id="ivQuizOpts" hidden>
+    <div class="pickrow small"><span class="lab">Level</span><span class="grp chips" id="ivLvl"></span></div>
+  </div>
+  <p class="cap" id="ivCap" aria-live="polite"></p>
+  <div class="scroll neckwrap"><div id="ivNeck" style="min-width:720px"></div></div>
+  <div class="ctl plays" id="ivPlays"><button type="button" class="pbtn go" id="ivApart">▶ One after another</button><button type="button" class="pbtn" id="ivTog">▶ Together</button><button type="button" class="pbtn go" id="ivNew" hidden>New question</button></div>
+  <p class="cap" id="ivMsg" aria-live="polite" style="text-align:center;margin:10px 0 6px"></p>
+  <div class="etans" id="ivAns" hidden></div>
+  <p class="cap" id="ivStats" style="text-align:center"></p>
+</div>
+<div class="card tutips">
+  <h2>Shapes worth knowing first</h2>
+  <ul>
+    <li><b>Octave:</b> two strings up and two frets up. From the G string, two strings up and three frets up.</li>
+    <li><b>Perfect 5th:</b> one string up and two frets up. This is the power chord shape.</li>
+    <li><b>Perfect 4th:</b> one string up, same fret. That is how most of the strings are tuned to each other.</li>
+    <li><b>Major 3rd:</b> one string up and one fret back. <b>Minor 3rd:</b> one string up and two frets back.</li>
+    <li><b>The B string rule:</b> the G and B strings are a major 3rd apart, one fret less than the other pairs. So any shape that crosses from the G string onto the B string moves one fret higher.</li>
+  </ul>
+  <p>To hear what each interval sounds like, try the <a href="ear-trainer.html?hear=i&amp;lvl=0">interval workout in the ear trainer</a>. Chapter 1 of <a href="learning.html">Learning</a> explains what intervals are.</p>
+</div>
+</section>
+<footer class="foot"><a href="index.html">All tools</a><a href="practice.html">Practice</a><a href="#top">Back to top</a></footer>
+</main>
+<script src="common.js?v=14"></script>
+<script src="neck.js?v=3"></script>
+<script src="home.js?v=46"></script>
+<script src="intervals.js?v=1"></script>
+<script src="midi.js?v=3"></script>
+</body>
+</html>

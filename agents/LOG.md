@@ -161,3 +161,4 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - 12-15 00:52Z Ear trainer intro links down to Chords and intervals; right/wrong answers stay fully visible (sage.css v28).
 - 12-15 00:53Z Ear trainer takes ?hear=c|i&lvl=N and scrolls to the workout (hear.js v2); ch 1 links intervals, ch 4 major/minor, ch 8 sevenths.
 - 12-15 00:55Z Today's routine gains an Ear step (1/2/3 min, opens the chord workout); scale step opens position 1; totals still 10/20/30 (routine.js v2).
+- Dec 15: Interval shapes (intervals.html, intervals.js). See mode: pick a root, a string and an interval to see every shape within reach, with a plain-words description and the B-string note; All shows every interval in one hand position. Quiz mode: name the interval between R and a marked note, four levels, first-try score. Home tile (13 tiles now); ch 1 links it.
