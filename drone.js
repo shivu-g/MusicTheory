@@ -6,13 +6,13 @@ const $=id=>document.getElementById(id);
 const root=$('drone');if(!root)return;
 
 const MODES=[
- {n:'Ionian',k:'major',s:[0,2,4,5,7,9,11],c:11,off:0,mood:'Bright and settled: the major scale. Every other mode is heard against it.',why:'the 7, a half step under the root, which pulls back up to it'},
- {n:'Dorian',k:'minor',s:[0,2,3,5,7,9,10],c:9,off:2,mood:'Minor, but warmer and more hopeful than natural minor. Heard in funk, soul, jazz and many rock solos.',why:'the natural 6, which lifts the minor sound'},
- {n:'Phrygian',k:'minor',s:[0,1,3,5,7,8,10],c:1,off:4,mood:'Dark and tense, with a Spanish or heavy metal flavour.',why:'the ♭2, a half step above the root'},
- {n:'Lydian',k:'major',s:[0,2,4,6,7,9,11],c:6,off:5,mood:'Bright and floating, almost dreamy. Common in film music.',why:'the ♯4, which makes major sound even brighter'},
- {n:'Mixolydian',k:'major',s:[0,2,4,5,7,9,10],c:10,off:7,mood:'Major but relaxed and bluesy. Heard all over rock, blues and folk.',why:'the ♭7, which takes the edge off major'},
- {n:'Aeolian',k:'minor',s:[0,2,3,5,7,8,10],c:8,off:9,mood:'Sad and serious: the natural minor scale.',why:'the ♭6, which gives minor its heavy, sad pull'},
- {n:'Locrian',k:'dim',s:[0,1,3,5,6,8,10],c:6,off:11,mood:'Unstable. It has no perfect 5th, so it never settles, even over a drone. Mostly used over half-diminished chords.',why:'the ♭5, which clashes with the drone\'s 5th'}
+ {n:'Ionian',k:'major',s:[0,2,4,5,7,9,11],c:11,off:0,mood:'Bright and settled: the major scale. Every other mode is heard against it.',why:'Sitting a half step under the root, it pulls back up to it.'},
+ {n:'Dorian',k:'minor',s:[0,2,3,5,7,9,10],c:9,off:2,mood:'Minor, but warmer and more hopeful than natural minor. Heard in funk, soul, jazz and many rock solos.',why:'Natural minor has a ♭6. Raising it lifts the minor sound.'},
+ {n:'Phrygian',k:'minor',s:[0,1,3,5,7,8,10],c:1,off:4,mood:'Dark and tense, with a Spanish or heavy metal flavour.',why:'Just a half step above the root, it gives the dark, tense sound.'},
+ {n:'Lydian',k:'major',s:[0,2,4,6,7,9,11],c:6,off:5,mood:'Bright and floating, almost dreamy. Common in film music.',why:'Raising the 4th makes major sound even brighter.'},
+ {n:'Mixolydian',k:'major',s:[0,2,4,5,7,9,10],c:10,off:7,mood:'Major but relaxed and bluesy. Heard all over rock, blues and folk.',why:'Lowering the 7th takes the edge off major.'},
+ {n:'Aeolian',k:'minor',s:[0,2,3,5,7,8,10],c:8,off:9,mood:'Sad and serious: the natural minor scale.',why:'It gives minor its heavy, sad pull.'},
+ {n:'Locrian',k:'dim',s:[0,1,3,5,6,8,10],c:6,off:11,mood:'Unstable. It has no perfect 5th, so it never settles, even over a drone. Mostly used over half-diminished chords.',why:'It clashes with the drone\'s 5th, so the mode never settles.'}
 ];
 const ORD=['1st','2nd','3rd','4th','5th','6th','7th'];
 const DEG=(m,x)=>({0:'1',1:'♭2',2:'2',3:'♭3',4:'3',5:'4',6:m.n==='Lydian'?'♯4':'♭5',7:'5',8:'♭6',9:'6',10:'♭7',11:'7'})[x];
@@ -81,9 +81,9 @@ function drawMode(){btns('dMode',MODES.map(m=>m.n),st.m,i=>{st.m=i;save();drawMo
   s.innerHTML='<b>'+DEG(md,x)+'</b><span>'+notes[i]+'</span>';s.setAttribute('aria-label',DEG(md,x)+', '+notes[i]+(x===md.c?', the colour note':'')+'. Play it.');
   s.onclick=()=>{unlockAudio(false);tone(melo(st.r)+x,0,1.6)};f.appendChild(s)});
  const parName=spell(rootName(st.r,st.m),(7-st.m)%7,(12-md.off)%12);
- $('dCol').innerHTML='The colour note is <b>'+DEG(md,md.c)+' ('+notes[md.s.indexOf(md.c)]+')</b>: '+md.why+'. Lean on it over the drone to hear what makes '+md.n+' different.';
+ $('dCol').innerHTML='The colour note is <b>'+DEG(md,md.c)+' ('+notes[md.s.indexOf(md.c)]+')</b>. '+md.why+' Lean on it over the drone to hear what makes '+md.n+' different.';
  $('dPar').textContent=st.m===0?name+' is the same as '+rootName(st.r,0)+' major.':name+' uses the same notes as '+parName+' major, starting from its '+ORD[st.m]+' note.';
- const map={};md.s.forEach(x=>{map[x]=[DEG(md,x),x===0?'root':x===md.c?'acc':FAM[x]]});
+ const map={};md.s.forEach(x=>{map[x]=[DEG(md,x),x===0?'root':x===md.c?'go':FAM[x]]});
  drawFret('dNeck',st.r,map,name);
  try{history.replaceState(null,'','drone.html?r='+st.r+'&m='+st.m)}catch(e){}}
 const melo=pc=>52+((pc-4+12)%12);   // scale register: low E string octave up to the D♯ above
