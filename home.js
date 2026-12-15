@@ -399,6 +399,9 @@ function trRender(){if(!has('trIn'))return;try{const q='?chords='+encodeURICompo
  $('trKey').textContent=ch.some(c=>!c.bad)?kn(key.pc,key.minor):'no chords yet';
  if(has('trNum')){const RN=['I','♭II','II','♭III','III','IV','♯IV','V','♭VI','VI','♭VII','VII'],num=c=>{let r=RN[mod12(c.pc-key.pc)];const q=qualOf(c.t);if(q!=='M')r=r.replace(/[IV]+/,x=>x.toLowerCase());return q==='d'?r+'°':r};
   const ok0=ch.filter(c=>!c.bad);$('trNum').textContent=ok0.map(num).join(' – ');$('trNumRow').hidden=!ok0.length}
+ if(has('trJam')){const JM=key.minor?{'0m':'i','2dim':'ii°','3maj':'IIIm','5m':'iv','7m':'v','7maj':'V','8maj':'VI','10maj':'VII','0m7':'i7','5m7':'iv7','7m7':'v7','2m7b5':'iiø7','8maj7':'VImaj7','77':'V7','11dim':'vii°'}:{'0maj':'I','2m':'ii','4m':'iii','5maj':'IV','7maj':'V','9m':'vi','11dim':'vii°','07':'I7','57':'IV7','77':'V7','0maj7':'Imaj7','5maj7':'IVmaj7','2m7':'ii7','4m7':'iii7','9m7':'vi7','10maj':'♭VII','8maj':'♭VI','3maj':'♭III','5m':'iv','2maj':'II','4maj':'III'};
+  const ok1=ch.filter(c=>!c.bad).slice(0,16),ns=ok1.map(c=>JM[mod12(c.pc-key.pc)+c.t.id]);
+  $('trJamRow').hidden=!ok1.length||ns.some(n=>!n);if(!$('trJamRow').hidden)$('trJam').href=`jam.html?key=${toPc}&q=${key.minor?'min':'maj'}&prog=${encodeURIComponent(ns.join('-'))}`}
  noteStrip('trTo',(key.minor?KEYMIN.map(n=>n+'m'):KEYMAJ),p=>p===toPc?'on':p===key.pc?'home':'',p=>{TR.shift=mod12(p-key.pc);TR.capo=null;trRender()},'New key');
  const signed=TR.shift>6?TR.shift-12:TR.shift;
  $('trShift').textContent=signed===0?'Tap a key above to move the song. The outlined key is where it starts.':`${signed>0?'Up':'Down'} ${Math.abs(signed)} half step${Math.abs(signed)>1?'s':''}: ${kn(key.pc,key.minor)} → ${kn(toPc,key.minor)}`;
