@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading sheet music · Fret &amp; Key</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="sage.css?v=28">
+<style>
+body[data-theme="sage"][data-page=sm]{--stage:#2f8f7f}
+.smbox{background:var(--card,#fff);border-radius:16px;padding:6px 4px 2px;overflow-x:auto;color:var(--ink)}
+.smsvg{display:block;width:100%;height:auto;min-width:300px;color:inherit}
+.smwide .smsvg{min-width:440px}
+.smts{font:700 21px var(--body,system-ui);fill:currentColor;text-anchor:middle}
+.sm8{font:600 11px var(--body,system-ui);fill:currentColor;text-anchor:middle}
+.smlab{font:600 11px var(--body,system-ui);fill:var(--muted);text-anchor:middle}
+.smtab{font:700 10px var(--body,system-ui);fill:var(--muted);text-anchor:middle}
+.smfret{font:700 11px var(--body,system-ui);fill:currentColor;text-anchor:middle}
+.smend{font:700 11px var(--body,system-ui);fill:currentColor}
+.smn{transition:color .08s}
+.smn.smnow{color:var(--acc)}
+.smn.smnow .smlab{fill:var(--acc)}
+.smn[role=button]{cursor:pointer}
+.smn[role=button]:focus{outline:none}
+.smn[role=button]:focus-visible .smhit{fill:rgba(122,31,75,.12)}
+.smrow{margin-bottom:12px}
+.smrow .ctl{margin-bottom:4px}
+.smglyphs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px 18px;margin:0;padding:0;list-style:none}
+.smglyphs li{padding:8px 0;border-bottom:1px solid var(--line)}
+.smglyphs b{display:block}
+.sminfo{min-height:3.2em}
+</style>
+</head>
+<body data-page="sm" data-theme="sage">
+<main>
+<nav aria-label="Guide"><a href="index.html">All tools</a><a href="learning.html">← Chapters</a><span class="here">First steps · Side lesson</span><span class="metro"></span><span style="display:flex;gap:8px"><a href="chapter-2.html">← Prev</a><a href="chapter-3.html">Next →</a></span></nav>
+<div class="chap" id="sheet-music"><span>Side lesson</span><h2>Reading sheet music</h2><p>Tab tells you where to put your fingers. Sheet music also tells you which note it is and exactly how long to hold it. Here is how to read it, the guitar way.</p></div>
+<p class="needs">Best after chapters 1 and 2: you should know the note names on the neck and how to count beats. Turn your sound on.</p>
+<p class="trytool">Practise as you go: name and find notes with the <a href="notereader.html">Note reader</a>, read and tap rhythms with the <a href="rhythm.html">Rhythm reader</a>, and play tab in time with the <a href="tab.html">Tab player</a>.</p>
+<div class="card"><h3>In this lesson</h3><ol class="toc">
+<li><span class="n">1</span><a href="#lesson-1">The staff and the guitar clef</a></li>
+<li><span class="n">2</span><a href="#lesson-2">Open strings and ledger lines</a></li>
+<li><span class="n">3</span><a href="#lesson-3">Note lengths and rests</a></li>
+<li><span class="n">4</span><a href="#lesson-4">Dots and ties</a></li>
+<li><span class="n">5</span><a href="#lesson-5">Time signatures and bar lines</a></li>
+<li><span class="n">6</span><a href="#lesson-6">Sharps, flats and naturals</a></li>
+<li><span class="n">7</span><a href="#lesson-7">Key signatures</a></li>
+<li><span class="n">8</span><a href="#lesson-8">Read a melody, with tab underneath</a></li>
+<li><span class="n">9</span><a href="#lesson-9">Repeats and road signs</a></li>
+<li><span class="n">10</span><a href="#lesson-10">Guitar markings</a></li>
+<li><span class="n">11</span><a href="#lesson-11">Checkpoint</a></li>
+</ol></div>
+
+<section id="lesson-1">
+  <div class="lhd"><span class="num">1</span><span class="badge core">Core</span></div>
+  <h2>The staff and the guitar clef</h2>
+  <p>Music is written on a <b>staff</b> of five lines. Each line and each space between them is one letter name, and the higher a note sits, the higher it sounds. Going up the staff, the letters simply run through the musical alphabet: E, F, G, A, B, C, D, E, F.</p>
+  <p>The curly sign at the start is the <b>treble clef</b>, also called the G clef: its inner curl wraps around the second line, which is G. Guitar music uses it with a small 8 underneath, which means the guitar sounds <b>one octave lower</b> than written. Many books leave the 8 off, but it is always true for guitar, so you can read every note exactly as written and play it where this site shows.</p>
+  <div class="card">
+    <div class="smbox" id="sm1"></div>
+    <div class="ctl"><button type="button" class="pbtn" id="sm1names" aria-pressed="false">Show names</button></div>
+    <p class="sminfo" id="sm1info" role="status">Tap any note to hear it and see where it is on the guitar.</p>
+  </div>
+  <div class="tip"><b>Two sentences to remember.</b> The lines from the bottom are E, G, B, D, F: "Every Good Boy Does Fine". The spaces from the bottom spell FACE.</div>
+</section>
+
+<section id="lesson-2">
+  <div class="lhd"><span class="num">2</span><span class="badge core">Core</span></div>
+  <h2>Open strings and ledger lines</h2>
+  <p>Notes too low or too high for the staff get short extra lines of their own, called <b>ledger lines</b>. The guitar's low strings live below the staff: low E hangs just under the third ledger line, A sits on the second ledger line, and D is in the space just below the staff.</p>
+  <div class="card">
+    <h3>The six open strings</h3>
+    <div class="smbox" id="sm2a"></div>
+    <p class="sminfo" id="sm2ainfo" role="status">Tap a note to hear that open string.</p>
+  </div>
+  <p>Above the staff it works the same way, counting up from F on the top line. Notes up the high e string climb onto ledger lines quickly.</p>
+  <div class="card">
+    <h3>Up the high e string</h3>
+    <div class="smbox" id="sm2b"></div>
+    <p class="sminfo" id="sm2binfo" role="status">Tap a note to hear it.</p>
+  </div>
+  <div class="tip"><b>Count from a note you know.</b> Do not try to memorise every ledger line at once. Find the nearest line you know, like the bottom E or the top F, and step up or down one letter per line or space. The <a href="notereader.html">Note reader</a> drills this until it is automatic.</div>
+</section>
+
+<section id="lesson-3">
+  <div class="lhd"><span class="num">3</span><span class="badge core">Core</span></div>
+  <h2>Note lengths and rests</h2>
+  <p>The shape of a note tells you how long to hold it. A hollow head with no stem is a <b>whole note</b>. Add a stem and it is a <b>half note</b>. Fill the head in for a <b>quarter note</b>. Each flag (or beam) halves it again: one for an <b>eighth note</b>, two for a <b>sixteenth note</b>. When several eighths or sixteenths fall in the same beat, their flags are joined into a <b>beam</b> so you can see where each beat starts.</p>
+  <div class="card"><div id="sm3"></div><p class="cap">Each row is one bar. ▶ plays it against a click; the counts under the notes are what you say out loud. The sixteenths are shown in a 2/4 bar to keep it short.</p></div>
+  <p>Every note length has a matching <b>rest</b>, a silence of the same length. The whole rest hangs down from the fourth line; the half rest sits on the middle line, like a hat.</p>
+  <div class="card"><div class="smbox" id="sm3r"></div><p class="cap">Whole, half, quarter, eighth and sixteenth rests, with how many beats each lasts in 4/4.</p></div>
+  <div class="tip"><b>Rests still need your hands.</b> On guitar a rest means stop the sound, not just stop picking. Lift your fretting fingers slightly or touch the strings with your picking hand so the note does not ring into the rest. Practise reading these with the <a href="rhythm.html">Rhythm reader</a>.</div>
+</section>
+
+<section id="lesson-4">
+  <div class="lhd"><span class="num">4</span><span class="badge core">Core</span></div>
+  <h2>Dots and ties</h2>
+  <p>A <b>dot</b> after a note makes it half as long again. A dotted half note lasts three beats (2 + 1), and a dotted quarter lasts one and a half (1 + ½), which is why it is so often followed by a single eighth note. A <b>tie</b> is a curved line joining two notes of the same pitch: play the first and keep holding it through the second, without picking again. Ties are how a note is held across a bar line.</p>
+  <div class="card">
+    <div class="smbox" id="sm4"></div>
+    <div class="ctl"><button type="button" class="pbtn" id="sm4p">▶ Play</button></div>
+    <p class="cap">Bar 1: a dotted half note and a quarter. Bar 2: dotted quarter, eighth, half. Bar 3: a half note tied to a quarter, so the D is picked once and held for three beats.</p>
+  </div>
+</section>
+
+<section id="lesson-5">
+  <div class="lhd"><span class="num">5</span><span class="badge core">Core</span></div>
+  <h2>Time signatures and bar lines</h2>
+  <p>The two numbers after the clef are the <b>time signature</b>. The top number is how many beats are in each bar, and the bottom one is which note gets one beat: 4 means a quarter note and 8 means an eighth note. <b>Bar lines</b> split the music into those bars, a double bar line marks the end of a section, and a thin line followed by a thick one marks the very end. <a href="chapter-2.html#lesson-3">Chapter 2</a> lets you hear each one.</p>
+  <div class="card">
+    <div class="ctl"><span class="grp" id="sm5b"></span></div>
+    <div class="smbox" id="sm5"></div>
+    <div class="ctl"><button type="button" class="pbtn" id="sm5p">▶ Play two bars</button></div>
+    <p id="sm5i"></p>
+  </div>
+</section>
+
+<section id="lesson-6">
+  <div class="lhd"><span class="num">6</span><span class="badge core">Core</span></div>
+  <h2>Sharps, flats and naturals</h2>
+  <p>A <b>sharp</b> (♯) in front of a note raises it one fret. A <b>flat</b> (♭) lowers it one fret. A <b>natural</b> (♮) cancels a sharp or flat and puts the note back to plain. These signs are called accidentals, and the rule that catches people out is this: <b>an accidental lasts until the end of the bar</b>, for every later note on the same line or space. The next bar line wipes it away.</p>
+  <div class="card">
+    <div class="smbox" id="sm6"></div>
+    <div class="ctl"><button type="button" class="pbtn" id="sm6p">▶ Play</button></div>
+    <p class="cap">The names under the notes are what you actually play. In bar 1 the third note has no sign, but it is still F♯ because the sharp earlier in the bar still counts. Bar 2 starts fresh, and the last note needs a natural sign to cancel the F♯ before it.</p>
+  </div>
+  <p>The same fret can have two names. C♯ and D♭ are the same note on the guitar; which name is written depends on the key the music is in.</p>
+  <div class="card"><div class="smbox" id="sm6b"></div><p class="cap">C♯ and D♭: B string, fret 2, both times.</p></div>
+</section>
+
+<section id="lesson-7">
+  <div class="lhd"><span class="num">7</span><span class="badge core">Core</span></div>
+  <h2>Key signatures</h2>
+  <p>Instead of writing a sharp in front of every F in a song in G major, the music puts one sharp on the F line right after the clef. That group of sharps or flats is the <b>key signature</b>, and it holds for the whole piece, in every octave. Sharps always appear in the same order (F, C, G, D, A, E, B) and so do flats (B, E, A, D, G, C, F).</p>
+  <div class="card">
+    <div class="ctl"><span class="grp" id="sm7b"></span></div>
+    <div class="smbox" id="sm7"></div>
+    <div class="ctl"><button type="button" class="pbtn" id="sm7p">▶ Play the scale</button></div>
+    <p id="sm7i"></p>
+  </div>
+  <div class="tip"><b>Name the key in a second.</b> With sharps, go one fret above the last sharp: last sharp C♯ means D major. With flats, the second-to-last flat is the key: B♭, E♭ means B♭ major (one flat on its own is F major). Each signature is also shared by a minor key; <a href="chapter-3.html">chapter 3</a> explains relative major and minor, and the <a href="circle-of-fifths.html">Circle of fifths</a> shows them all.</div>
+</section>
+
+<section id="lesson-8">
+  <div class="lhd"><span class="num">8</span><span class="badge core">Core</span></div>
+  <h2>Read a melody, with tab underneath</h2>
+  <p>Guitar books often print the notes with tab underneath, so you get the rhythm from the notes and the fret from the tab. Here is a well-known melody, the "Ode to Joy" from Beethoven's Ninth Symphony, all in first position on the top two strings. Play along, then hide the tab and read the notes alone.</p>
+  <div class="card">
+    <div class="ctl"><button type="button" class="pbtn" id="sm8p">▶ Play with count-in</button><span class="grp" id="sm8bpm"></span></div>
+    <div class="smbox smwide" id="sm8a"></div>
+    <div class="smbox smwide" id="sm8b"></div>
+    <div class="ctl"><button type="button" class="pbtn" id="sm8tab" aria-pressed="false">Hide the tab</button><button type="button" class="pbtn" id="sm8nm" aria-pressed="false">Show note names</button></div>
+    <p class="cap">The notes are C, D (B string, frets 1 and 3), and E, F, G (high e string, open, 1 and 3). Bars 4 and 8 use a dotted quarter and an eighth, from lesson 4.</p>
+  </div>
+  <div class="tip"><b>Read ahead.</b> While you play one note, your eyes should already be on the next. Start slowly enough that you never have to stop, and keep the beat going even if you miss a note.</div>
+</section>
+
+<section id="lesson-9">
+  <div class="lhd"><span class="num">9</span><span class="badge deep">Optional</span></div>
+  <h2>Repeats and road signs</h2>
+  <p>Music saves space by telling you to go back. <b>Repeat signs</b> are thick and thin bar lines with two dots: play to the end repeat, then go back to the start repeat (or to the beginning if there is none). Numbered brackets are <b>first and second endings</b>: the first time, play the bar under "1."; on the repeat, skip it and play "2." instead.</p>
+  <div class="card">
+    <div class="smbox" id="sm9"></div>
+    <div class="ctl"><button type="button" class="pbtn" id="sm9p">▶ Play the road map</button></div>
+    <p class="cap">The order played is A, B, C, then back to A, B, D. Watch the highlight jump.</p>
+  </div>
+  <ul class="smglyphs">
+    <li><b>D.C. al Fine</b>Go back to the very beginning and play until the word Fine (the end).</li>
+    <li><b>D.S. al Coda</b>Go back to the sign (a slanted S with two dots), play to "To Coda", then jump to the Coda (a circle with a cross).</li>
+    <li><b>Fine</b>"The end", once you have taken the D.C. or D.S.</li>
+    <li><b>p, mp, mf, f</b>Dynamics: soft, medium soft, medium loud, loud. pp and ff are very soft and very loud.</li>
+    <li><b>Hairpins</b>A widening wedge means get louder (crescendo); a narrowing one means get softer.</li>
+    <li><b>Tempo words</b>Andante is a walking pace, Moderato moderate, Allegro fast. rit. means slow down; a tempo means back to the speed before.</li>
+  </ul>
+</section>
+
+<section id="lesson-10">
+  <div class="lhd"><span class="num">10</span><span class="badge deep">Optional</span></div>
+  <h2>Guitar markings</h2>
+  <p>Guitar music adds a few signs of its own on top of the notes. You will meet these in classical and fingerstyle books especially.</p>
+  <ul class="smglyphs">
+    <li><b>1, 2, 3, 4 next to a note</b>Which fretting-hand finger to use: index, middle, ring, little. 0 means an open string.</li>
+    <li><b>p, i, m, a</b>Picking-hand fingers, from Spanish: thumb, index, middle, ring.</li>
+    <li><b>A number in a circle</b>Which string to play the note on, for example ③ for the G string.</li>
+    <li><b>Roman numerals (V, VII)</b>The position: your first finger sits at that fret. V means fifth position.</li>
+    <li><b>A curved line between different notes</b>A slur. On guitar, pick the first note and hammer on or pull off to the next. Tab often adds H or P.</li>
+    <li><b>A straight line between notes, or "sl."</b>Slide from one note to the next with the same finger.</li>
+    <li><b>Diamond noteheads</b>Natural harmonics: touch the string lightly right over the fret wire instead of pressing it down.</li>
+    <li><b>Stems up and stems down at once</b>Two parts on one staff, often a bass line (stems down, played with the thumb) under a melody (stems up).</li>
+  </ul>
+</section>
+
+<section id="lesson-11">
+  <div class="lhd"><span class="num">11</span><span class="badge check">Checkpoint</span></div>
+  <h2>Sheet music checkpoint</h2>
+  <div class="card">
+    <h3>You can read sheet music when you can</h3>
+    <ul><li>Name every note in first position, including the low strings on ledger lines. Level 2 of the <a href="notereader.html?lvl=1">Note reader</a> is the test.</li><li>Say how many beats a whole, half, quarter, eighth, dotted half and dotted quarter note last in 4/4.</li><li>Read a time signature and a key signature and say which notes are sharp or flat.</li><li>Play the melody in lesson 8 from the notes alone, with the tab hidden, at 80 bpm.</li><li class="opt">Follow repeats and first and second endings without stopping. <span class="optnote">from an optional lesson</span></li></ul>
+    <h3>A ten-minute routine</h3>
+    <ol><li>Three minutes: the <a href="notereader.html">Note reader</a>, Name it, then Find it on the neck.</li><li>Three minutes: the <a href="rhythm.html">Rhythm reader</a>, one level at a time.</li><li>Four minutes: read the lesson 8 melody with the tab hidden, then any simple melody from a song book.</li></ol>
+  </div>
+</section>
+
+<div class="pager"><a class="ghost" href="chapter-2.html">← Chapter 2</a><a href="chapter-3.html">Chapter 3: The major scale, keys and triads →</a></div>
+<footer>Fret &amp; Key · Side lesson: Reading sheet music</footer>
+</main>
+<script src="common.js?v=14"></script>
+<script src="sheetmusic.js?v=1"></script>
+<script src="metro.js?v=2"></script>
+<script src="lesson.js?v=2"></script>
+<script src="midi.js?v=3"></script>
+</body>
+</html>

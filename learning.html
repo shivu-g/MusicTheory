@@ -52,6 +52,7 @@
     <li class="stage lv-beg"><div class="stagehd"><h2>First steps</h2><p>Where everyone starts. No theory needed.</p></div><ol class="stops">
       <li><a class="stop" href="chapter-1.html" data-ch="ch1" data-skip="4" data-total="5"><span class="fretno">1</span><span class="stoptx"><b>Notes, tuning and intervals</b><span>Name any note on the neck and hear the distance between two notes.</span></span><span class="meter" aria-hidden="true"><i></i></span><span class="stopst"></span></a></li>
       <li><a class="stop" href="chapter-2.html" data-ch="ch2" data-skip="3" data-total="5"><span class="fretno">2</span><span class="stoptx"><b>Rhythm, time and feel</b><span>Count beats and bars, and play steadily with the metronome.</span></span><span class="meter" aria-hidden="true"><i></i></span><span class="stopst"></span></a></li>
+      <li><a class="stop side" href="sheetmusic.html" data-ch="sm" data-skip="4" data-total="5" data-side="1"><span class="fretno">♪</span><span class="stoptx"><b>Reading sheet music</b><span>Side lesson: read notes, rhythms and key signatures on the staff, with tab underneath.</span></span><span class="meter" aria-hidden="true"><i></i></span><span class="stopst"></span></a></li>
       <li><a class="stop" href="chapter-3.html" data-ch="ch3" data-total="5"><span class="fretno">3</span><span class="stoptx"><b>The major scale, keys and triads</b><span>Build a major scale in any key and the chords that belong to it.</span></span><span class="meter" aria-hidden="true"><i></i></span><span class="stopst"></span></a></li>
     </ol></li>
     <li class="stage lv-mid"><div class="stagehd"><h2>Around the neck</h2><p>Turn what you know into shapes you can play anywhere.</p></div><ol class="stops">
@@ -82,9 +83,9 @@
 let next=null;document.querySelectorAll('.stop').forEach(a=>{const ch=a.dataset.ch,all=+a.dataset.total,sk=(a.dataset.skip||'').split(',').filter(Boolean).map(Number),tot=all-sk.length;let n=0;for(let i=0;i<all;i++)if(!sk.includes(i)&&st[ch+'-'+i])n++;
  a.querySelector('.meter i').style.width=(tot?n/tot*100:0)+'%';const s=a.querySelector('.stopst');
  if(n>=tot&&tot){a.classList.add('done');s.textContent='Done'}else if(n){s.textContent=n+' of '+tot}
- if(!next&&!(n>=tot&&tot))next=a});
+ if(!next&&!a.dataset.side&&!(n>=tot&&tot))next=a;if(a.dataset.side&&!n&&!s.textContent)s.textContent='Side lesson'});
  if(next){next.classList.add('next');const t=next.querySelector('.stopst');if(!t.textContent)t.textContent='Start here';
-  const anyDone=[...document.querySelectorAll('.stop')].some(a=>a.classList.contains('done')||/of/.test(a.querySelector('.stopst').textContent));
+  const anyDone=[...document.querySelectorAll('.stop')].some(a=>!a.dataset.side&&(a.classList.contains('done')||/of/.test(a.querySelector('.stopst').textContent)));
   const p=document.getElementById('pathNext');if(anyDone){p.hidden=false;p.innerHTML='Pick up where you left off: <a href="'+next.getAttribute('href')+'">chapter '+next.querySelector('.fretno').textContent+', '+next.querySelector('b').textContent.toLowerCase()+'</a>.'}}
 })();
 </script>

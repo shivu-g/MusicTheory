@@ -98,12 +98,12 @@ function wrongTry(msg){R.first=false;R.wrong++;if(!R.run)R.streak=0;$('nrRes').t
 function answer(o,b){if(R.done)return;
  if(o.l===R.q.l&&o.a===R.q.a){b.classList.add('ok');[...$('nrOpts').children].forEach(x=>x.disabled=true);right()}
  else{b.classList.add('bad');b.disabled=true;wrongTry('Not '+b.textContent+'. '+hint())}}
-function hint(){const d=dn(R.q);if(d<30)return 'It is below the staff: count down the ledger lines from E on the bottom line.';if(d>38)return 'It is above the staff: count up from F on the top line.';
- return d%2===0?'It sits on a line. Lines from the bottom are E, G, B, D, F.':'It sits in a space. Spaces from the bottom are F, A, C, E.'}
+function hint(){const d=dn(R.q);if(d<30)return 'The written note is below the staff: count down the ledger lines from E on the bottom line.';if(d>38)return 'The written note is above the staff: count up from F on the top line.';
+ return d%2===0?'The written note sits on a line. Lines from the bottom are E, G, B, D, F.':'The written note sits in a space. Spaces from the bottom are F, A, C, E.'}
 function tap(s,f){if(R.done)return;const m=OPEN[s]+f;
  if(m===R.q.m){R.marks=[{s,f,c:'ok',t:nm(R.q)}];spots(m,...L[st.lv].show).forEach(o=>{if(o.s!==s)R.marks.push({s:o.s,f:o.f,c:'show',t:nm(R.q)})});marks();right()}
  else{const t=spell(m,R.q.a||1);R.marks=R.marks.filter(k=>k.c!=='no');R.marks.push({s,f,c:'no',t:nm(t)});marks();snd(m);
-  const same=(m-R.q.m)%12===0;wrongTry(same?'Right letter, wrong octave. '+(m>R.q.m?'Go lower.':'Go higher.'):'That is '+nm(t)+'. '+hint())}}
+  const same=(m-R.q.m)%12===0;wrongTry(same?'Right letter, wrong octave. '+(m>R.q.m?'Go lower.':'Go higher.'):'You tapped '+nm(t)+'. '+hint())}}
 function showMe(){if(R.done)return;R.first=false;
  if(st.mode===0){[...$('nrOpts').children].forEach(x=>{x.disabled=true;if(x.dataset.k===R.q.l+':'+R.q.a)x.classList.add('ok')})}
  else{R.marks=spots(R.q.m,...L[st.lv].show).map(o=>({s:o.s,f:o.f,c:'show',t:nm(R.q)}));marks()}
