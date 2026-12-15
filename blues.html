@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12-bar blues · Fret &amp; Key</title>
+<meta name="description" content="Play along with a 12-bar blues shuffle in any key. Learn the boogie riff from tab, see which bar you are on, and get the notes to solo with on each chord.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="home.css?v=27">
+<link rel="stylesheet" href="sage.css?v=28">
+<meta name="theme-color" content="#eef1ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+#bl .blq{display:flex;flex-direction:column;gap:10px;margin:6px 0 12px}
+#bl .blq .lab{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}
+#blKey{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#blSty{display:flex;flex-wrap:wrap;gap:6px}
+#bl .blname{font:500 1.5rem var(--display);margin:14px 0 6px}
+#blGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 10px}
+#bl .blbar{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:10px 10px 8px;border-radius:12px;transition:background .12s,color .12s}
+#bl .blbar.c0{background:var(--t-green)}#bl .blbar.c1{background:var(--t-blue)}#bl .blbar.c2{background:var(--t-peach)}
+#bl .blbar b{font:500 1.25rem var(--display);line-height:1.1}
+#bl .blbar span{font-size:.78rem;font-weight:600;opacity:.65}
+#bl .blbar i{position:absolute;top:6px;right:8px;font-style:normal;font-size:.7rem;opacity:.45}
+#bl .blbar.now{background:var(--acc);color:#fff}
+#bl .blbar.now span,#bl .blbar.now i{opacity:.9}
+#blRiffs{display:flex;flex-direction:column;gap:12px;margin:8px 0}
+#bl .blriff{padding:8px 10px 6px;border-radius:12px;border:1.5px solid transparent;transition:border-color .12s}
+#bl .blriff.now{border-color:var(--acc)}
+#bl .blrname{margin:0 0 4px;font:500 1.15rem var(--display)}
+#bl .blrname span{font:500 .82rem var(--body);opacity:.65;margin-left:4px}
+#bl .bltab{overflow-x:auto}
+#bl .blrow{display:grid;grid-template-columns:1.5em repeat(8,minmax(24px,1fr));align-items:center;position:relative}
+#bl .blrow:not(.blcount){height:22px}
+#bl .blrow:not(.blcount)::before{content:"";position:absolute;left:1.5em;right:0;top:50%;border-top:1.2px solid currentColor;opacity:.3}
+#bl .blstr{font-weight:600;font-size:.8rem;opacity:.7;padding-right:5px;text-align:right}
+#bl .blcell{position:relative;z-index:1;text-align:center;font-weight:700;font-size:.85rem;font-variant-numeric:tabular-nums;border-radius:6px}
+#bl .blcell.hit{justify-self:center;min-width:1.5em;background:var(--paper,#fff);box-shadow:0 0 0 2px var(--paper,#fff)}
+#bl .blcount{height:20px}
+#bl .blcount .blcell{font-size:.72rem;font-weight:600;opacity:.55}
+#bl .blcell.hit.now{background:var(--acc);color:#fff;box-shadow:0 0 0 2px var(--acc)}
+#bl .blcount .blcell.now{color:var(--acc);opacity:1;text-decoration:underline;text-underline-offset:3px}
+#blScale{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+#bl .blchip{padding:4px 12px;border-radius:999px;background:var(--t-lilac);font-weight:600}
+#bl .blchip.rt{background:var(--ink,#1d2b24);color:#fff}
+#bl .blchip.bn{background:var(--t-blue);font-style:italic}
+#blAim{margin:6px 0;padding-left:1.2em}
+@media (prefers-reduced-motion:reduce){#bl .blbar,#bl .blriff{transition:none}}
+</style>
+</head>
+<body data-home="1" data-tool="1" data-theme="sage">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar" id="top">
+  <div class="tb-in">
+    <a class="brand" href="index.html" aria-label="Fret &amp; Key, all tools"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12.5h26M3 19.5h26" stroke="currentColor" stroke-width="1.2" opacity=".6"/><path d="M11.5 6v20M20.5 6v20" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="3.2" fill="var(--acc)"/></svg><span class="brand-word">Fret &amp; Key</span></a>
+    <div class="metro2" role="group" aria-label="Metronome">
+      <button type="button" class="mplay" id="mPlay" aria-pressed="false" aria-label="Start the metronome">▶</button>
+      <div class="mbpm">
+        <button type="button" id="mDn" aria-label="1 bpm slower">−</button>
+        <label class="mbpmnum"><input type="number" id="mBpm" min="30" max="260" inputmode="numeric" aria-label="Tempo in beats per minute"><span class="munit" id="mUnit">bpm</span></label>
+        <button type="button" id="mUp" aria-label="1 bpm faster">+</button>
+      </div>
+      <div class="msig" id="mSig" role="group" aria-label="Time signature"><div class="msrow"><button type="button" id="mTopDn" aria-label="Fewer beats in a bar">−</button><b id="mTop" title="Beats in a bar">4</b><button type="button" id="mTopUp" aria-label="More beats in a bar">+</button></div><div class="msrow"><button type="button" id="mBotDn" aria-label="Longer note gets the beat">−</button><b id="mBot" title="The note that gets the beat">4</b><button type="button" id="mBotUp" aria-label="Shorter note gets the beat">+</button></div></div>
+      <span class="mdots" id="mDots" aria-hidden="true"></span><span class="mcount" id="mCount" aria-live="off"></span>
+      <button type="button" class="mmore" id="mMore" aria-expanded="false" aria-controls="mExtra" aria-label="More metronome settings"><span aria-hidden="true">•••</span></button>
+      <div class="mextra" id="mExtra">
+        <span class="mstep"><button type="button" id="mDn5" aria-label="5 bpm slower">−5</button><button type="button" id="mUp5" aria-label="5 bpm faster">+5</button></span>
+        <input type="range" id="mSlide" min="30" max="260" aria-label="Tempo slider">
+        <span class="mtempo" id="mTempoName"></span>
+        <label class="mlab">Clicks <select id="mSub" aria-label="Clicks per beat"></select></label>
+        <button type="button" id="mAcc" aria-pressed="true" title="Louder click on beat 1 and on each group">Accent</button>
+        <button type="button" id="mTap" title="Tap this button in time to set the tempo">Tap tempo</button>
+        <button type="button" id="mRamp" aria-pressed="false" title="Practise getting faster: the tempo goes up a little every 4 bars">Speed up: off</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<main id="main" class="toolmain">
+<p class="crumb"><a href="index.html">All tools</a></p>
+<section class="toolsec toolpage xtool">
+  <div class="toolhead"><h1 class="tooltitle">12-bar blues</h1>
+  <p class="sub">The 12-bar blues is the form behind thousands of songs, and the best place to start improvising. Press Play for a shuffle backing in any key. Play the riff along with it, or solo over it with the notes below. The metronome at the top sets the tempo.</p></div>
+<div class="card" id="bl">
+  <div class="blq">
+    <div><span class="lab">Key</span><div id="blKey" role="group" aria-label="Key"></div></div>
+  </div>
+  <h2 class="blname" id="blName"></h2>
+  <div id="blGrid" role="img"></div>
+  <div class="jgo"><button type="button" class="pbtn jgobtn" id="blGo" aria-pressed="false">▶ Play the backing</button><span class="muted" id="blStat" aria-live="polite"></span></div>
+  <div class="ctl"><button type="button" id="blSwing" aria-pressed="true">Shuffle feel</button><button type="button" id="blQc" aria-pressed="false">Quick change to IV in bar 2</button><button type="button" id="blTa" aria-pressed="true">Turnaround to V in bar 12</button></div>
+  <div class="ctl"><button type="button" id="blRiff" aria-pressed="true">Riff</button><button type="button" id="blChords" aria-pressed="true">Chords on 2 and 4</button><button type="button" id="blCnt" aria-pressed="true">Count in one bar first</button></div>
+  <h2 class="jh">The riff</h2>
+  <div id="blSty" role="group" aria-label="Riff style"></div>
+  <p class="muted" id="blStyAbout"></p>
+  <div id="blRiffs"></div>
+  <h2 class="jh">Soloing over it</h2>
+  <div id="blScale" aria-label="Notes to solo with"></div>
+  <p class="muted" id="blScaleTxt"></p>
+  <ul id="blAim"></ul>
+  <p id="blLinks"></p>
+</div>
+<div class="card tutips">
+  <h2>How the 12-bar blues works</h2>
+  <ul>
+    <li>It uses three chords, the I, IV and V of the key, all played as dominant 7 chords. In A those are A7, D7 and E7.</li>
+    <li>Four bars of I, two of IV, two of I, then V, IV, I and a last bar that turns around to V to start again. Count the bars out loud until you can feel where the changes come.</li>
+    <li>A shuffle plays each beat as a long note and a short one, like the first and last notes of a triplet. Turn Shuffle feel off to hear the straight version.</li>
+    <li>With the quick change, bar 2 goes to the IV and straight back. Many songs use it, so it is worth hearing both.</li>
+    <li>Start with the riff alone until the changes are automatic, then turn the riff off and play it yourself over the chords. After that, try soloing with a few <a href="licks.html">Guitar licks</a>.</li>
+    <li>Chapter 6 of <a href="learning.html">Learning</a> explains the blues scale and dominant 7 chords in more detail.</li>
+  </ul>
+</div>
+</section>
+<footer class="foot"><a href="index.html">All tools</a><a href="licks.html">Guitar licks</a><a href="#top">Back to top</a></footer>
+</main>
+<script src="common.js?v=14"></script>
+<script src="neck.js?v=3"></script>
+<script src="home.js?v=46"></script>
+<script src="blues.js?v=1"></script>
+<script src="midi.js?v=3"></script>
+</body>
+</html>
