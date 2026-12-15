@@ -155,3 +155,4 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - 00:36Z Dec 15: transposer gets a Strum along link that opens the song in the progression player in the new key (shown when every chord is a plain triad or 7th the player knows). home.js v42.
 - 12-15 00:41Z Scale finder: Position picker (Whole neck or 1 to N) for 5- and 7-note scales, dims the rest of the neck, Play plays the position (home.js v43; v44 shades the position and scrolls it into view on phones).
 - 12-15 00:45Z Scale finder takes &pos=N and keeps it in the link; ch 6 opens A minor pentatonic position 1 and explains the five boxes, ch 3 mentions the 7 positions (home.js v45).
+- 12-15 00:47Z Scale finder positions also for the two blues scales: pentatonic boxes plus the blue note inside each box (home.js v46).

@@ -347,7 +347,7 @@ function sfDraw(x){if(!x){$('sfTitle').textContent='';$('sfInfo').textContent=''
  const map={};x.iv.forEach((v,i)=>{const p=mod12(x.r+v);map[v]=[dl[i],v===0?'root':sSel.has(p)?'go':'perfect']});
  const ps=sfPositions(x),pi=SF.pos>=1&&SF.pos<=ps.length?SF.pos:0,pp=pi?ps[pi-1]:null,nf=pp?Math.max(15,...pp.map(d=>d.f)):15;
  if(has('sfPos')){$('sfPosRow').hidden=!ps.length;if(ps.length)btns('sfPos',['Whole neck'].concat(ps.map((_,i)=>String(i+1))),pi,i=>{SF.pos=i;sfRender()});
-  $('sfPosCap').textContent=!ps.length?'':pp?`Position ${pi} starts at fret ${pp[0].f} on the low E string, with ${x.iv.length===5?'two':'three'} notes on each string. Play it from the lowest note up.`:`Each position is one hand shape, ${x.iv.length===5?'two':'three'} notes on each string. Position 1 starts on the home note.`}
+  $('sfPosCap').textContent=!ps.length?'':pp?`Position ${pi} starts at fret ${pp[0].f} on the low E string, with ${x.iv.length===7?'three':'two'} notes on each string${x.iv.length===6?' plus the blue note':''}. Play it from the lowest note up.`:`Each position is one hand shape, ${x.iv.length===7?'three':'two'} notes on each string${x.iv.length===6?' plus the blue note':''}. Position 1 starts on the home note.`}
  let dots=scaleDots(x.r,map,null,nf);if(pp){const on=new Set(pp.map(d=>d.s+':'+d.f));dots.forEach(d=>{d.dim=!on.has(d.s+':'+d.f)})}
  const fs=pp?pp.map(d=>d.f):[],lo=pp?Math.min(...fs):0,hi=pp?Math.max(...fs):0;
  neck('sfNeck',dots,rn+' '+x.name+(pp?', position '+pi+', frets '+lo+' to '+hi:'')+' on the fretboard',pp?{frets:nf,win:[lo,hi]}:{frets:nf});
@@ -356,7 +356,14 @@ function sfDraw(x){if(!x){$('sfTitle').textContent='';$('sfInfo').textContent=''
  keys('sfPiano',pm,48,83,rn+' '+x.name);
  $('sfPlayBtn').hidden=false;$('sfPlayBtn').textContent=pp?'▶ Play position '+pi:'▶ Play scale';$('sfPlayBtn').dataset.play='m:'+(pp?pp.map(d=>LOWM[d.s]+d.f):x.iv.concat([12]).map(v=>48+x.r+v)).join(',')}
 // scale positions: one per scale note on the low E string, position 1 on the home note; 2 notes per string for 5-note scales, 3 for 7-note scales
-function sfPositions(x){const n=x.iv.length;if(n!==5&&n!==7)return[];const nps=n===5?2:3,pcs=new Set(x.iv.map(v=>mod12(x.r+v)));
+function sfPositions(x){const n=x.iv.length;
+ if(n===6){// blues scales: the pentatonic boxes plus the blue note wherever it falls inside the box
+  for(const b of x.iv.slice(1)){const p5=x.iv.filter(v=>v!==b),k=p5.join();if(k!=='0,3,5,7,10'&&k!=='0,2,4,7,9')continue;
+   return sfPositions({r:x.r,iv:p5}).map(pp=>{const fs=pp.map(d=>d.f),lo=Math.min(...fs),hi=Math.max(...fs),add=[];
+    for(let s=0;s<6;s++)for(let f=lo;f<=hi;f++)if(mod12(LOWM[s]+f-x.r)===b)add.push({s,f});
+    return pp.concat(add).sort((a,c)=>(LOWM[a.s]+a.f)-(LOWM[c.s]+c.f))})}
+  return[]}
+ if(n!==5&&n!==7)return[];const nps=n===5?2:3,pcs=new Set(x.iv.map(v=>mod12(x.r+v)));
  return x.iv.map(v=>{let m=LOWM[0]+mod12(x.r+v-LOWM[0]);const out=[];for(let s=0;s<6;s++)for(let j=0;j<nps;j++){if(s||j){m++;while(!pcs.has(mod12(m)))m++}out.push({s,m})}
   let fr=out.map(d=>d.m-LOWM[d.s]);if(Math.min(...fr)<0)fr=fr.map(f=>f+12);return out.map((d,i)=>({s:d.s,f:fr[i]}))})}
 function initScales(){if(!has('sfNotes'))return;
