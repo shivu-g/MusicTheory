@@ -38,7 +38,8 @@ function noteName(m){const sc=SCALES[st.s],x=mod12(m-st.r),i=sc.iv.indexOf(x);
 function build(){const sc=SCALES[st.s],ps=positions(st.r,sc.iv),P=ps[Math.min(st.pos,ps.length)-1],q=SEQS[st.q];
  const up=q.g(P),down=q.g(P.slice().reverse());let seq=st.dir?up.concat(q.n==='Up and down'?down.slice(1):down):up.slice();
  const bar=q.npb*4;
- if(st.dir&&seq[seq.length-1]!==P[0])seq.push(P[0]);   // finish on the low root, held
+ const home=P.find(d=>mod12(d.m-st.r)===0)||P[0];              // finish on the lowest home note in the position, held
+ if(st.dir&&seq[seq.length-1]!==home)seq.push(home);
  while(seq.length%bar)seq.push(null);
  return {P,seq,npb:q.npb,bar,ps}}
 let B=build();

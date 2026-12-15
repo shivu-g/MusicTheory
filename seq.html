@@ -25,9 +25,9 @@
 #sNeck g.now circle{stroke:var(--acc);stroke-width:6;paint-order:stroke}
 #sTab{display:flex;flex-direction:column;gap:10px;margin:8px 0 4px}
 #seq .qbar{--n:8;overflow-x:auto}
-#seq .qrow{display:grid;grid-template-columns:2em repeat(var(--n),minmax(18px,1fr));align-items:center;position:relative}
+#seq .qrow{display:grid;grid-template-columns:1.5em repeat(var(--n),minmax(17px,1fr));align-items:center;position:relative}
 #seq .qrow:not(.qcount){height:22px}
-#seq .qrow:not(.qcount)::before{content:"";position:absolute;left:2em;right:0;top:50%;border-top:1.2px solid currentColor;opacity:.32}
+#seq .qrow:not(.qcount)::before{content:"";position:absolute;left:1.5em;right:0;top:50%;border-top:1.2px solid currentColor;opacity:.32}
 #seq .qstr{font-weight:600;font-size:.8rem;opacity:.7;padding-right:5px;text-align:right}
 #seq .qcell{position:relative;z-index:1;text-align:center;font-weight:700;font-size:.85rem;font-variant-numeric:tabular-nums;border-radius:6px}
 #seq .qcell.hit{justify-self:center;min-width:1.5em;background:var(--paper,#fff);box-shadow:0 0 0 2px var(--paper,#fff)}
@@ -106,7 +106,7 @@
 <script src="common.js?v=14"></script>
 <script src="neck.js?v=3"></script>
 <script src="home.js?v=46"></script>
-<script src="seq.js?v=3"></script>
+<script src="seq.js?v=4"></script>
 <script src="midi.js?v=3"></script>
 </body>
 </html>
