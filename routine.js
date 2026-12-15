@@ -7,7 +7,7 @@ const root=$('rtn');if(!root)return;
 // [title, what to do, link, link text, minutes for 10 / 20 / 30]
 const STEPS=[
  ['Tune up','Check every string before you start, so everything you play sounds right.','tuner.html','Open the tuner',[1,1,1]],
- ['Warm up','Play frets 1, 2, 3 and 4 on each string, one finger per fret, low E to high e and back. Go slowly with the metronome and keep each note clean.',null,'',[2,3,3]],
+ ['Warm up','Play frets 1, 2, 3 and 4 on each string, one finger per fret, low E to high e and back. Go slowly with the metronome and keep each note clean.','warmup.html','Finger warm-ups',[2,3,3]],
  ['Chord changes','Switch between your slowest pair of chords for one minute, then try to beat the score.','#chg','One-minute changes',[2,3,4]],
  ['Rhythm','Read a bar, count it out loud, then tap it in time. Move up a level after three clean bars in a row.','rhythm.html','Rhythm reader',[1,2,2]],
  ['Strumming','Keep one pattern going over a progression without stopping, even if a chord goes wrong.','strum.html','Strumming patterns',[1,2,3]],

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finger warm-ups · Fret &amp; Key</title>
+<meta name="description" content="Guitar finger warm-ups: one finger per fret chromatic runs, finger orders, the spider and hammer-on and pull-off trills, as tab played in time with a metronome.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="home.css?v=27">
+<link rel="stylesheet" href="sage.css?v=28">
+<meta name="theme-color" content="#eef1ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+#wu .wugrid{display:flex;flex-direction:column;gap:10px;margin:6px 0 12px}
+#wu .wugrid .lab{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}
+#wuOrd,#wuFr,#wuDir,#wuClimb{display:flex;flex-wrap:wrap;gap:6px}
+#wu .wuname{font:500 1.5rem var(--display);margin:14px 0 2px}
+#wuNeck{overflow-x:auto;margin:8px 0}
+#wuNeck svg{min-width:560px;width:100%;height:auto}
+#wuNeck g.now circle{stroke:var(--acc);stroke-width:6;paint-order:stroke}
+#wuTab{display:flex;flex-direction:column;gap:10px;margin:8px 0 4px}
+#wu .wubar{overflow-x:auto}
+#wu .wurow{display:grid;grid-template-columns:1.5em repeat(16,minmax(19px,1fr));align-items:center;position:relative;min-width:340px}
+#wu .wurow:not(.wucount){height:22px}
+#wu .wurow:not(.wucount)::before{content:"";position:absolute;left:1.5em;right:0;top:50%;border-top:1.2px solid currentColor;opacity:.32}
+#wu .wustr{font-weight:600;font-size:.8rem;opacity:.7;padding-right:5px;text-align:right}
+#wu .wucell{position:relative;z-index:1;text-align:center;font-weight:700;font-size:.85rem;font-variant-numeric:tabular-nums;border-radius:6px;white-space:nowrap}
+#wu .wucell i{font-style:normal;font-weight:600;font-size:.68rem;opacity:.75;margin-right:1px}
+#wu .wucell.hit{justify-self:center;min-width:1.4em;background:var(--paper,#fff);box-shadow:0 0 0 2px var(--paper,#fff)}
+#wu .wucount{height:20px}
+#wu .wucount .wucell{font-size:.72rem;font-weight:600;opacity:.55}
+#wu .wucount .wucell.beat{opacity:.85}
+#wu .wucell.hit.now{background:var(--acc);color:#fff;box-shadow:0 0 0 2px var(--acc)}
+#wu .wucount .wucell.now{color:var(--acc);opacity:1;text-decoration:underline;text-underline-offset:3px}
+#wu .wulog{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+#wu .wulog p{margin:6px 0}
+</style>
+</head>
+<body data-home="1" data-tool="1" data-theme="sage">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar" id="top">
+  <div class="tb-in">
+    <a class="brand" href="index.html" aria-label="Fret &amp; Key, all tools"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12.5h26M3 19.5h26" stroke="currentColor" stroke-width="1.2" opacity=".6"/><path d="M11.5 6v20M20.5 6v20" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="3.2" fill="var(--acc)"/></svg><span class="brand-word">Fret &amp; Key</span></a>
+    <div class="metro2" role="group" aria-label="Metronome">
+      <button type="button" class="mplay" id="mPlay" aria-pressed="false" aria-label="Start the metronome">▶</button>
+      <div class="mbpm">
+        <button type="button" id="mDn" aria-label="1 bpm slower">−</button>
+        <label class="mbpmnum"><input type="number" id="mBpm" min="30" max="260" inputmode="numeric" aria-label="Tempo in beats per minute"><span class="munit" id="mUnit">bpm</span></label>
+        <button type="button" id="mUp" aria-label="1 bpm faster">+</button>
+      </div>
+      <div class="msig" id="mSig" role="group" aria-label="Time signature"><div class="msrow"><button type="button" id="mTopDn" aria-label="Fewer beats in a bar">−</button><b id="mTop" title="Beats in a bar">4</b><button type="button" id="mTopUp" aria-label="More beats in a bar">+</button></div><div class="msrow"><button type="button" id="mBotDn" aria-label="Longer note gets the beat">−</button><b id="mBot" title="The note that gets the beat">4</b><button type="button" id="mBotUp" aria-label="Shorter note gets the beat">+</button></div></div>
+      <span class="mdots" id="mDots" aria-hidden="true"></span><span class="mcount" id="mCount" aria-live="off"></span>
+      <button type="button" class="mmore" id="mMore" aria-expanded="false" aria-controls="mExtra" aria-label="More metronome settings"><span aria-hidden="true">•••</span></button>
+      <div class="mextra" id="mExtra">
+        <span class="mstep"><button type="button" id="mDn5" aria-label="5 bpm slower">−5</button><button type="button" id="mUp5" aria-label="5 bpm faster">+5</button></span>
+        <input type="range" id="mSlide" min="30" max="260" aria-label="Tempo slider">
+        <span class="mtempo" id="mTempoName"></span>
+        <label class="mlab">Clicks <select id="mSub" aria-label="Clicks per beat"></select></label>
+        <button type="button" id="mAcc" aria-pressed="true" title="Louder click on beat 1 and on each group">Accent</button>
+        <button type="button" id="mTap" title="Tap this button in time to set the tempo">Tap tempo</button>
+        <button type="button" id="mRamp" aria-pressed="false" title="Practise getting faster: the tempo goes up a little every 4 bars">Speed up: off</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<main id="main" class="toolmain">
+<p class="crumb"><a href="index.html">All tools</a></p>
+<section class="toolsec toolpage xtool">
+  <div class="toolhead"><h1 class="tooltitle">Finger warm-ups</h1>
+  <p class="sub">Five minutes of these before you play gets your fingers moving on their own and makes every chord and scale cleaner. Pick an exercise, a spot on the neck and a slow tempo, then play along.</p></div>
+<div class="card" id="wu">
+  <h2 class="jh">Exercise</h2>
+  <div class="jpres" id="wuEx" role="group" aria-label="Exercises"></div>
+  <div class="wugrid">
+    <div id="wuOrdW"><span class="lab">Finger order</span><div id="wuOrd" role="group" aria-label="Finger order"></div></div>
+    <div><span class="lab">Start at</span><div id="wuFr" role="group" aria-label="Start fret"></div></div>
+  </div>
+  <h2 class="wuname" id="wuName"></h2>
+  <p class="muted jabout" id="wuAbout"></p>
+  <p class="muted" id="wuWhere"></p>
+  <div id="wuNeck"></div>
+  <p class="muted">The numbers on the neck are fingers: 1 index, 2 middle, 3 ring, 4 little finger.</p>
+  <div class="jgo"><button type="button" class="pbtn jgobtn" id="wuGo" aria-pressed="false">▶ Play along</button><span class="muted" id="wuStat" aria-live="polite"></span></div>
+  <div class="ctl"><span id="wuDir" role="group" aria-label="Direction"></span></div>
+  <div class="ctl"><span id="wuClimb" role="group" aria-label="Stay in one place or move up"></span> <button type="button" id="wuCnt" aria-pressed="true">Count in one bar first</button></div>
+  <div id="wuTab" role="img"></div>
+  <div class="wulog">
+    <button type="button" id="wuSave">I played it cleanly at this tempo</button> <span class="muted" id="wuSaved" aria-live="polite"></span>
+    <p class="muted" id="wuLog"></p>
+  </div>
+</div>
+<div class="card tutips">
+  <h2>How to warm up well</h2>
+  <ul>
+    <li>Slow and clean beats fast and messy. Start around 50 to 60 bpm and only go faster once every note rings clearly.</li>
+    <li>Press just behind the fret, not on top of it, and keep each finger close to the strings when it lifts off.</li>
+    <li>Fret 5 is the easiest place to start because the frets are closer together. Move to fret 1 once the stretch feels fine.</li>
+    <li>Use alternate picking, down up down up, all the way through. For hammer-ons and pull-offs, pick only the first note of each group.</li>
+    <li>Turn on Speed up in the metronome settings (the ••• button) and it gets a little faster every 4 bars. Save your best clean tempo to see it climb over the weeks.</li>
+    <li>Stop if anything hurts. A warm-up should feel easy on the hands. Then move on to the <a href="practice.html">practice routine</a> or <a href="seq.html">scale sequences</a>.</li>
+  </ul>
+</div>
+</section>
+<footer class="foot"><a href="index.html">All tools</a><a href="practice.html">Practice</a><a href="#top">Back to top</a></footer>
+</main>
+<script src="common.js?v=14"></script>
+<script src="neck.js?v=3"></script>
+<script src="home.js?v=46"></script>
+<script src="warm.js?v=1"></script>
+<script src="midi.js?v=3"></script>
+</body>
+</html>
