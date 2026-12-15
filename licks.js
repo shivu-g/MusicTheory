@@ -12,7 +12,7 @@ const LICKS=[
   ns:[[0,3,7,'b2'],[4,4,5],[6,3,7],[8,3,5],[10,2,7,'~']]},
  {n:'Blue note',k:'Blues',sc:'mi',res:4,ch:'A7',a:'Hammer on up to the blue note (the ♭5) and pull straight back off it. One pick stroke sounds three notes.',
   ns:[[0,3,5],[2,3,7,'h'],[4,3,8,'h'],[6,3,7,'h'],[8,3,5,'h'],[10,2,7,'~']]},
- {n:'Double stops',k:'Blues',sc:'mi',res:4,ch:'A7',a:'Two strings at once with one finger flattened across them. Hit them hard, then move the same shape down to fret 5.',
+ {n:'Double stops',k:'Blues',sc:'mi',res:4,ch:'A7',a:'Two strings at once, fretted with one finger flat across both (or left open in E). Hit them hard, then move the same shape down to fret 5.',
   ns:[[0,4,8],[0,5,8],[4,4,8],[4,5,8],[8,4,5],[8,5,5],[12,4,5],[12,5,5,'~']]},
  {n:'Rolling triplets',k:'Rock',sc:'mi',res:3,ch:'Am',a:'Three notes over and over in triplets, then a bend to finish. Keep the picking even: down up down, down up down.',
   ns:[[0,5,5],[1,4,8],[2,4,5],[3,5,5],[4,4,8],[5,4,5],[6,5,5],[7,4,8],[8,4,5],[9,3,7,'b2'],[12,3,7,'~']]},
@@ -37,7 +37,8 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 
 // ---------- the lick in the chosen key ----------
 function build(){const L=LICKS[st.l];let o=mod12(st.r-9);const fs=L.ns.map(x=>x[2]);
- if(Math.max(...fs)+o>15&&Math.min(...fs)+o-12>=0)o-=12;
+ if(Math.min(...fs)+o-12>=0)o-=12; // the lowest place it fits, so E sits in open position
+ if(Math.max(...fs)+o>15)o-=12;
  const ns=L.ns.map(([c,s,f,fl=''])=>{const b=/b(\d)/.exec(fl);return {c,s,f:f+o,m:LOWM[s]+f+o,leg:fl.includes('h'),sl:fl.includes('s'),bend:b?+b[1]:0,vib:fl.includes('~')}});
  const bar=L.res*4,len=Math.ceil((Math.max(...ns.map(n=>n.c))+1)/bar)*bar;
  // each note lasts until the next note on its string, or the end of the lick; legato and slides start from the note before
@@ -57,7 +58,7 @@ function drawOpts(){const box=$('lkList');box.innerHTML='';let last='';
  btns('lkKey',RMAJ.map((x,i)=>LICKS[st.l].sc==='mi'?RMIN[i]:x),st.r,i=>{st.r=i;change()});
  $('lkLoop').setAttribute('aria-pressed',String(st.loop));$('lkCnt').setAttribute('aria-pressed',String(st.cnt));$('lkBack').setAttribute('aria-pressed',String(st.back));
  const L=B.L;$('lkName').textContent=L.n+' in '+keyName();$('lkAbout').textContent=L.a;
- const fs=B.ns.map(n=>n.f);$('lkWhere').textContent='Fits over '+chordIn(L.ch)+'. Frets '+Math.min(...fs)+' to '+Math.max(...fs.map((f,i)=>f+B.ns[i].bend))+', from the '+keyName()+' '+(L.sc==='mi'?'minor':'major')+' pentatonic.';
+ const fs=B.ns.map(n=>n.f);$('lkWhere').textContent='Fits over '+chordIn(L.ch)+'. '+(Math.min(...fs)?'Frets '+Math.min(...fs):'Open strings')+' to '+(Math.min(...fs)?'':'fret ')+Math.max(...fs.map((f,i)=>f+B.ns[i].bend))+', from the '+keyName()+' '+(L.sc==='mi'?'minor':'major')+' pentatonic.';
  try{history.replaceState(null,'','licks.html?l='+st.l+'&r='+st.r)}catch(e){}}
 function drawNeck(){const seen={},dots=[];B.ns.forEach(n=>{const k=n.s+':'+n.f;if(seen[k])return;seen[k]=1;const iv=mod12(n.m-st.r);dots.push({s:n.s,f:n.f,txt:IVL[iv],fam:famOf(iv)})});
  const fs=B.ns.map(n=>n.f),lo=Math.min(...fs),hi=Math.max(...fs);neck('lkNeck',dots,B.L.n+' on the neck, frets '+lo+' to '+hi,{frets:Math.max(15,hi+3),win:[lo,hi]})}
