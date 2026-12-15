@@ -31,14 +31,13 @@ function shape(s,f){const d=[{s,f,txt:'R',fam:'root'},{s:s+1,f:f+2,txt:'5',fam:'
 const midis=d=>d.map(x=>LOWM[x.s]+x.f).sort((a,b)=>a-b);
 const nm=pc=>KEYS[pc]+'5';
 function fingerText(s,f){const str=['low E','A'][s],next=['A','D'][s],third=['D','G'][s];
- const where=f===0?'Play the open '+str+' string':'Put your first finger on fret '+f+' of the '+str+' string';
- return where+', and your '+(f===0?'first':'third')+' finger on fret '+(f+2)+' of the '+next+' string'+
-  (st.n3?(f===0?', with your second finger beside it on the '+third+' string.':', with your little finger on fret '+(f+2)+' of the '+third+' string (or flatten your third finger over both).'):'.')+
-  ' Let the underside of your first finger rest on the strings above so they stay quiet.'}
+ if(f===0)return 'Play the open '+str+' string with your first finger on fret 2 of the '+next+' string'+(st.n3?' and your second finger on fret 2 of the '+third+' string.':'.');
+ return 'First finger on fret '+f+' of the '+str+' string, third finger on fret '+(f+2)+' of the '+next+' string'+
+  (st.n3?', little finger on fret '+(f+2)+' of the '+third+' string (or flatten your third finger over both).':'.')}
 function drawShapes(){const pc=st.r;
  $('pwShapeName').textContent=nm(pc)+': '+KEYS[pc]+' and '+spell(KEYS[pc],4,7);
  let h='';[0,1].forEach(s=>{const f=fretOn(s,pc),d=shape(s,f);
-  h+='<div class="pwshape"><p class="pwsh"><b>Root on the '+['low E','A'][s]+' string</b><span>'+(f===0?'open':'fret '+f)+'</span></p>'+box(d,nm(pc)+' with the root on the '+['low E','A'][s]+' string, fret '+f)+
+  h+='<div class="pwshape"><p class="pwsh"><b>Root on the '+['low E','A'][s]+' string</b></p>'+box(d,nm(pc)+' with the root on the '+['low E','A'][s]+' string, fret '+f)+
    '<p class="muted pwfing">'+fingerText(s,f)+'</p><button type="button" class="pwhear" data-s="'+s+'">▶ Hear it with drive</button></div>'});
  $('pwShapes').innerHTML=h;
  $('pwShapes').querySelectorAll('.pwhear').forEach(b=>b.onclick=()=>{unlockAudio(true);const s=+b.dataset.s,d=shape(s,fretOn(s,pc));const t=ctx().currentTime+.03;power(midis(d),t,1.4,false,1)});
