@@ -48,7 +48,7 @@ function render(spec){const items=spec.items,k=spec.key||0,ka=keyAcc(k);
  const SP={w:44,h:34,q:28,e:24,s:20};let x=10;const parts=[];let pre='';
  if(spec.clef!==false){pre+=clef(x+16,YB-G,1.02);if(spec.eight)pre+=`<text x="${x+13}" y="${YB+3.3*G}" class="sm8">8</text>`;x+=34}
  for(let i=0;i<Math.abs(k);i++){const dn=k>0?SH[i]:FL[i];pre+=k>0?sharp(x+6,yOf(dn)):flat(x+6,yOf(dn));x+=10}
- if(k)x+=4;
+ if(k)x+=8;
  if(spec.time){pre+=timeSig(spec.time,x+10);x+=26}
  x+=10;
  let bar={};const pos=[],barX=[x-8];
@@ -57,18 +57,22 @@ function render(spec){const items=spec.items,k=spec.key||0,ka=keyAcc(k);
   if(it.r){pos.push({x:x+6,it,i});x+=(SP[it.r]||28)*(it.dot?1.2:1)*(spec.tight||1);return}
   const q=parse(it.p),cur=(q.dn in bar)?bar[q.dn]:ka[q.l],show=q.a!==cur;bar[q.dn]=q.a;
   if(show)x+=11;pos.push({x:x+6,it,i,q,show});x+=(SP[it.d]||28)*(it.dot?1.25:1)*(spec.tight||1)+(it.lab&&it.lab.length>3?6:0)});
- const W=Math.max(spec.w||0,x+6),tabY=YB+(spec.tab?66:0),H=spec.tab?tabY+5*9+18:YB+(spec.labels===false?44:64);
- let s=`<svg viewBox="0 0 ${W} ${H}" class="smsvg" role="img" aria-label="${spec.label||'Music on a treble staff'}">`;
+ // beams: collect groups
+ const groups=[];let g=null;pos.forEach(p=>{if(p.q&&p.it.beam===1){g=[p];groups.push(g)}else if(g&&p.q){g.push(p);if(p.it.beam===2)g=null}});
+ const inBeam=new Map();groups.forEach(gr=>{const avg=gr.reduce((a,p)=>a+p.q.dn,0)/gr.length,up=avg<34;
+  const ys=gr.map(p=>yOf(p.q.dn)),tip=up?Math.min(...ys)-30:Math.max(...ys)+30;gr.forEach(p=>inBeam.set(p,{up,tip,gr}))});
+ let lowY=YB+14,topY=32;pos.forEach(p=>{if(!p.q)return;const y=yOf(p.q.dn),bm=inBeam.get(p),up=bm?bm.up:p.q.dn<34;
+  if(p.it.d!=='w'){if(up)topY=Math.min(topY,(bm?bm.tip:y-32)-6);else lowY=Math.max(lowY,(bm?bm.tip:y+32)+6)}lowY=Math.max(lowY,y+9);topY=Math.min(topY,y-9)});
+ if(spec.eight)lowY=Math.max(lowY,YB+36);if(spec.endings)topY=Math.min(topY,YT-26);
+ const hasLab=spec.labels!==false&&items.some(it=>it.lab),labY=lowY+12,tabY=spec.tab?(hasLab?labY+16:lowY+14):0;
+ const W=Math.max(spec.w||0,x+6),H=spec.tab?tabY+5*9+10:(hasLab?labY+6:lowY+4);
+ let s=`<svg viewBox="0 ${topY} ${W} ${H-topY}" class="smsvg" role="img" aria-label="${spec.label||'Music on a treble staff'}">`;
  for(let i=0;i<5;i++)s+=`<line x1="4" y1="${YT+i*G}" x2="${W-3}" y2="${YT+i*G}" stroke="var(--string)" stroke-width="1.1"/>`;
  s+=`<line x1="4" y1="${YT}" x2="4" y2="${YB}" stroke="var(--string)" stroke-width="1.1"/>`;
  if(spec.tab){for(let i=0;i<6;i++)s+=`<line x1="4" y1="${tabY+i*9}" x2="${W-3}" y2="${tabY+i*9}" stroke="var(--string)" stroke-width="1"/>`;
   s+=`<line x1="4" y1="${tabY}" x2="4" y2="${tabY+45}" stroke="var(--string)" stroke-width="1"/>`;
   s+=`<text x="${22}" y="${tabY+11}" class="smtab">T</text><text x="${22}" y="${tabY+25}" class="smtab">A</text><text x="${22}" y="${tabY+39}" class="smtab">B</text>`}
  s+=`<g class="smink">${pre}`;
- // beams: collect groups
- const groups=[];let g=null;pos.forEach(p=>{if(p.q&&p.it.beam===1){g=[p];groups.push(g)}else if(g&&p.q){g.push(p);if(p.it.beam===2)g=null}});
- const inBeam=new Map();groups.forEach(gr=>{const avg=gr.reduce((a,p)=>a+p.q.dn,0)/gr.length,up=avg<34;
-  const ys=gr.map(p=>yOf(p.q.dn)),tip=up?Math.min(...ys)-30:Math.max(...ys)+30;gr.forEach(p=>inBeam.set(p,{up,tip,gr}))});
  const out=[];
  pos.forEach((p,n)=>{const it=p.it,x0=p.x;
   if(it.bar){const tb=spec.tab?`<line x1="${x0}" x2="${x0}" y1="${tabY}" y2="${tabY+45}" stroke="var(--string)" stroke-width="1"/>`:'';
@@ -93,8 +97,8 @@ function render(spec){const items=spec.items,k=spec.key||0,ka=keyAcc(k);
    if(it.dot)e+=`<circle cx="${x0+11}" cy="${q.dn%2===0?y-G/2:y}" r="1.9" fill="currentColor"/>`;
    if(spec.tab){const sp=it.s!=null?{s:it.s,f:OPEN[it.s]!==undefined?q.midi-OPEN[it.s]:0}:spot(q.midi);
     if(sp){const ty=tabY+sp.s*9;e+=`<rect x="${x0-6}" y="${ty-6}" width="12" height="12" fill="var(--card,#fff)"/><text x="${x0}" y="${ty+4}" class="smfret">${sp.f}</text>`}}}
-  if(it.lab!=null&&spec.labels!==false)e+=`<text x="${x0}" y="${spec.tab?tabY-10:H-10}" class="smlab">${it.lab}</text>`;
-  e+=`<rect x="${x0-12}" y="${YT-24}" width="24" height="${(spec.tab?tabY+50:H)-YT+20}" fill="transparent" class="smhit"/></g>`;
+  if(it.lab!=null&&spec.labels!==false)e+=`<text x="${x0}" y="${labY}" class="smlab">${it.lab}</text>`;
+  e+=`<rect x="${x0-12}" y="${topY}" width="24" height="${H-topY}" fill="transparent" class="smhit"/></g>`;
   out.push(e)});
  // beams
  groups.forEach(gr=>{const b=inBeam.get(gr[0]),x1=b.up?gr[0].x+5.6:gr[0].x-5.6,x2=b.up?gr[gr.length-1].x+5.6:gr[gr.length-1].x-5.6,d=b.up?1:-1;
@@ -142,7 +146,7 @@ const N=(p,d,x)=>Object.assign({p,d},x||{}),R=(r,x)=>Object.assign({r},x||{}),B=
 
 // ---------- lesson 1: the staff ----------
 (function(){const host=$('sm1');if(!host)return;const P=['E4','F4','G4','A4','B4','C5','D5','E5','F5'];let names=false;
- const draw=()=>{host.innerHTML=render({items:P.map(p=>N(p,'w',{lab:names?pname(parse(p)):''})),eight:true,label:'The nine notes on the treble staff, bottom line to top line'});
+ const draw=()=>{host.innerHTML=render({items:P.map(p=>N(p,'w',{lab:names?pname(parse(p)):''})),eight:true,tight:.72,label:'The nine notes on the treble staff, bottom line to top line'});
   host.querySelectorAll('.smn').forEach((g,i)=>{const q=parse(P[i]);g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',pname(q)+', '+lineName(q.dn))})};
  draw();
  const info=$('sm1info'),say=i=>{const q=parse(P[i]);info.innerHTML=`<b>${pname(q)}</b>, on the ${lineName(q.dn)}. On guitar: ${where(q.midi).slice(0,2).join(', or ')}.`;try{unlockAudio(true);tone(q.midi,0,1)}catch(e){}
@@ -154,7 +158,7 @@ const N=(p,d,x)=>Object.assign({p,d},x||{}),R=(r,x)=>Object.assign({r},x||{}),B=
 
 // ---------- lesson 2: open strings and ledger lines ----------
 (function(){const tap=(id,P,labs,infoId)=>{const host=$(id);if(!host)return;
-  host.innerHTML=render({items:P.map((p,i)=>N(p,'w',{lab:labs[i]})),label:'Notes with their guitar places'});
+  host.innerHTML=render({items:P.map((p,i)=>N(p,'w',{lab:labs[i]})),tight:.8,label:'Notes with their guitar places'});
   host.querySelectorAll('.smn').forEach((g,i)=>{const q=parse(P[i]);g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',pname(q)+', '+labs[i])});
   const say=i=>{const q=parse(P[i]);$(infoId).innerHTML=`<b>${pname(q)}</b>, ${lineName(q.dn)==='below the staff'||lineName(q.dn)==='above the staff'?lineName(q.dn)+(Math.abs(q.dn<30?(30-q.dn):(q.dn-38))>1?' on ledger lines':''):'on the '+lineName(q.dn)}. Play it on the ${where(q.midi)[0]}.`;try{unlockAudio(true);tone(q.midi,0,1.2)}catch(e){}
    host.querySelectorAll('.smn').forEach((g,j)=>g.classList.toggle('smnow',j===i))};
@@ -188,11 +192,9 @@ const N=(p,d,x)=>Object.assign({p,d},x||{}),R=(r,x)=>Object.assign({r},x||{}),B=
   ['C','C',[N('G4','q',{lab:'1'}),N('A4','q',{lab:'2'}),N('B4','q',{lab:'3'}),N('C5','q',{lab:'4'})],4,96,'This C is short for common time. It means exactly the same as 4/4.'],
   ['Cut time','cut',[N('G4','h',{lab:'1'}),N('D5','h',{lab:'2'})],2,72,'The C with a line through it is cut time, the same as 2/2: two half-note beats in a bar. You count it in 2, so it feels quicker than 4/4.']];
  let cur=0;const draw=()=>{btns('sm5b',T.map(t=>t[0]),cur,i=>{cur=i;stopAll();draw()});const t=T[cur];
-  mount('sm5',{items:t[2].concat([B('end')]),time:t[1],label:'One bar in '+t[0]});$('sm5i').innerHTML=`<b>${t[0]}.</b> ${t[5]}`};
+  mount('sm5',{items:t[2].concat([B()],t[2],[B('end')]),time:t[1],label:'Two bars in '+t[0]});$('sm5i').innerHTML=`<b>${t[0]}.</b> ${t[5]}`};
  draw();
  playBtn('sm5p','sm5',()=>T[cur][2].concat(T[cur][2]),()=>{const t=T[cur];return {bpm:t[0]==='6/8'?t[4]*3:t[0]==='Cut time'?t[4]*2:t[4],beatsPerBar:t[0]==='6/8'?6:t[0]==='Cut time'?4:t[3]}});
- // replay both bars by drawing two bars so the highlight follows
- const old=$('sm5p').onclick;$('sm5p').onclick=()=>{const t=T[cur];mount('sm5',{items:t[2].concat([B()],t[2],[B('end')]),time:t[1],label:'Two bars in '+t[0]});old()};
 })();
 
 // ---------- lesson 6: accidentals ----------
@@ -209,23 +211,25 @@ const N=(p,d,x)=>Object.assign({p,d},x||{}),R=(r,x)=>Object.assign({r},x||{}),B=
   mount('sm7',{items:sc.slice(0,4).concat([B()],sc.slice(4),[B('end')]),key:k,time:'4/4',label:n+' major scale with its key signature'});
   const ka=keyAcc(k),list=[];const ord=k>0?'FCGDAEB':'BEADGCF';for(let i=0;i<Math.abs(k);i++)list.push(ord[i]+(k>0?'♯':'♭'));
   $('sm7i').innerHTML=k===0?`<b>C major</b> has no sharps or flats, and neither does its relative minor, <b>A minor</b>.`:
-   `<b>${n} major</b>: ${list.length===1?'one '+(k>0?'sharp':'flat'):list.length+' '+(k>0?'sharps':'flats')}, ${list.join(', ')}. Every one of those notes is played ${k>0?'sharp':'flat'} in every octave, all the way through the piece, unless a natural sign cancels it. The same key signature also stands for <b>${mi}</b>.`};
+   `<b>${n} major</b>: ${list.length===1?'one '+(k>0?'sharp':'flat'):['','','two','three'][list.length]+' '+(k>0?'sharps':'flats')}, ${list.join(', ')}. ${list.length===1?'That note is':'Each of those notes is'} played ${k>0?'sharp':'flat'} in every octave, all the way through the piece, unless a natural sign cancels it. The same key signature also stands for <b>${mi}</b>.`};
  draw();playBtn('sm7p','sm7',()=>{const [n,k,t]=K[cur];return scale(t,k)},{bpm:100})})();
 
 // ---------- lesson 8: a melody with tab ----------
 (function(){if(!$('sm8a'))return;
- const r1=[N('E5','q'),N('E5','q'),N('F5','q'),N('G5','q'),B(),N('G5','q'),N('F5','q'),N('E5','q'),N('D5','q'),B(),N('C5','q'),N('C5','q'),N('D5','q'),N('E5','q'),B(),N('E5','q',{dot:1}),N('D5','e'),N('D5','h'),B()];
- const r2=[N('E5','q'),N('E5','q'),N('F5','q'),N('G5','q'),B(),N('G5','q'),N('F5','q'),N('E5','q'),N('D5','q'),B(),N('C5','q'),N('C5','q'),N('D5','q'),N('E5','q'),B(),N('D5','q',{dot:1}),N('C5','e'),N('C5','h'),B('end')];
+ const ROWS=[[N('E5','q'),N('E5','q'),N('F5','q'),N('G5','q'),B(),N('G5','q'),N('F5','q'),N('E5','q'),N('D5','q'),B()],
+  [N('C5','q'),N('C5','q'),N('D5','q'),N('E5','q'),B(),N('E5','q',{dot:1}),N('D5','e'),N('D5','h'),B()],
+  [N('E5','q'),N('E5','q'),N('F5','q'),N('G5','q'),B(),N('G5','q'),N('F5','q'),N('E5','q'),N('D5','q'),B()],
+  [N('C5','q'),N('C5','q'),N('D5','q'),N('E5','q'),B(),N('D5','q',{dot:1}),N('C5','e'),N('C5','h'),B('end')]],IDS=['sm8a','sm8b','sm8c','sm8d'];
  let tab=true,names=false,bpm=80;
  const lab=it=>it.map(x=>x.p?Object.assign({},x,{lab:names?pname(parse(x.p)):undefined}):x);
- const draw=()=>{mount('sm8a',{items:lab(r1),time:'4/4',tab,eight:true,label:'Melody, bars 1 to 4'+(tab?', with tab':''),tight:.92});mount('sm8b',{items:lab(r2),clef:true,tab,label:'Melody, bars 5 to 8'+(tab?', with tab':''),tight:.92})};
+ const draw=()=>ROWS.forEach((it,r)=>mount(IDS[r],{items:lab(it),time:r===0?'4/4':null,tab,eight:r===0,w:336,label:'Melody, bars '+(r*2+1)+' and '+(r*2+2)+(tab?', with tab':'')}));
  draw();
  $('sm8tab').onclick=function(){tab=!tab;this.setAttribute('aria-pressed',String(!tab));this.textContent=tab?'Hide the tab':'Show the tab';stopAll();draw()};
  $('sm8nm').onclick=function(){names=!names;this.setAttribute('aria-pressed',String(names));this.textContent=names?'Hide note names':'Show note names';stopAll();draw()};
  const setB=i=>{bpm=[60,80,100][i];btns('sm8bpm',['60 bpm','80 bpm','100 bpm'],i,setB)};setB(1);
  const b=$('sm8p'),L0=b.textContent;
  b.onclick=()=>{if(b.dataset.on){stopAll();b.textContent=L0;delete b.dataset.on;return}b.dataset.on='1';b.dataset.lab=L0;b.textContent='■ Stop';
-  const s=seqOf(r1,$('sm8a')).concat(seqOf(r2,$('sm8b')));playSeq(s,{bpm,countIn:4},()=>{b.textContent=L0;delete b.dataset.on})};
+  const s=[].concat(...ROWS.map((it,r)=>seqOf(it,$(IDS[r]))));playSeq(s,{bpm,countIn:4},()=>{b.textContent=L0;delete b.dataset.on})};
 })();
 // ---------- lesson 9: repeats and endings ----------
 (function(){if(!$('sm9'))return;
