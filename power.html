@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power chords · Fret &amp; Key</title>
+<meta name="description" content="Learn power chords with the root on the low E or A string, see every place to play them, and practise palm-muted rock riffs in any key along with the metronome.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="home.css?v=27">
+<link rel="stylesheet" href="sage.css?v=29">
+<meta name="theme-color" content="#eef1ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+#pw .lab{display:block;font-weight:600;font-size:.9rem;margin:10px 0 4px}
+#pwRoot,#pwKey{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#pwRiffPick{display:flex;flex-wrap:wrap;gap:6px}
+#pw .pwname{font:500 1.5rem var(--display);margin:14px 0 6px}
+#pwShapes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}
+#pw .pwshape{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:14px;background:#f7f9f6;border:1px solid var(--line)}
+#pw .pwshape svg{max-width:180px;width:100%;align-self:center}
+#pw .pwsh{margin:0;display:flex;justify-content:space-between;gap:6px;align-items:baseline;flex-wrap:wrap}
+#pw .pwsh span{font-size:.82rem;font-weight:600;opacity:.65}
+#pw .pwfing{font-size:.86rem;margin:0}
+#pw .pwhear{align-self:flex-start}
+#pw .pwneck{overflow-x:auto;margin:8px 0}
+#pw .pwneck svg{min-width:620px}
+#pwChords{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#pw .pwchip{display:inline-flex;flex-direction:column;padding:6px 12px;border-radius:12px;background:var(--t-green);font-size:.82rem;font-weight:600}
+#pw .pwchip b{font:500 1.15rem var(--display)}
+#pw .pwchip i{font-style:normal;opacity:.65;font-weight:500}
+#pwBars{display:flex;flex-direction:column;gap:12px;margin:8px 0}
+#pw .pwbar{padding:8px 10px 6px;border-radius:12px;border:1.5px solid transparent;transition:border-color .12s}
+#pw .pwbar.now{border-color:var(--acc)}
+#pw .pwbname{margin:0 0 4px;font:500 1.15rem var(--display)}
+#pw .pwbname span{font:500 .82rem var(--body);opacity:.65;margin-left:4px}
+#pw .pwtab{overflow-x:auto}
+#pw .pwrow{display:grid;grid-template-columns:1.5em repeat(16,minmax(19px,1fr));align-items:center;position:relative;min-width:330px}
+#pw .pwrow:not(.pwcount):not(.pwpm){height:21px}
+#pw .pwrow:not(.pwcount):not(.pwpm)::before{content:"";position:absolute;left:1.5em;right:0;top:50%;border-top:1.2px solid currentColor;opacity:.3}
+#pw .pwstr{font-weight:600;font-size:.8rem;opacity:.7;padding-right:5px;text-align:right}
+#pw .pwcell{position:relative;z-index:1;text-align:center;font-weight:700;font-size:.82rem;font-variant-numeric:tabular-nums;border-radius:6px}
+#pw .pwcell.hit{justify-self:center;min-width:1.4em;background:var(--paper,#fff);box-shadow:0 0 0 2px var(--paper,#fff);opacity:.75}
+#pw .pwcell.hit.acc{opacity:1;color:var(--acc)}
+#pw .pwcell.hit.now{background:var(--acc);color:#fff;box-shadow:0 0 0 2px var(--acc);opacity:1}
+#pw .pwpm{height:18px}
+#pw .pwpm .pwcell{font-size:.66rem;font-weight:700;text-align:left;color:var(--muted);height:18px;line-height:18px;white-space:nowrap;overflow:visible}
+#pw .pwpm .pwcell.on{border-bottom:1.5px dashed var(--muted);border-radius:0}
+#pw .pwcount{height:20px}
+#pw .pwcount .pwcell{font-size:.7rem;font-weight:600;opacity:.6}
+#pw .pwcount .pwcell.sm{opacity:.35;font-weight:500}
+#pw .pwcount .pwcell.now{color:var(--acc);opacity:1;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:420px){#pwShapes{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){#pw .pwbar{transition:none}}
+</style>
+</head>
+<body data-home="1" data-tool="1" data-theme="sage">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar" id="top">
+  <div class="tb-in">
+    <a class="brand" href="index.html" aria-label="Fret &amp; Key, all tools"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12.5h26M3 19.5h26" stroke="currentColor" stroke-width="1.2" opacity=".6"/><path d="M11.5 6v20M20.5 6v20" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="3.2" fill="var(--acc)"/></svg><span class="brand-word">Fret &amp; Key</span></a>
+    <div class="metro2" role="group" aria-label="Metronome">
+      <button type="button" class="mplay" id="mPlay" aria-pressed="false" aria-label="Start the metronome">▶</button>
+      <div class="mbpm">
+        <button type="button" id="mDn" aria-label="1 bpm slower">−</button>
+        <label class="mbpmnum"><input type="number" id="mBpm" min="30" max="260" inputmode="numeric" aria-label="Tempo in beats per minute"><span class="munit" id="mUnit">bpm</span></label>
+        <button type="button" id="mUp" aria-label="1 bpm faster">+</button>
+      </div>
+      <div class="msig" id="mSig" role="group" aria-label="Time signature"><div class="msrow"><button type="button" id="mTopDn" aria-label="Fewer beats in a bar">−</button><b id="mTop" title="Beats in a bar">4</b><button type="button" id="mTopUp" aria-label="More beats in a bar">+</button></div><div class="msrow"><button type="button" id="mBotDn" aria-label="Longer note gets the beat">−</button><b id="mBot" title="The note that gets the beat">4</b><button type="button" id="mBotUp" aria-label="Shorter note gets the beat">+</button></div></div>
+      <span class="mdots" id="mDots" aria-hidden="true"></span><span class="mcount" id="mCount" aria-live="off"></span>
+      <button type="button" class="mmore" id="mMore" aria-expanded="false" aria-controls="mExtra" aria-label="More metronome settings"><span aria-hidden="true">•••</span></button>
+      <div class="mextra" id="mExtra">
+        <span class="mstep"><button type="button" id="mDn5" aria-label="5 bpm slower">−5</button><button type="button" id="mUp5" aria-label="5 bpm faster">+5</button></span>
+        <input type="range" id="mSlide" min="30" max="260" aria-label="Tempo slider">
+        <span class="mtempo" id="mTempoName"></span>
+        <label class="mlab">Clicks <select id="mSub" aria-label="Clicks per beat"></select></label>
+        <button type="button" id="mAcc" aria-pressed="true" title="Louder click on beat 1 and on each group">Accent</button>
+        <button type="button" id="mTap" title="Tap this button in time to set the tempo">Tap tempo</button>
+        <button type="button" id="mRamp" aria-pressed="false" title="Practise getting faster: the tempo goes up a little every 4 bars">Speed up: off</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<main id="main" class="toolmain">
+<p class="crumb"><a href="index.html">All tools</a></p>
+<section class="toolsec toolpage xtool">
+  <div class="toolhead"><h1 class="tooltitle">Power chords</h1>
+  <p class="sub">A power chord is just a root and its 5th, two fingers and two or three strings. With no 3rd it is neither major nor minor, so it fits almost any rock song and sounds clean with drive. Learn the two shapes, then play the riffs along with the metronome.</p></div>
+<div class="card" id="pw">
+  <h2 class="jh">The two shapes</h2>
+  <span class="lab">Root note</span><div id="pwRoot" role="group" aria-label="Root note"></div>
+  <div class="ctl"><button type="button" id="pwN3" aria-pressed="false">Add the octave (three strings)</button></div>
+  <h3 class="pwname" id="pwShapeName"></h3>
+  <div id="pwShapes"></div>
+  <p class="muted">Both shapes are the same two fingers, just moved across one string. On the neck below, every dark dot is a root you could start from.</p>
+  <div class="pwneck" id="pwNeck"></div>
+  <h2 class="jh">Riffs to practise</h2>
+  <span class="lab">Riff</span><div id="pwRiffPick" role="group" aria-label="Riff"></div>
+  <p class="muted" id="pwRiffAbout"></p>
+  <span class="lab">Key</span><div id="pwKey" role="group" aria-label="Key"></div>
+  <div id="pwChords" aria-label="Chords in this riff"></div>
+  <div class="jgo"><button type="button" class="pbtn jgobtn" id="pwGo" aria-pressed="false">▶ Play along</button><span class="muted" id="pwStat" aria-live="polite"></span></div>
+  <div class="ctl"><button type="button" id="pwCnt" aria-pressed="true">Count in one bar first</button><button type="button" id="pwLoop" aria-pressed="true">Keep looping</button></div>
+  <p class="muted">PM over the tab means palm mute. Numbers in colour ring out; grey numbers are muted chugs.</p>
+  <div id="pwBars" role="img"></div>
+</div>
+<div class="card tutips">
+  <h2>Getting power chords to sound good</h2>
+  <ul>
+    <li>Only the strings in the shape should sound. Let the underside of your first finger touch the higher strings so a stray strum stays quiet.</li>
+    <li>To palm mute, rest the side of your picking hand on the strings right where they leave the bridge. Too far forward and the notes die; too far back and nothing is muted. Move it until you get a short, thick chug.</li>
+    <li>Use downstrokes for eighths. Go up and down only for the sixteenths in the Gallop.</li>
+    <li>The name tells you the root: G5 is G and D, nothing else. Find the root on the low E or A string with <a href="fretboard.html">Fretboard notes</a>.</li>
+    <li>In <a href="tunings.html?t=dropd">drop D</a> tuning a power chord with its root on the low string is one finger across three strings.</li>
+    <li>Chapter 4 of <a href="learning.html">Learning</a> shows where power chords come from in the E and A barre shapes.</li>
+  </ul>
+</div>
+</section>
+<footer class="foot"><a href="index.html">All tools</a><a href="strum.html">Strumming patterns</a><a href="#top">Back to top</a></footer>
+</main>
+<script src="common.js?v=14"></script>
+<script src="neck.js?v=3"></script>
+<script src="home.js?v=46"></script>
+<script src="power.js?v=1"></script>
+<script src="midi.js?v=3"></script>
+</body>
+</html>

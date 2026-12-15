@@ -43,7 +43,7 @@ const T=[
 ['Natural minor','The minor scale from the 6th note of a major scale: 1 2 ♭3 4 5 ♭6 ♭7.',[['Scale finder','scale-finder.html'],C(3)]],
 ['Octave','The same note name, twice or half the pitch. Fret 12 is an octave above the open string.',[['Interval shapes','intervals.html?iv=12'],C(1)]],
 ['Open chord','A chord near the nut that lets some strings ring open, like E, A, D, G and C.',[['Chord finder','chord-finder.html'],['Chord quiz','chordquiz.html']]],
-['Power chord','Just the root and 5th (often with the octave), written like E5. Neither major nor minor.',[['Chord finder','chord-finder.html?chord=E5']]],
+['Power chord','Just the root and 5th (often with the octave), written like E5. Neither major nor minor.',[['Power chords','power.html'],['Chord finder','chord-finder.html?chord=E5']]],
 ['Progression','A series of chords in order, such as I–IV–V or I–V–vi–IV.',[['Progression player','jam.html'],C(5)]],
 ['Pull-off','Sounding a lower note by flicking a fretting finger off the string. Written p in tab.',[['Tab player','tab.html']]],
 ['Relative minor','The minor key that shares a key signature with a major key. A minor is the relative minor of C major.',[['Circle of fifths','circle-of-fifths.html'],C(3)]],
