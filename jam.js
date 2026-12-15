@@ -102,7 +102,7 @@ function drawTones(){const el=$('jTones');if(!el||typeof neck!=='function')retur
  neck('jTones',dots,c.name+' chord tones over '+sc.name,{frets:12,win:st.tv?[5,12]:null});
  const out=tn.filter(t=>!scPc.has((c.pc+t.iv)%12));
  $('jTonesCap').innerHTML='<b>'+c.name+'</b>'+(J.on?'':' (first chord)')+': '+tn.map(t=>t.nm+' ('+t.lab+')').join(', ')+'. Scale: '+sc.name+'.'+
-  (out.length?' '+out.map(t=>t.nm).join(' and ')+(out.length>1?' are':' is')+' not in the scale, so '+(out.length>1?'they are':'it is')+' the colour notes of this chord: try them as it plays.':'')}
+  (out.length?' '+out.map(t=>t.nm).join(' and ')+(out.length>1?' are not in the scale. They are the colour notes of this chord, so try them while it plays.':' is not in the scale. It is the colour note of this chord, so try it while it plays.'):'')}
 function drawSolo(){const el=$('jSolo');if(!el)return;const k=st.k,MP=[0,2,4,7,9],mP=[0,3,5,7,10];
  if(st.q==='min'){const n=RMIN[k];el.innerHTML='To solo over it, try '+sfLink(mP,k,n+' minor pentatonic')+', or the full '+sfLink([0,2,3,5,7,8,10],k,n+' natural minor')+' scale once that feels easy.';return}
  const n=RMAJ[k],rel=RMIN[(k+9)%12],name=st.p>=0?PRESETS.maj[st.p][0]:'';
