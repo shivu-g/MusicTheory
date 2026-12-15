@@ -20,8 +20,8 @@ if(q.has('quiz')){st.mode='quiz';const l=+q.get('lvl');if([0,1,2,3].includes(l))
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
  const u=st.mode==='quiz'?`?quiz=1&lvl=${st.lvl}`:`?iv=${st.k}&root=${st.root}&str=${st.str}`;try{history.replaceState(null,'',location.pathname+u)}catch(e){}};
 const m12=x=>((x%12)+12)%12;
-// root fret: low enough to be comfortable, high enough that the shapes never fall below the nut
-const rootFret=(pc,s)=>{let f=m12(pc-LOWM[s]);if(f<4)f+=12;return f};
+// root fret: the lowest fretted spot; an open-string root moves up to fret 12 so shapes can sit around it
+const rootFret=(pc,s)=>{let f=m12(pc-LOWM[s]);if(f<1)f+=12;return f};
 function spots(s,rf,k,lo,hi,maxT){const out=[],m=LOWM[s]+rf+k;for(let t=s;t<=Math.min(5,maxT);t++){const f=m-LOWM[t];if(f>=Math.max(0,lo)&&f<=hi&&!(t===s&&f===rf))out.push({t,f,m})}return out}
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
 function shape(s,rf,p){const dt=p.t-s,df=p.f-rf,str=['Same string','One string up','Two strings up','Three strings up','Four strings up'][dt];
@@ -40,7 +40,7 @@ function see(){const s=st.str,rf=rootFret(st.root,s),r=ROOTS[st.root],rm=LOWM[s]
   cap=`Every interval above ${r} on the ${STR[s]} string, within one hand position. Tap a dot to hear it. A few intervals show in two places, and both are right.`;
   g('ivPlays').hidden=true;drawNeck(dots,`Guitar neck: root ${r} on the ${STR[s]} string at fret ${rf}, with every interval above it`,lo)}
  else{const k=st.k,ps=spots(s,rf,k,rf-5,rf+5,5),nm=nameOf(k);ps.forEach(p=>{dots.push({s:p.t,f:p.f,txt:IV[k][0],fam:IV[k][3]});if(crossesB(s,p.t))crossed=true});
-  cap=`${r} up to ${nm} is a ${IV[k][1]}, ${plural(k,'half step')}. `+(ps.length?'Shapes: '+ps.map(p=>shape(s,rf,p).toLowerCase()).join('; ').replace(/^./,c=>c.toUpperCase())+'.':'');
+  cap=`${r} up to ${nm} is a ${IV[k][1]}, ${plural(k,'half step')}. `+(ps.length?'Shapes: '+ps.map(p=>shape(s,rf,p).toLowerCase()).join('; ')+'.':'');
   PL.a=`m:${rm},${rm+k}`;PL.t=`c:${rm},${rm+k}`;g('ivPlays').hidden=false;g('ivApart').hidden=false;g('ivTog').hidden=false;g('ivNew').hidden=true;
   drawNeck(dots,`Guitar neck: root ${r} on the ${STR[s]} string at fret ${rf}, and every ${IV[k][1]} above it within reach`,rf-5)}
  g('ivCap').textContent=cap+(crossed?' '+BNOTE:'')}
