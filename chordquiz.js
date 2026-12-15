@@ -47,12 +47,15 @@ function boxSvg(fr,b,opt){opt=opt||{};const {x0,dx,y0,dy,rows}=BX,w=x0*2+dx*5,h=
  return s+'</svg>'}
 
 // ---------- checking a built shape by its notes ----------
+const DEG={0:'root',2:'2nd',3:'minor 3rd',4:'3rd',5:'4th',6:'flat 5th',7:'5th',10:'7th',11:'major 7th'};
+function nn(pc,r){const fl=/♭/.test(r)||r==='F';return (fl?['C','D♭','D','E♭','E','F','G♭','G','A♭','A','B♭','B']:['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'])[pc]}
 function judge(fr,ch){const [,r,q]=ch,rp=PC[r],want=QI[q].map(x=>mod12(rp+x)),ms=midis(fr);
  if(ms.length<3)return {ok:false,why:'Play at least three strings.'};
  const pcs=[...new Set(ms.map(mod12))],extra=pcs.filter(p=>!want.includes(p));
- if(extra.length)return {ok:false,why:'There is a note that is not in '+ch[0]+'. Check each string.'};
+ if(extra.length){const bad=fr.map((f,k)=>f<0?null:{k,p:mod12(OPEN[k]+f)}).filter(o=>o&&extra.includes(o.p)).map(o=>SN[o.k]);
+  return {ok:false,why:(extra.length>1?'Some notes are':'There is a note')+' not in '+ch[0]+': '+extra.map(p=>nn(p,r)).join(', ')+' on the '+bad.join(' and ')+' string'+(bad.length>1?'s':'')+'. '+ch[0]+' uses '+want.map(p=>nn(p,r)).join(', ')+'.'}}
  const need=want.filter((p,i)=>!(QI[q][i]===7&&q!==''&&q!=='m'&&q!=='sus2'&&q!=='sus4')),miss=need.filter(p=>!pcs.includes(p));
- if(miss.length)return {ok:false,why:'Close, but one of the chord\'s notes is missing.'};
+ if(miss.length)return {ok:false,why:'Close, but '+(miss.length>1?'these notes are':'this note is')+' missing: '+miss.map(p=>nn(p,r)+' (the '+DEG[mod12(p-rp)]+')').join(' and ')+'.'};
  if(mod12(Math.min(...ms))!==rp)return {ok:false,why:'Right notes, but the lowest string you play should be the root, '+r+'. Mute the strings below it.'};
  return {ok:true}}
 
