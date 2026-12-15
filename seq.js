@@ -37,9 +37,8 @@ function noteName(m){const sc=SCALES[st.s],x=mod12(m-st.r),i=sc.iv.indexOf(x);
 // the whole loop: notes up (and down), then the low root held, padded with rests to full 4/4 bars
 function build(){const sc=SCALES[st.s],ps=positions(st.r,sc.iv),P=ps[Math.min(st.pos,ps.length)-1],q=SEQS[st.q];
  const up=q.g(P),down=q.g(P.slice().reverse());let seq=st.dir?up.concat(q.n==='Up and down'?down.slice(1):down):up.slice();
- if(st.dir&&q.n==='Up and down')seq.pop();
- const end=st.dir?P[0]:null;const bar=q.npb*4;
- if(end){seq.push(end)}
+ const bar=q.npb*4;
+ if(st.dir&&seq[seq.length-1]!==P[0])seq.push(P[0]);   // finish on the low root, held
  while(seq.length%bar)seq.push(null);
  return {P,seq,npb:q.npb,bar,ps}}
 let B=build();
@@ -62,12 +61,12 @@ function drawNeck(){const fs=B.P.map(d=>d.f),lo=Math.min(...fs),hi=Math.max(...f
  const dots=B.P.map(d=>{const iv=mod12(d.m-st.r);return {s:d.s,f:d.f,txt:st.lab?noteName(d.m):IVL[iv],fam:famOf(iv)}});
  neck('sNeck',dots,rootName()+' '+SCALES[st.s].n+', position '+st.pos+', frets '+lo+' to '+hi,{frets:nf,win:[lo,hi]})}
 function drawTab(){const t=$('sTab');let h='';const nb=B.seq.length/B.bar;
- for(let b=0;b<nb;b++){h+='<div class="sbar" style="--n:'+B.bar+'">';
-  for(let s=5;s>=0;s--){h+='<div class="srow"><span class="sstr">'+SNM[s]+'</span>';
-   for(let k=0;k<B.bar;k++){const i=b*B.bar+k,d=B.seq[i];h+='<span class="scell'+(k%B.npb===0?' beat':'')+(d&&d.s===s?' hit':'')+'" data-k="'+i+'">'+(d&&d.s===s?d.f:'')+'</span>'}h+='</div>'}
-  h+='<div class="srow scount"><span class="sstr">'+(b+1)+'</span>';
+ for(let b=0;b<nb;b++){h+='<div class="qbar" style="--n:'+B.bar+'">';
+  for(let s=5;s>=0;s--){h+='<div class="qrow"><span class="qstr">'+SNM[s]+'</span>';
+   for(let k=0;k<B.bar;k++){const i=b*B.bar+k,d=B.seq[i];h+='<span class="qcell'+(k%B.npb===0?' beat':'')+(d&&d.s===s?' hit':'')+'" data-k="'+i+'">'+(d&&d.s===s?d.f:'')+'</span>'}h+='</div>'}
+  h+='<div class="qrow qcount"><span class="qstr">'+(b+1)+'</span>';
   for(let k=0;k<B.bar;k++){const i=b*B.bar+k,beat=Math.floor(k/B.npb)+1,sub=k%B.npb;
-   const lab=sub===0?String(beat):B.npb===2?'&':B.npb===3?['','&','a'][sub]:['','e','&','a'][sub];h+='<span class="scell" data-k="'+i+'">'+lab+'</span>'}
+   const lab=sub===0?String(beat):B.npb===2?'&':B.npb===3?['','&','a'][sub]:['','e','&','a'][sub];h+='<span class="qcell" data-k="'+i+'">'+lab+'</span>'}
   h+='</div></div>'}
  t.innerHTML=h;
  t.setAttribute('aria-label','Tab for the sequence, '+nb+' bars. The notes in order: '+B.seq.filter(Boolean).map(d=>noteName(d.m)).join(' '))}
@@ -79,8 +78,8 @@ $('sHear').onclick=()=>{halt();unlockAudio(true);const ms=B.P.map(d=>d.m);play('
 // ---------- playing ----------
 const J={on:false,ph:'wait',n:0,watch:0,started:false};
 const later=(t,f)=>setTimeout(()=>{if(J.on)f()},Math.max(0,(t-ac.currentTime)*1000));
-function light(i,t){later(t,()=>{document.querySelectorAll('#sTab .scell.now').forEach(el=>el.classList.remove('now'));
- document.querySelectorAll('#sTab .scell[data-k="'+i+'"]').forEach(el=>el.classList.add('now'));
+function light(i,t){later(t,()=>{document.querySelectorAll('#sTab .qcell.now').forEach(el=>el.classList.remove('now'));
+ document.querySelectorAll('#sTab .qcell[data-k="'+i+'"]').forEach(el=>el.classList.add('now'));
  document.querySelectorAll('#sNeck g.now').forEach(el=>el.classList.remove('now'));const d=B.seq[i];
  if(d){const g=document.querySelector('#sNeck g[data-play="m:'+d.m+'"]');if(g)g.classList.add('now')}})}
 function tick(t,i,pb,td,lv){if(!J.on||lv<0)return;
@@ -99,7 +98,7 @@ function go(){if(J.on){halt();return}
 function halt(fromMetro){const was=J.on;J.on=false;clearInterval(J.watch);H.offTick(tick);if(was&&J.started&&!fromMetro)H.stop();try{stopSound()}catch(e){}
  $('sGo').textContent='▶ Play along';$('sGo').setAttribute('aria-pressed','false');root.classList.remove('playing');
  $('sStat').textContent='Tempo comes from the metronome at the top. Start slow, around 60 bpm.';
- document.querySelectorAll('#sTab .scell.now,#sNeck g.now').forEach(el=>el.classList.remove('now'))}
+ document.querySelectorAll('#sTab .qcell.now,#sNeck g.now').forEach(el=>el.classList.remove('now'))}
 $('sGo').onclick=go;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&J.on)halt()});
 drawAll();halt();
