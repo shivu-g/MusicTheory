@@ -17,7 +17,7 @@ const R={right:0,tries:0,streak:0,q:null,t0:0,times:[],lock:false,marks:[]};
 const lab=pc=>NAT.includes(pc)?SH[pc]:SH[pc]+'/'+FL[pc];
 
 function cells(){const [a,b]=RANGES[st.rng],out=[];st.str.forEach((on,s)=>{if(!on)return;for(let f=a;f<=b;f++){const pc=(OPEN[s]+f)%12;if(!st.nat||NAT.includes(pc))out.push({s,f,pc})}});return out}
-function draw(){const [a,b]=RANGES[st.rng],n=b-a+1,open=a===0,fw=open?Math.max(44,600/n):Math.max(48,600/n),x0=open?40:16,sh=34,y0=22,W=x0+(open?n-1:n)*fw+14,Hh=y0+5*sh+30;
+function draw(){const [a,b]=RANGES[st.rng],n=b-a+1,open=a===0,fw=open?Math.max(44,600/n):Math.max(48,600/n),x0=open?62:40,sh=34,y0=22,W=x0+(open?n-1:n)*fw+14,Hh=y0+5*sh+30;
  const X=f=>open?(f===0?x0-22:x0+(f-.5)*fw):x0+(f-a+.5)*fw,Y=s=>y0+s*sh;
  let g=`<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Guitar neck, frets ${a} to ${b}">`;
  const first=open?x0:x0;g+=`<rect x="${first}" y="${y0-8}" width="${W-first-14}" height="${5*sh+16}" rx="4" fill="var(--t-peach)"/>`;
@@ -25,10 +25,10 @@ function draw(){const [a,b]=RANGES[st.rng],n=b-a+1,open=a===0,fw=open?Math.max(4
  if(open)g+=`<rect x="${x0-4}" y="${y0-8}" width="5" height="${5*sh+16}" fill="var(--ink)"/>`;
  [3,5,7,9].forEach(f=>{if(f>=a&&f<=b&&(f>0))g+=`<circle cx="${X(f)}" cy="${y0+2.5*sh}" r="5" fill="var(--muted)" opacity=".3"/>`});
  if(12>=a&&12<=b)[1.5,3.5].forEach(k=>g+=`<circle cx="${X(12)}" cy="${y0+k*sh}" r="5" fill="var(--muted)" opacity=".3"/>`);
- OPEN.forEach((m,s)=>g+=`<line x1="${open?x0-30:x0}" y1="${Y(s)}" x2="${W-14}" y2="${Y(s)}" stroke="var(--ink)" stroke-width="${1+s*.35}" opacity="${st.str[s]?.85:.25}"/>`);
+ OPEN.forEach((m,s)=>g+=`<line x1="${open?x0-34:x0}" y1="${Y(s)}" x2="${W-14}" y2="${Y(s)}" stroke="var(--ink)" stroke-width="${1+s*.35}" opacity="${st.str[s]?.85:.25}"/><text x="10" y="${Y(s)+4}" class="fbsn${st.str[s]?'':' off'}">${['e','B','G','D','A','E'][s]}</text>`);
  for(let f=a;f<=b;f++)g+=`<text x="${X(f)}" y="${Hh-4}" text-anchor="middle" class="fbnum">${f}</text>`;
  // tap targets
- for(let s=0;s<6;s++)for(let f=a;f<=b;f++){const on=st.str[s];g+=`<rect class="fbcell${on?'':' off'}" data-s="${s}" data-f="${f}" x="${X(f)-(f===0&&open?18:fw/2)}" y="${Y(s)-sh/2}" width="${f===0&&open?36:fw}" height="${sh}" fill="transparent"/>`}
+ for(let s=0;s<6;s++)for(let f=a;f<=b;f++){const on=st.str[s];g+=`<rect class="fbcell${on?'':' off'}" data-s="${s}" data-f="${f}"${on?` role="button" aria-label="${SNAME[s]} string, fret ${f}"`:''} x="${X(f)-(f===0&&open?18:fw/2)}" y="${Y(s)-sh/2}" width="${f===0&&open?36:fw}" height="${sh}" fill="transparent"/>`}
  g+='<g id="fbMarks"></g></svg>';$('fbNeck').innerHTML=g;R.X=X;R.Y=Y;marks()}
 function marks(){const el=document.getElementById('fbMarks');if(!el)return;el.innerHTML=R.marks.map(k=>`<g class="fbm ${k.c}"><circle cx="${R.X(k.f)}" cy="${R.Y(k.s)}" r="13"/><text x="${R.X(k.f)}" y="${R.Y(k.s)+4.5}" text-anchor="middle">${k.t||''}</text></g>`).join('')}
 

@@ -311,3 +311,4 @@ body[data-theme="sage"] .fbans button{min-height:46px;font-size:1rem}
 .fbscore{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:.92rem}.fbscore b{color:var(--ink);font-variant-numeric:tabular-nums}
 .fbopts{margin-top:14px}.fbopts .ctl{margin-bottom:10px}
 body[data-theme="sage"] .fbsmall{font-size:.85rem;min-height:34px}
+.fbsn{font:600 13px var(--body);fill:var(--ink)}.fbsn.off{opacity:.3}
