@@ -52,6 +52,7 @@ function newQ(){clearTimeout(R.timer);const lv=LV[st.lvl];let q;
 function drawQ(reveal){const q=R.q,qq=Q[q.q];
  const dots=q.sh.strs.map((s,j)=>{const t=INV[q.sh.inv][2][j];return reveal?{s,f:q.sh.fr[j],txt:qq.lab[t],fam:famOf(qq.iv[t])}:{s,f:q.sh.fr[j],txt:'',fam:'perfect'}});
  neck('trNeck',dots,reveal?slashName(q.r,q.q,q.sh.inv)+' triad':'A triad to name',{frets:15});
+ const w=g('trNeck').parentElement,mid=(Math.min(...q.sh.fr)+Math.max(...q.sh.fr))/2,x=(60+(mid-.5)*792/15)/880;requestAnimationFrame(()=>{w.scrollLeft=Math.max(0,x*w.scrollWidth-w.clientWidth/2)});
  g('trCap').textContent=reveal?'':`Three strings: ${SETS[q.set][3]}. Tap a dot to hear one note, or play the chord again.`}
 function answers(opts,ok,onRight){const el=g('trAns');el.hidden=false;
  el.innerHTML=opts.map((o,i)=>`<button type="button" class="etb" data-i="${i}">${esc(o)}</button>`).join('');
