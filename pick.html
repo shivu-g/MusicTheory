@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fingerpicking patterns · Fret &amp; Key</title>
+<meta name="description" content="Learn guitar fingerpicking patterns: Travis picking, arpeggios and more, shown as tab with the picking fingers, played in time over chord progressions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="home.css?v=27">
+<link rel="stylesheet" href="sage.css?v=28">
+<meta name="theme-color" content="#eef1ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+#pick .pnow{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 2px}
+#pick .pchord{font:500 2rem var(--display);line-height:1}
+#pick .pshape{margin:0;font-size:.95rem}
+#pick .pchips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 10px}
+#pick .pchip{padding:4px 12px;border-radius:999px;background:var(--t-lilac,#ece6f3);font-weight:600;transition:background .15s}
+#pick .pchip.now{background:var(--acc);color:#fff}
+#pick .ptab{--n:8;display:flex;flex-direction:column;gap:0;margin:6px 0 4px;overflow-x:auto;padding-bottom:4px}
+#pick .prow{display:grid;grid-template-columns:3.6em repeat(var(--n),minmax(26px,1fr));align-items:center;position:relative}
+#pick .prow:not(.pfing):not(.pcount){height:26px}
+#pick .prow:not(.pfing):not(.pcount)::before{content:"";position:absolute;left:3.6em;right:0;top:50%;border-top:1.3px solid currentColor;opacity:.35}
+#pick .pstr{font-weight:600;font-size:.85rem;opacity:.75;padding-right:6px;text-align:right}
+#pick .pcell{position:relative;z-index:1;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;border-radius:8px}
+#pick .pcell.hit{justify-self:center;min-width:1.6em;background:var(--paper,#fff);box-shadow:0 0 0 2px var(--paper,#fff)}
+#pick .pcell.beat{}
+#pick .pfing .pcell{font:italic 500 1.05rem var(--display);color:var(--acc)}
+#pick .pfing,#pick .pcount{height:24px;margin-top:2px}
+#pick .pcount .pcell{font-size:.8rem;font-weight:600;opacity:.6}
+#pick .pcell.now{background:var(--acc);color:#fff;opacity:1}
+#pick .pfing .pcell.now,#pick .pcount .pcell.now{background:none;color:var(--acc);opacity:1;text-decoration:underline;text-underline-offset:3px}
+#pick .pkey{display:flex;gap:14px;flex-wrap:wrap;font-size:.9rem;margin:6px 0 0}
+#pick .pkey i{font:italic 500 1.05rem var(--display);color:var(--acc);margin-right:3px}
+#pProg{display:flex;gap:6px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){#pick .pchip{transition:none}}
+</style>
+</head>
+<body data-home="1" data-tool="1" data-theme="sage">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar" id="top">
+  <div class="tb-in">
+    <a class="brand" href="index.html" aria-label="Fret &amp; Key, all tools"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12.5h26M3 19.5h26" stroke="currentColor" stroke-width="1.2" opacity=".6"/><path d="M11.5 6v20M20.5 6v20" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="3.2" fill="var(--acc)"/></svg><span class="brand-word">Fret &amp; Key</span></a>
+    <div class="metro2" role="group" aria-label="Metronome">
+      <button type="button" class="mplay" id="mPlay" aria-pressed="false" aria-label="Start the metronome">▶</button>
+      <div class="mbpm">
+        <button type="button" id="mDn" aria-label="1 bpm slower">−</button>
+        <label class="mbpmnum"><input type="number" id="mBpm" min="30" max="260" inputmode="numeric" aria-label="Tempo in beats per minute"><span class="munit" id="mUnit">bpm</span></label>
+        <button type="button" id="mUp" aria-label="1 bpm faster">+</button>
+      </div>
+      <div class="msig" id="mSig" role="group" aria-label="Time signature"><div class="msrow"><button type="button" id="mTopDn" aria-label="Fewer beats in a bar">−</button><b id="mTop" title="Beats in a bar">4</b><button type="button" id="mTopUp" aria-label="More beats in a bar">+</button></div><div class="msrow"><button type="button" id="mBotDn" aria-label="Longer note gets the beat">−</button><b id="mBot" title="The note that gets the beat">4</b><button type="button" id="mBotUp" aria-label="Shorter note gets the beat">+</button></div></div>
+      <span class="mdots" id="mDots" aria-hidden="true"></span><span class="mcount" id="mCount" aria-live="off"></span>
+      <button type="button" class="mmore" id="mMore" aria-expanded="false" aria-controls="mExtra" aria-label="More metronome settings"><span aria-hidden="true">•••</span></button>
+      <div class="mextra" id="mExtra">
+        <span class="mstep"><button type="button" id="mDn5" aria-label="5 bpm slower">−5</button><button type="button" id="mUp5" aria-label="5 bpm faster">+5</button></span>
+        <input type="range" id="mSlide" min="30" max="260" aria-label="Tempo slider">
+        <span class="mtempo" id="mTempoName"></span>
+        <label class="mlab">Clicks <select id="mSub" aria-label="Clicks per beat"></select></label>
+        <button type="button" id="mAcc" aria-pressed="true" title="Louder click on beat 1 and on each group">Accent</button>
+        <button type="button" id="mTap" title="Tap this button in time to set the tempo">Tap tempo</button>
+        <button type="button" id="mRamp" aria-pressed="false" title="Practise getting faster: the tempo goes up a little every 4 bars">Speed up: off</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="toolmain">
+<p class="crumb"><a href="index.html">All tools</a></p>
+<section class="toolsec toolpage xtool">
+  <div class="toolhead"><h1 class="tooltitle">Fingerpicking patterns</h1>
+  <p class="sub">Pick a pattern and a chord progression, press Play, and follow the tab as each note lights up. The letters under the tab say which finger of the picking hand plays each note. The metronome at the top sets the tempo.</p></div>
+<div class="card" id="pick">
+  <h2 class="jh">Pattern</h2>
+  <div class="jpres" id="pPat" role="group" aria-label="Fingerpicking patterns"></div>
+  <h2 class="jt" id="pName"></h2>
+  <p class="muted jabout" id="pAbout"></p>
+  <div class="pnow"><span class="pchord" id="pChordNow" aria-live="off"></span><p class="muted pshape" id="pShape"></p></div>
+  <div class="ptab" id="pTab" role="img"></div>
+  <p class="pkey"><span><i>p</i>thumb</span><span><i>i</i>index, G string</span><span><i>m</i>middle, B string</span><span><i>a</i>ring, high e</span></p>
+  <p class="muted" id="pMeter"></p>
+  <div class="jgo"><button type="button" class="pbtn jgobtn" id="pGo" aria-pressed="false">▶ Play</button><span class="muted" id="pStat" aria-live="polite"></span></div>
+  <h2 class="jh">Chords</h2>
+  <div id="pProg" role="group" aria-label="Chord progressions"></div>
+  <div class="pchips" id="pChips" aria-hidden="true"></div>
+  <div class="ctl"><button type="button" id="pTwo">One bar per chord</button><button type="button" id="pCnt" aria-pressed="true">Count in one bar first</button><button type="button" id="pFing" aria-pressed="true">Show fingers</button></div>
+</div>
+<div class="card tutips">
+  <h2>How to practise fingerpicking</h2>
+  <ul>
+    <li>Give each finger its own string and keep it there: thumb on the bass strings, index on the G, middle on the B, ring on the high e. Then your hand never has to look for a string.</li>
+    <li>Start with the thumb alone. Play just the bass notes in time until it feels automatic, then add the fingers one at a time.</li>
+    <li>Let the notes ring into each other. Keep your fretting fingers down for the whole bar.</li>
+    <li>Start around 60 bpm with Thumb and pinch or Arpeggio up. Go faster only when a pattern sounds even, every note the same loudness.</li>
+    <li>Travis picking is hard at first because the thumb and fingers do different jobs. Slow it right down, and say "thumb" on every beat if it helps.</li>
+    <li>Any pattern works with any chord: once one feels easy, use it with the chords of a song from the <a href="songsheet.html">Song sheet</a> or the <a href="jam.html">Progression player</a>.</li>
+  </ul>
+</div>
+</section>
+<footer class="foot"><a href="index.html">All tools</a><a href="strum.html">Strumming patterns</a><a href="#top">Back to top</a></footer>
+</main>
+<script src="common.js?v=14"></script>
+<script src="neck.js?v=3"></script>
+<script src="home.js?v=46"></script>
+<script src="pick.js?v=1"></script>
+<script src="midi.js?v=3"></script>
+</body>
+</html>
