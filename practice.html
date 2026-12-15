@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=12">
 <link rel="stylesheet" href="home.css?v=27">
-<link rel="stylesheet" href="sage.css?v=19">
+<link rel="stylesheet" href="sage.css?v=20">
 <meta name="theme-color" content="#eef1ec">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -52,6 +52,20 @@
    <p>Tap a string to hear the note it should sound. Turn on Keep ringing to hear it again every few seconds while you turn the peg. To tune with your microphone instead, open the <a href="tuner.html">Tuner</a>.</p>
    <div class="tunerow"><button type="button" class="tpeg" data-m="40" aria-pressed="false" aria-label="Low E string, E2"><b>E</b><span>E2</span></button><button type="button" class="tpeg" data-m="45" aria-pressed="false" aria-label="A string, A2"><b>A</b><span>A2</span></button><button type="button" class="tpeg" data-m="50" aria-pressed="false" aria-label="D string, D3"><b>D</b><span>D3</span></button><button type="button" class="tpeg" data-m="55" aria-pressed="false" aria-label="G string, G3"><b>G</b><span>G3</span></button><button type="button" class="tpeg" data-m="59" aria-pressed="false" aria-label="B string, B3"><b>B</b><span>B3</span></button><button type="button" class="tpeg" data-m="64" aria-pressed="false" aria-label="High e string, E4"><b>e</b><span>E4</span></button></div>
    <button type="button" class="tunekeep" aria-pressed="false">Keep ringing</button>
+  </div>
+  <div class="chg" id="chg" role="group" aria-labelledby="chgH">
+   <h2 id="chgH">One-minute changes</h2>
+   <p>Pick two chords and switch between them for one minute, strumming once each time you land. Count every change, and try to beat your best score tomorrow. A minute a day on your slowest pair is the quickest way to smooth chord changes.</p>
+   <div class="chgpick"><div class="grp"><span class="lab">First chord</span><span class="grp" id="cA"></span></div><div class="grp"><span class="lab">Second chord</span><span class="grp" id="cB"></span></div></div>
+   <div class="chgshapes" id="cShapes"></div>
+   <p class="chgbest" id="cBestNow"></p>
+   <div class="chgclock"><div class="chgtime" id="cTime" role="timer" aria-live="off">1:00</div><div class="chgnum"><b id="cCount">0</b> <span id="cCountWord">changes</span></div></div>
+   <div class="chgbar" aria-hidden="true"><i></i></div>
+   <div class="jgo"><button type="button" class="pbtn jgobtn" id="cGo" aria-pressed="false">▶ Start the minute</button><button type="button" class="chgtap" id="cTap" aria-label="Count one change">+1</button><button type="button" id="cHear">Hear both chords</button></div>
+   <p class="muted" id="cStat" aria-live="polite">Tapping +1 (or the space bar) is optional. You can just count in your head and type the total at the end.</p>
+   <div class="chgafter" id="cAfter" hidden><label for="cNum">Changes in one minute</label><div class="chgstep"><button type="button" id="cMinus" aria-label="One fewer">−</button><input id="cNum" type="number" inputmode="numeric" min="0" max="400" value="0"><button type="button" id="cPlus" aria-label="One more">+</button></div><button type="button" class="pbtn jgobtn" id="cSave">Save score</button></div>
+   <div class="chglist" id="cListBox" hidden><h3>Your pairs</h3><p class="muted">Most recent first. The bars are your last seven scores. Tap a pair to practise it again.</p><div id="cList"></div></div>
+   <div class="chgstart"><span class="lab">Good first pairs</span><span class="grp" id="cStart"></span></div>
   </div>
   <div class="pr-pick" role="group" aria-label="Choose a drill">
    <div class="pr-stage lv-beg"><h2>First steps</h2><div class="pr-chips">
@@ -107,6 +121,7 @@ document.querySelector('.pr-pick').addEventListener('click',e=>{const b=e.target
  document.addEventListener('visibilitychange',()=>{if(document.hidden){keep.setAttribute('aria-pressed','false');loop()}});
 })();
 </script>
+<script src="changes.js?v=1"></script>
 <script src="midi.js?v=3"></script>
 </body>
 </html>

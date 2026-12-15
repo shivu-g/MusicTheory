@@ -342,3 +342,45 @@ body[data-theme="sage"] button.scell{padding:6px 0 8px;min-height:0;border-radiu
 .smeter{margin:2px 0 4px;font-size:.9rem}.smeter:empty{display:none}
 .strum .ctl button+button{margin-left:8px}
 @media (prefers-reduced-motion:reduce){.scell{transition:none}.scell.now{transform:none}}
+/* one-minute chord changes (practice page) */
+.chg{margin:18px 0;padding:18px 18px 20px;background:#fff;border-radius:22px}
+.chg h2{font:400 1.5rem/1.1 var(--display);color:var(--ink);margin:0 0 6px}
+.chg>p{color:var(--muted);max-width:62ch}
+.chg h3{font:400 1.2rem/1.2 var(--display);margin:0 0 4px}
+.chgpick{display:grid;gap:10px;margin:12px 0}
+.chgpick>.grp{align-items:flex-start;flex-direction:column;gap:6px}
+.chgpick .lab,.chgstart .lab{font:600 .9rem var(--body);color:var(--muted)}
+.chgpick .grp .grp{flex-direction:row}
+.chgpick .grp button{min-width:46px}
+.chgshapes{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0}
+.chgshape{display:flex;flex-direction:column;align-items:center;gap:2px}
+.chgshape>b{font:400 1.35rem var(--display)}
+.chgshape svg{width:120px;height:auto}
+.chgshape .frs{font-size:.82rem;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+.chgbest{font-weight:600;color:var(--ink)!important;margin:6px 0 10px}
+.chgclock{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.chgtime{font:400 3.6rem/1 var(--display);font-variant-numeric:tabular-nums;color:var(--ink)}
+.chg.run .chgtime{color:var(--acc)}
+.chgnum{color:var(--muted)}.chgnum b{font:400 2rem var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.chgbar{height:6px;border-radius:3px;background:var(--t-green);overflow:hidden;margin:10px 0 12px}
+.chgbar i{display:block;height:100%;width:calc(var(--left,1) * 100%);background:var(--acc);transition:width .1s linear}
+body[data-theme="sage"] .chgtap{min-height:48px;min-width:72px;font:600 1.15rem var(--body);background:var(--t-peach);border-color:transparent;color:var(--ink)}
+.chgtap:disabled{opacity:.45}
+.chgtap.pop{animation:chgpop .18s ease-out}
+@keyframes chgpop{from{transform:scale(1.12)}to{transform:none}}
+.chgafter{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:4px 0 12px;padding:12px;border-radius:14px;background:var(--t-blue)}
+.chgafter[hidden]{display:none}
+.chgafter label{font-weight:600}
+.chgstep{display:flex;align-items:center;gap:6px}
+.chgstep button{min-width:44px;min-height:44px;font-size:1.2rem}
+.chgstep input{width:4.5em;min-height:44px;text-align:center;font:400 1.4rem var(--display);border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.chglist{margin:14px 0 6px}
+.chglist[hidden]{display:none}
+#cList{display:grid;gap:6px;margin-top:8px}
+body[data-theme="sage"] .chgrow{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;text-align:left;padding:10px 12px;border-radius:12px;background:#f7f9f6;border:1px solid var(--line);color:var(--ink)}
+.chgrow span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
+.chgspark{display:flex;align-items:flex-end;gap:3px;height:24px;width:64px}
+.chgspark i{flex:1;background:var(--t-green);border-radius:2px 2px 0 0;min-height:3px}
+.chgspark i:last-child{background:var(--acc)}
+.chgstart{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+@media (prefers-reduced-motion:reduce){.chgtap.pop{animation:none}.chgbar i{transition:none}}
