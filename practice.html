@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=12">
 <link rel="stylesheet" href="home.css?v=27">
-<link rel="stylesheet" href="sage.css?v=28">
+<link rel="stylesheet" href="sage.css?v=29">
 <meta name="theme-color" content="#eef1ec">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -78,6 +78,12 @@
    <div class="chglist" id="cListBox" hidden><h3>Your pairs</h3><p class="muted">Most recent first. The bars are your last seven scores. Tap a pair to practise it again.</p><div id="cList"></div></div>
    <div class="chgstart"><span class="lab">Good first pairs</span><span class="grp" id="cStart"></span></div>
   </div>
+  <div class="chg prog" id="prog" role="group" aria-labelledby="progH">
+   <h2 id="progH">Your progress</h2>
+   <p>Your best scores from the quizzes, games and warm-ups, all in one place. They are kept in this browser on this device.</p>
+   <p class="muted" id="progNone">Nothing here yet. Play a round of <a href="fretboard.html">Fretboard notes</a>, the <a href="chordquiz.html">Chord quiz</a> or the <a href="warmup.html">Finger warm-ups</a>, and your best scores show up here.</p>
+   <div id="progList" class="proglist" hidden></div>
+  </div>
   <div class="pr-pick" id="prPick" role="group" aria-label="Choose a drill">
    <div class="pr-stage lv-beg"><h2>First steps</h2><div class="pr-chips">
     <button type="button" class="pr-chip" data-d="dNote" data-fn="noteDrill"><b>Name the note</b><span>Find any note on the two bass strings.</span><em>From chapter 1</em></button>
@@ -134,6 +140,7 @@ document.querySelector('.pr-pick').addEventListener('click',e=>{const b=e.target
 </script>
 <script src="changes.js?v=1"></script>
 <script src="routine.js?v=5"></script>
+<script src="progress.js?v=1"></script>
 <script src="midi.js?v=3"></script>
 </body>
 </html>

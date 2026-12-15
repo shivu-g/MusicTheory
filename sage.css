@@ -442,3 +442,9 @@ body[data-theme="sage"] #eqAns{grid-template-columns:repeat(auto-fit,minmax(118p
 body[data-theme="sage"] .etb.ok{background:var(--go);border-color:var(--go);color:#fff}
 body[data-theme="sage"] .etb:disabled:not(.ok):not(.bad){opacity:.55}
 body[data-theme="sage"] .etb.ok:disabled,body[data-theme="sage"] .etb.bad:disabled{opacity:1}
+/* practice page: Your progress */
+.proglist{display:grid;gap:8px;margin-top:10px}
+body[data-theme="sage"] .chgrow.progrow{grid-template-columns:minmax(0,1fr) auto;text-decoration:none}
+.progrow b{font-weight:600}
+.progrow span:last-child{text-align:right;max-width:58vw}
+.chgrow.progrow:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
