@@ -228,3 +228,42 @@ body[data-theme="sage"] .crow{grid-template-columns:1fr;gap:4px;padding:12px 0}
 body[data-theme="sage"] .crow.lhead{display:none}
 body[data-theme="sage"] .crow .ex{color:var(--acc)}
 }
+/* ---- Tuner (tuner.html) ---- */
+body[data-theme="sage"] .tuner{display:grid;gap:18px;grid-template-columns:1fr}
+@media (min-width:760px){body[data-theme="sage"] .tuner{grid-template-columns:1.2fr 1fr;align-items:start}}
+.tudial{text-align:center;padding:4px 0 6px}
+.tuarc{width:100%;max-width:360px;display:block;margin:0 auto}
+.tutrack{fill:none;stroke:var(--line);stroke-width:10;stroke-linecap:round}
+.tuzone{fill:none;stroke:#3f9a6b;stroke-width:10;stroke-linecap:round;opacity:.35;transition:opacity .2s}
+.tuner.good .tuzone{opacity:1}
+.tuticks line{stroke:var(--muted);stroke-width:1.2;opacity:.55}.tuticks line.maj{stroke-width:2;opacity:.9}
+.tulab{font:500 15px var(--display);fill:var(--muted)}
+.tuneedle{transform-origin:100px 110px;transform:rotate(calc(var(--c,0) * 45deg));transition:transform .12s linear}
+.tuneedle line{stroke:var(--ink);stroke-width:3;stroke-linecap:round;opacity:.25}
+.tuneedle circle{fill:var(--ink);opacity:.25}
+.tuner.live .tuneedle line,.tuner.live .tuneedle circle{opacity:1}
+.tuner.live .tuneedle line{stroke:var(--acc)}.tuner.live .tuneedle circle{fill:var(--acc)}
+.tuner.good .tuneedle line{stroke:#2f7d55}.tuner.good .tuneedle circle{fill:#2f7d55}
+.turead{margin-top:2px;font-family:var(--display);line-height:1;color:var(--muted)}
+.tuner.live .turead{color:var(--ink)}.tuner.good .turead{color:#2f7d55}
+.tunote{font-size:4.2rem;font-weight:400}
+.turead sub{font-size:1.3rem;vertical-align:baseline;margin-left:2px;opacity:.6}
+.tucents{margin:6px 0 0;min-height:1.4em;color:var(--muted);font-variant-numeric:tabular-nums}
+.tucents #tuHz{opacity:.75;margin-left:8px}
+.tuhint{margin:4px 0 12px;min-height:1.5em;font-weight:600}
+.tuner.good .tuhint{color:#2f7d55}
+body[data-theme="sage"] .tustart{min-width:150px;min-height:48px;font-size:1.05rem;background:var(--acc);border-color:var(--acc);color:#fff}
+body[data-theme="sage"] .tustart[aria-pressed="true"]{background:#fff;color:var(--ink);border-color:var(--line)}
+.tuopts .ctl{margin:0 0 12px}
+.tuopts select{max-width:100%;min-height:40px;font:inherit;padding:4px 8px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.tuner.chrom .tugtr{display:none}
+.tustrings{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:4px 0 10px}
+body[data-theme="sage"] .tustr{display:flex;flex-direction:column;align-items:center;gap:0;padding:8px 2px;min-height:58px;border-radius:14px;background:var(--t-green);border-color:transparent}
+.tustr b{font:400 1.45rem/1.1 var(--display)}.tustr small{font-size:.7rem;font-weight:500;color:var(--muted)}
+body[data-theme="sage"] .tustr.near{box-shadow:0 0 0 2px var(--acc) inset;background:#fff}
+body[data-theme="sage"] .tustr[aria-pressed="true"]{background:var(--acc);color:#fff}
+body[data-theme="sage"] .tustr[aria-pressed="true"] small{color:rgba(255,255,255,.8)}
+body[data-theme="sage"] .tuauto{font-size:.85rem;min-height:34px;padding:4px 12px}
+body[data-theme="sage"] .tuauto[aria-pressed="true"]{background:#fff;color:var(--muted);border-color:var(--line);font-weight:500}
+.tutips{margin-top:14px}.tutips h2{font-size:1.35rem;margin:0 0 6px}.tutips ul{margin:0;padding-left:1.2em}.tutips li{margin:4px 0}
+@media (prefers-reduced-motion:reduce){.tuneedle{transition:none}}
