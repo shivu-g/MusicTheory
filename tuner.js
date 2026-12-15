@@ -14,7 +14,10 @@ const TUNINGS=[
  {id:'dadgad',name:'DADGAD',m:[38,45,50,55,57,62]},
  {id:'openg',name:'Open G',m:[38,43,50,55,59,62]},
  {id:'opend',name:'Open D',m:[38,45,50,54,57,62]},
- {id:'dropc',name:'Drop C',m:[36,43,48,53,57,62]}
+ {id:'dropc',name:'Drop C',m:[36,43,48,53,57,62]},
+ {id:'ddropd',name:'Double drop D',m:[38,45,50,55,59,62]},
+ {id:'opene',name:'Open E',m:[40,47,52,56,59,64]},
+ {id:'openc',name:'Open C',m:[36,43,48,55,60,64]}
 ];
 
 // ---- pitch detection (pure, also run by the node test) ----
@@ -43,6 +46,7 @@ if(typeof document==='undefined')return;
 const $=id=>document.getElementById(id);
 const root=$('tuner');if(!root)return;
 const KEY='fk-tuner';let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+try{const qt=new URLSearchParams(location.search).get('t');if(qt)S.tun=qt}catch(e){}
 S.tun=TUNINGS.some(t=>t.id===S.tun)?S.tun:'std';S.a4=[432,438,440,442,444].includes(+S.a4)?+S.a4:440;S.mode=S.mode==='chrom'?'chrom':'gtr';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({tun:S.tun,a4:S.a4,mode:S.mode}))}catch(e){}};
 const tun=()=>TUNINGS.find(t=>t.id===S.tun);

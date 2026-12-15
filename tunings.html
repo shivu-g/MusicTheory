@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alternate tunings · Fret &amp; Key</title>
+<meta name="description" content="Alternate guitar tunings: how to tune from standard, every note on the neck, and chord shapes for Drop D, DADGAD, Open G, Open D and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="home.css?v=27">
+<link rel="stylesheet" href="sage.css?v=28">
+<meta name="theme-color" content="#eef1ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body data-home="1" data-tool="1" data-theme="sage">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar" id="top">
+  <div class="tb-in">
+    <a class="brand" href="index.html" aria-label="Fret &amp; Key, all tools"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12.5h26M3 19.5h26" stroke="currentColor" stroke-width="1.2" opacity=".6"/><path d="M11.5 6v20M20.5 6v20" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="3.2" fill="var(--acc)"/></svg><span class="brand-word">Fret &amp; Key</span></a>
+    <div class="metro2" role="group" aria-label="Metronome">
+      <button type="button" class="mplay" id="mPlay" aria-pressed="false" aria-label="Start the metronome">▶</button>
+      <div class="mbpm">
+        <button type="button" id="mDn" aria-label="1 bpm slower">−</button>
+        <label class="mbpmnum"><input type="number" id="mBpm" min="30" max="260" inputmode="numeric" aria-label="Tempo in beats per minute"><span class="munit" id="mUnit">bpm</span></label>
+        <button type="button" id="mUp" aria-label="1 bpm faster">+</button>
+      </div>
+      <div class="msig" id="mSig" role="group" aria-label="Time signature"><div class="msrow"><button type="button" id="mTopDn" aria-label="Fewer beats in a bar">−</button><b id="mTop" title="Beats in a bar">4</b><button type="button" id="mTopUp" aria-label="More beats in a bar">+</button></div><div class="msrow"><button type="button" id="mBotDn" aria-label="Longer note gets the beat">−</button><b id="mBot" title="The note that gets the beat">4</b><button type="button" id="mBotUp" aria-label="Shorter note gets the beat">+</button></div></div>
+      <span class="mdots" id="mDots" aria-hidden="true"></span><span class="mcount" id="mCount" aria-live="off"></span>
+      <button type="button" class="mmore" id="mMore" aria-expanded="false" aria-controls="mExtra" aria-label="More metronome settings"><span aria-hidden="true">•••</span></button>
+      <div class="mextra" id="mExtra">
+        <span class="mstep"><button type="button" id="mDn5" aria-label="5 bpm slower">−5</button><button type="button" id="mUp5" aria-label="5 bpm faster">+5</button></span>
+        <input type="range" id="mSlide" min="30" max="260" aria-label="Tempo slider">
+        <span class="mtempo" id="mTempoName"></span>
+        <label class="mlab">Clicks <select id="mSub" aria-label="Clicks per beat"></select></label>
+        <button type="button" id="mAcc" aria-pressed="true" title="Louder click on beat 1 and on each group">Accent</button>
+        <button type="button" id="mTap" title="Tap this button in time to set the tempo">Tap tempo</button>
+        <button type="button" id="mRamp" aria-pressed="false" title="Practise getting faster: the tempo goes up a little every 4 bars">Speed up: off</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="toolmain">
+<p class="crumb"><a href="index.html">All tools</a></p>
+<section class="toolsec toolpage xtool">
+  <div class="toolhead"><h1 class="tooltitle">Alternate tunings</h1>
+  <p class="sub">Retune a few strings and familiar chords ring with open strings you could not reach before. Pick a tuning to see which strings move, where every note sits, and chord shapes that work in it.</p></div>
+<div class="card" id="tg">
+  <div class="pickrow small"><span class="lab">Tuning</span><span class="grp chips" id="tgT"></span></div>
+  <p class="cap" id="tgAbout"></p>
+  <div class="scroll"><div id="tgSteps"></div></div>
+  <p class="cap" id="tgSum"></p>
+  <div class="ctl plays"><button type="button" class="pbtn go" id="tgOpen">▶ Strum the open strings</button><a class="pbtn" id="tgTuner" href="tuner.html">Tune with the tuner</a></div>
+</div>
+<div class="card">
+  <h2>Chords in this tuning</h2>
+  <div class="pickrow small"><span class="lab">Root</span><span class="grp chips" id="tgR"></span></div>
+  <div class="pickrow small"><span class="lab">Chord</span><span class="grp chips" id="tgQ"></span></div>
+  <p class="cap" id="tgShapeCap"></p>
+  <div class="tgshapes" id="tgShapes"></div>
+  <div class="ctl"><div class="grp"><span class="grp seg" id="tgV"></span></div></div>
+  <p class="cap" id="tgCap" aria-live="polite"></p>
+  <div class="scroll neckwrap"><div id="tgNeck" style="min-width:720px"></div></div>
+</div>
+<div class="card tutips">
+  <h2>Getting started with a new tuning</h2>
+  <ul>
+    <li>Start with Drop D. Only one string moves, and every shape you know still works on the other five.</li>
+    <li>In an open tuning (Open G, Open D, Open E, Open C) the open strings already make a major chord. Lay one finger flat across any fret and you get another major chord, fret 5 and fret 7 give the other two chords of the key.</li>
+    <li>Tune down to a note, then up to it, rather than overshooting and coming back down. The string holds its pitch better.</li>
+    <li>Retuning changes string tension, so check the tuning again after a minute of playing.</li>
+  </ul>
+</div>
+</section>
+<footer class="foot"><a href="index.html">All tools</a><a href="practice.html">Practice</a><a href="#top">Back to top</a></footer>
+</main>
+<style>
+.tgtab{width:100%;border-collapse:collapse;font-size:.95rem;min-width:420px}
+.tgtab th,.tgtab td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+.tgtab thead th{font-size:.8rem;color:var(--muted);font-weight:600}
+.tgtab tr.tgmv td{color:var(--ink)}
+.tgtab tr:not(.tgmv) td{color:var(--muted)}
+.tgpl{min-width:38px;padding:4px 8px}
+.tgshapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:8px 0 14px}
+.tgfig{margin:0;text-align:center;border:1px solid var(--line);border-radius:12px;padding:6px 4px 8px;background:var(--card,transparent)}
+.tgbox{width:100%;max-width:150px;cursor:pointer}
+.tgfig figcaption{font-size:.82rem;color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+<script src="common.js?v=14"></script>
+<script src="neck.js?v=3"></script>
+<script src="home.js?v=46"></script>
+<script src="tunings.js?v=1"></script>
+<script src="midi.js?v=3"></script>
+</body>
+</html>
