@@ -224,7 +224,7 @@ const N=(p,d,x)=>Object.assign({p,d},x||{}),R=(r,x)=>Object.assign({r},x||{}),B=
  const lab=it=>it.map(x=>x.p?Object.assign({},x,{lab:names?pname(parse(x.p)):undefined}):x);
  const draw=()=>ROWS.forEach((it,r)=>mount(IDS[r],{items:lab(it),time:r===0?'4/4':null,tab,eight:r===0,w:336,label:'Melody, bars '+(r*2+1)+' and '+(r*2+2)+(tab?', with tab':'')}));
  draw();
- $('sm8tab').onclick=function(){tab=!tab;this.setAttribute('aria-pressed',String(!tab));this.textContent=tab?'Hide the tab':'Show the tab';stopAll();draw()};
+ $('sm8tab').onclick=function(){tab=!tab;this.textContent=tab?'Hide the tab':'Show the tab';stopAll();draw()};
  $('sm8nm').onclick=function(){names=!names;this.setAttribute('aria-pressed',String(names));this.textContent=names?'Hide note names':'Show note names';stopAll();draw()};
  const setB=i=>{bpm=[60,80,100][i];btns('sm8bpm',['60 bpm','80 bpm','100 bpm'],i,setB)};setB(1);
  const b=$('sm8p'),L0=b.textContent;
@@ -235,7 +235,7 @@ const N=(p,d,x)=>Object.assign({p,d},x||{}),R=(r,x)=>Object.assign({r},x||{}),B=
 (function(){if(!$('sm9'))return;
  const bars=[[N('G4','q',{lab:'A'}),N('B4','q'),N('D5','h')],[N('C5','q',{lab:'B'}),N('B4','q'),N('A4','h')],[N('B4','q',{lab:'C'}),N('A4','q'),N('G4','q'),N('A4','q')],[N('B4','q',{lab:'D'}),N('A4','q'),N('G4','h')]];
  const items=[B('rs')].concat(bars[0],[B()],bars[1],[B()],bars[2],[B('re')],bars[3],[B('end')]);
- mount('sm9',{items,time:'4/4',label:'Four bars with a repeat and first and second endings',endings:[{from:3,to:3,label:'1.'},{from:4,to:4,label:'2.',open:true}]});
+ mount('sm9',{items,time:'4/4',label:'Four bars with a repeat and first and second endings',tight:.8,endings:[{from:3,to:3,label:'1.'},{from:4,to:4,label:'2.',open:true}]});
  const b=$('sm9p'),L0=b.textContent;
  b.onclick=()=>{if(b.dataset.on){stopAll();b.textContent=L0;delete b.dataset.on;return}b.dataset.on='1';b.textContent='■ Stop';
   const els=[...$('sm9').querySelectorAll('.smn')];let k=0;const barEls=bars.map(br=>br.map(()=>els[k++]));
