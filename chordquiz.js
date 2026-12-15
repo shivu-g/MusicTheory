@@ -28,7 +28,7 @@ const base=fr=>{const fs=fr.filter(f=>f>0);if(!fs.length)return 1;const hi=Math.
 // ---------- the chord box ----------
 const BX={x0:38,dx:30,y0:46,dy:38,rows:5};
 function boxSvg(fr,b,opt){opt=opt||{};const {x0,dx,y0,dy,rows}=BX,w=x0*2+dx*5,h=y0+dy*rows+30,xs=s=>x0+s*dx;
- let s=`<svg viewBox="0 0 ${w} ${h}" class="cqbox" role="img" aria-label="${opt.label||'Chord box'}">`;
+ let s=`<svg viewBox="0 0 ${w} ${h}" class="cqbox" role="${opt.edit?'group':'img'}" aria-label="${opt.label||'Chord box'}">`;
  for(let r=0;r<=rows;r++)s+=`<line x1="${xs(0)}" y1="${y0+r*dy}" x2="${xs(5)}" y2="${y0+r*dy}" stroke="var(--string)" stroke-width="${r===0&&b===1?6:1.6}"/>`;
  for(let k=0;k<6;k++)s+=`<line x1="${xs(k)}" y1="${y0}" x2="${xs(k)}" y2="${y0+rows*dy}" stroke="var(--ink)" stroke-width="${1.2+(5-k)*.25}"/>`;
  if(b>1)s+=`<text x="${xs(0)-14}" y="${y0+dy*.5+5}" class="cqfr">${b}fr</text>`;
@@ -42,8 +42,8 @@ function boxSvg(fr,b,opt){opt=opt||{};const {x0,dx,y0,dy,rows}=BX,w=x0*2+dx*5,h=
   else if(f===0)s+=`<circle cx="${x}" cy="${y0-16}" r="6.5" fill="none" stroke="var(--ink)" stroke-width="2.2"/>`;
   else if(!(bar&&f===lo&&k>=bar[0]&&k<=bar[1])){const y=y0+(f-b+.5)*dy;if(f-b<rows)s+=`<circle cx="${x}" cy="${y}" r="12" fill="${opt.col||'var(--acc)'}"/>`}});
  ['E','A','D','G','B','e'].forEach((t,k)=>s+=`<text x="${xs(k)}" y="${y0+rows*dy+22}" class="cqsn">${t}</text>`);
- if(opt.edit){for(let k=0;k<6;k++){s+=`<rect class="cqhit" data-s="${k}" data-r="-1" x="${xs(k)-dx/2}" y="0" width="${dx}" height="${y0-2}" fill="transparent"/>`;
-  for(let r=0;r<rows;r++)s+=`<rect class="cqhit" data-s="${k}" data-r="${r}" x="${xs(k)-dx/2}" y="${y0+r*dy}" width="${dx}" height="${dy}" fill="transparent"/>`}}
+ if(opt.edit){for(let k=0;k<6;k++){const sn=['Low E','A','D','G','B','High e'][k]+' string';s+=`<rect class="cqhit" data-s="${k}" data-r="-1" role="button" tabindex="0" aria-label="${sn}: ${fr[k]===0?'open, tap to mute':'tap to make it open'}" x="${xs(k)-dx/2}" y="0" width="${dx}" height="${y0-2}" fill="transparent"/>`;
+  for(let r=0;r<rows;r++)s+=`<rect class="cqhit" data-s="${k}" data-r="${r}" role="button" tabindex="0" aria-label="${sn}, fret ${b+r}${fr[k]===b+r?' (placed)':''}" x="${xs(k)-dx/2}" y="${y0+r*dy}" width="${dx}" height="${dy}" fill="transparent"/>`}}
  return s+'</svg>'}
 
 // ---------- checking a built shape by its notes ----------
@@ -75,9 +75,10 @@ function drawName(){const ch=cur;$('cqAsk').textContent='Which chord is this?';
 function drawBuild(){const ch=cur;$('cqAsk').textContent='Build '+ch[0]+' on the neck.';$('cqOpts').hidden=true;$('cqBuildCtl').hidden=false;
  $('cqBoxWrap').onclick=null;$('cqBoxWrap').innerHTML=boxSvg(built,bb,{edit:1,label:'Blank chord box. Tap a fret to place a finger, tap above the nut to switch a string between open and muted.'});
  $('cqBase').textContent=bb===1?'Open position':'From fret '+bb;$('cqDn').disabled=bb<=1;$('cqUp').disabled=bb>=10;$('cqPos').hidden=st.lv!==3;
- $('cqBoxWrap').querySelectorAll('.cqhit').forEach(el=>el.addEventListener('click',()=>{if(answered)return;const s=+el.dataset.s,r=+el.dataset.r;
+ $('cqBoxWrap').querySelectorAll('.cqhit').forEach(el=>{const tap=()=>{if(answered)return;const s=+el.dataset.s,r=+el.dataset.r;
   if(r<0)built[s]=built[s]===0?-1:0;else{const f=bb+r;built[s]=built[s]===f?-1:f}
-  $('cqRes').textContent='';drawBuild()}))}
+  $('cqRes').textContent='';drawBuild();const n=$('cqBoxWrap').querySelector(`.cqhit[data-s="${s}"][data-r="${r}"]`);if(n&&document.activeElement===document.body)n.focus({preventScroll:true})};
+  el.addEventListener('click',tap);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap()}})})}
 function done(ok,msg){if(firstTry){run++;const b=st.best[st.lv+':'+st.mode]||0;if(run>b){st.best[st.lv+':'+st.mode]=run;save()}}else run=0;
  const best=st.best[st.lv+':'+st.mode]||0;
  $('cqRes').textContent=msg+(firstTry?' '+run+' right first time in a row.':'')+(best>1?' Best: '+best+'.':'');
