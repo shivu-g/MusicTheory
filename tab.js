@@ -87,10 +87,11 @@ function drawView(){const v=$('tpView');
  mark()}
 function mark(){document.querySelectorAll('#tpView .tpc.sel').forEach(e=>e.classList.remove('sel'));const s=document.querySelector(`#tpView .tpc[data-k="${J.start}"]`);if(s&&J.start>0)s.classList.add('sel')}
 let lastNeck=-1;
+const sName=i=>{const n=NM[mod12(P.tun[i])];return i===0?'low '+n:i===5?'high '+n.toLowerCase():n};
 function drawNeck(k){const s=P.slots[k];if(!s)return;const n=Math.min(24,Math.max(12,P.maxF+1));
  const notes=s.notes.filter(x=>!x.mute);
  neck('tpNeck',notes.map(x=>({s:x.li,f:x.fret,txt:NM[mod12(x.m+(x.bend||0))],fam:'perfect'})),notes.length?'Notes: '+notes.map(x=>NM[mod12(x.m)]).join(', '):'The neck',{frets:n});
- if(notes.length){$('tpNow').textContent=notes.map(x=>NM[mod12(x.m)]+(x.bend?' bent up to '+NM[mod12(x.m+x.bend)]:'')+' ('+['low E','A','D','G','B','high e'][x.li]+' string, '+(x.fret?'fret '+x.fret:'open')+')').join(', ')}
+ if(notes.length){$('tpNow').textContent=notes.map(x=>NM[mod12(x.m)]+(x.bend?' bent up to '+NM[mod12(x.m+x.bend)]:'')+' ('+sName(x.li)+' string, '+(x.fret?'fret '+x.fret:'open')+')').join(', ')}
  if(notes.length){const fs=notes.map(x=>x.fret).filter(f=>f>0),w=$('tpNeck').parentElement;
   if(fs.length&&w.scrollWidth>w.clientWidth){const mid=(Math.min(...fs)+Math.max(...fs))/2,x=(60+(mid-.5)*792/n)/880*w.scrollWidth,l=w.scrollLeft;
    if(x<l+w.clientWidth*.15||x>l+w.clientWidth*.85)w.scrollLeft=Math.max(0,x-w.clientWidth/2)}else if(!fs.length)w.scrollLeft=0}
