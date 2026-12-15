@@ -90,7 +90,7 @@ function drawProg(){btns('brProgPick',PROGS.map(x=>x.n),st.p,i=>{st.p=i;save();d
  const P=PROGS[st.p],L=placeProg();
  $('brProg').innerHTML=L.map((c,i)=>'<div class="brpc"><p><b>'+nameOf(c.pc,c.t)+'</b> <span>'+P.rn[i]+'</span></p>'+cbox(voicing(c.sh,c.t,c.b),c.pc,c.b,nameOf(c.pc,c.t)+', '+SH[c.sh]+' shape at fret '+c.b,true)+'<p class="muted">'+SH[c.sh]+' shape</p></div>').join('');
  const fr=L.map(c=>c.b),span=Math.max(...fr)-Math.min(...fr);
- $('brProgNote').textContent=span===0?'Every chord sits at fret '+fr[0]+': only the shape changes, your first finger stays put.':'All the chords sit between frets '+Math.min(...fr)+' and '+Math.max(...fr)+', so your hand moves '+span+' fret'+(span>1?'s':'')+' at most. Mixing the two shapes is what keeps it that close.';
+ $('brProgNote').textContent=span===0?'Every chord sits at fret '+fr[0]+': only the shape changes, your first finger stays put.':'All the chords sit between frets '+Math.min(...fr)+' and '+Math.max(...fr)+', so your hand moves '+span+' fret'+(span>1?'s':'')+' at most.'+(span<=3?' Mixing the two shapes is what keeps it that close.':' With one shape alone some of these jumps would be twice as far.');
  $('brProgPlay').dataset.play=L.map(()=>'c').join('')+':'+L.map(c=>midisOf(voicing(c.sh,c.t,c.b)).join(',')).join('|')}
 
 // quiz: where does the barre go?
