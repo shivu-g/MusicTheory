@@ -296,3 +296,18 @@ body[data-theme="sage"] .jgobtn[aria-pressed="true"]{background:var(--ink);borde
 .jshape svg{width:100%;max-width:190px;height:auto}
 .jshape small{color:var(--muted);font-variant-numeric:tabular-nums}
 .jam .muted,.jplay .muted{color:var(--muted)}
+/* ---- Fretboard notes (fretboard.html) ---- */
+.fbask{font:400 1.35rem/1.35 var(--display);margin:12px 0 8px;min-height:1.4em}.fbask b{font-weight:500;color:var(--acc);font-size:1.6rem}
+.fbneck svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.fbneck .fbcell{cursor:pointer}.fbneck .fbcell.off{cursor:default}
+.fbneck .fbcell:not(.off):hover{fill:rgba(122,31,75,.08)}
+.fbnum{font:500 11px var(--body);fill:var(--muted)}
+.fbm circle{fill:var(--acc);stroke:#fff;stroke-width:2}.fbm text{font:600 11px var(--body);fill:#fff;pointer-events:none}
+.fbm.ok circle{fill:#2f7d55}.fbm.no circle{fill:#b3412e}.fbm.show circle{fill:#fff;stroke:#2f7d55;stroke-width:3}.fbm.show text{fill:#2f7d55}
+.fbm{pointer-events:none}
+.fbans{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:12px 0 0}
+body[data-theme="sage"] .fbans button{min-height:46px;font-size:1rem}
+.fbsay{min-height:1.5em;margin:10px 0 6px;font-weight:600}.fbsay.good{color:#2f7d55}.fbsay.bad{color:#b3412e}
+.fbscore{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:.92rem}.fbscore b{color:var(--ink);font-variant-numeric:tabular-nums}
+.fbopts{margin-top:14px}.fbopts .ctl{margin-bottom:10px}
+body[data-theme="sage"] .fbsmall{font-size:.85rem;min-height:34px}
