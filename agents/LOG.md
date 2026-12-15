@@ -135,3 +135,12 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Shivu said yes to publishing; pushed 4f439ae. Then: on chapter pages the MIDI light sits in the top metronome row instead of floating over the text at the bottom left. ?v=: midi.js 3, sage.css 10.
 - Checkpoint lists now mark items that come from an optional lesson ("from an optional lesson"), and progress (chapter pill, Learning page, home Learning block) counts only the core items, so a chapter counts as done without the optional lessons. ?v=: common.js 14, home.js 38, sage.css 11.
 - Phone width: the 3-column reference tables (ch 7, 8, 9, 11, 12) stack into one column instead of scrolling sideways. ch 12 line-building intro no longer leans on the optional lesson. sage.css 12.
+
+## Dec 15, new tools round (Shivu: keep improving, guitar and tools only, no approval needed)
+- Research: other guitar sites (Fretonomy, guitartoolhub, fachords) all offer a mic tuner, a progression player and a full-neck note trainer. Fret & Key had none of the three.
+- Tuner (tuner.html, tuner.js): microphone pitch detection (YIN), needle in cents, 8 tunings (standard, drop D, half and whole step down, DADGAD, open G, open D, drop C), auto string pick or tap a string to lock and hear it, any-note mode, A4 432 to 444. Node test: 0 misses on sine, plucked and weak-fundamental tones from C2 to C6, worst error 0.6 cents. #tuner-test plays a test tone. Not tested with a real microphone.
+- Progression player (jam.html, jam.js): 9 major and 7 minor progressions plus build-your-own from numerals, any key, strums in time with the page metronome (home.js now exposes onTick/offTick/start/stop/beatDur/boxFor), half bar, 1 or 2 bars per chord, one strum, every beat or picked, count-in bar, now and next chord shapes.
+- Fretboard notes (fretboard.html, fretboard.js): Find it and Name it games, any strings, frets 0-5, 5-9 or 0-12, naturals only option, streak, best and average time.
+- Home has tiles for all three; ch 1 links Fretboard notes, ch 5 links the Progression player, Practice links the Tuner.
+- Phones: chord rows (.prog) and diatonic sets (.dia) wrap instead of scrolling sideways.
+- Versions: sage.css 17, home.js 39, tuner.js 2, jam.js 1, fretboard.js 3.
