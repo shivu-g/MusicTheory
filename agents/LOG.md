@@ -163,3 +163,4 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - 12-15 00:55Z Today's routine gains an Ear step (1/2/3 min, opens the chord workout); scale step opens position 1; totals still 10/20/30 (routine.js v2).
 - Dec 15: Interval shapes (intervals.html, intervals.js). See mode: pick a root, a string and an interval to see every shape within reach, with a plain-words description and the B-string note; All shows every interval in one hand position. Quiz mode: name the interval between R and a marked note, four levels, first-try score. Home tile (13 tiles now); ch 1 links it.
 - Interval shapes: roots sit at their lowest fret (open strings move to 12); caption wording.
+- Interval shapes quiz: mostly cross-string shapes (same-string ones are just fret counting); open-string dots stay in view.

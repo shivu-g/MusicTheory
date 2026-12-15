@@ -52,7 +52,7 @@ function stats(){const l=Q.hist.slice(-10),n=l.filter(Boolean).length;
 function answers(){const set=LV[st.lvl][1];g('ivAns').innerHTML=set.map(k=>`<button type="button" class="etb" data-k="${k}"${Q.cur?'':' disabled'}>${IV[k][1]}</button>`).join('')}
 function ask(){const set=LV[st.lvl][1];let k;for(let i=0;i<20;i++){k=set[Math.floor(Math.random()*set.length)];if(k!==Q.last||set.length<2)break}
  let s,rf,ps;for(let i=0;i<40;i++){s=Math.floor(Math.random()*5);rf=3+Math.floor(Math.random()*10);ps=spots(s,rf,k,Math.max(1,rf-5),rf+5,5);if(ps.length)break}
- const p=ps[Math.floor(Math.random()*ps.length)],rm=LOWM[s]+rf;Q.cur={k,s,rf,p,rm};Q.last=k;Q.first=true;
+ const xs=ps.filter(c=>c.t>s),pool=xs.length&&Math.random()<.8?xs:ps,p=pool[Math.floor(Math.random()*pool.length)],rm=LOWM[s]+rf;Q.cur={k,s,rf,p,rm};Q.last=k;Q.first=true;
  drawNeck([{s,f:rf,txt:'R',fam:'root'},{s:p.t,f:p.f,txt:'?',fam:'perfect'}],`Quiz: root on the ${STR[s]} string at fret ${rf}, and a marked note on the ${STR[p.t]} string at fret ${p.f}. Which interval is it?`,Math.min(rf,p.f)-1);
  g('ivCap').textContent='Which interval is the marked note above the root? Tap R or the ? to hear them.';g('ivMsg').textContent='';answers();play(`m:${rm},${p.m}`)}
 function answer(b){if(!Q.cur||b.disabled)return;const k=+b.dataset.k,c=Q.cur;
