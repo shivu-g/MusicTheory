@@ -144,3 +144,5 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Home has tiles for all three; ch 1 links Fretboard notes, ch 5 links the Progression player, Practice links the Tuner.
 - Phones: chord rows (.prog) and diatonic sets (.dia) wrap instead of scrolling sideways.
 - Versions: sage.css 17, home.js 39, tuner.js 2, jam.js 1, fretboard.js 3.
+- Strumming patterns (strum.html, strum.js): 8 patterns (quarters, eighths, everyday strum, slow ballad, rock with a chuck, offbeat skank, waltz in 3/4, sixteenth groove) plus build-your-own in 8 or 16 slots. Each slot lights in time with the metronome; faint arrows show the hand moving on rests; swing option; chord choice; muted chuck sound. Play switches the metronome to the pattern's meter. Home now has 12 tiles; ch 2 and the Progression player link it. Checked live at 500px (lit slot follows the beat, 8 to 16 slot conversion). Not checked by ear.
+- Versions: sage.css 19, strum.js 2.
