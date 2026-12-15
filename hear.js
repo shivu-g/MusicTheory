@@ -8,6 +8,7 @@ const IV=[['Minor 2nd',1],['Major 2nd',2],['Minor 3rd',3],['Major 3rd',4],['Perf
 const LV={c:[['Major or minor',[0,1]],['Add dim and aug',[0,1,2,3]],['Sus chords',[0,1,4,5]],['Three 7ths',[6,7,8]],['All 7ths',[6,7,8,9,10]]],
  i:[['2nds and 3rds',[0,1,2,3]],['4ths and 5ths',[4,5,6,11]],['6ths and 7ths',[7,8,9,10]],['All 12',[0,1,2,3,4,5,6,7,8,9,10,11]]]};
 let st={mode:'c',lvl:0,how:0};try{Object.assign(st,JSON.parse(localStorage.getItem('fk-hear')||'{}'))}catch(e){}
+{const q=new URLSearchParams(location.search),h=q.get('hear'),l=parseInt(q.get('lvl'),10);if(h==='c'||h==='i'){if(h!==st.mode){st.mode=h;st.how=h==='i'?1:0}st.lvl=l>=0&&l<5?l:0;setTimeout(()=>{const e=$('hear');if(e)e.scrollIntoView()},300)}}
 const Q={cur:null,root:0,tries:0,right:0,asked:0,last:[]};
 const save=()=>{try{localStorage.setItem('fk-hear',JSON.stringify(st))}catch(e){}};
 const set=()=>LV[st.mode][Math.min(st.lvl,LV[st.mode].length-1)][1];
