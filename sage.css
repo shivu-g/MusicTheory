@@ -380,7 +380,7 @@ body[data-theme="sage"] .chgtap{min-height:48px;min-width:72px;font:600 1.15rem 
 body[data-theme="sage"] .chgrow{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;text-align:left;padding:10px 12px;border-radius:12px;background:#f7f9f6;border:1px solid var(--line);color:var(--ink)}
 .chgrow span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
 .chgspark{display:flex;align-items:flex-end;gap:3px;height:24px;width:64px}
-.chgspark i{flex:1;background:var(--t-green);border-radius:2px 2px 0 0;min-height:3px}
+.chgspark i{flex:0 0 7px;background:var(--t-green);border-radius:2px 2px 0 0;min-height:3px}
 .chgspark i:last-child{background:var(--acc)}
 .chgstart{display:flex;flex-direction:column;gap:6px;margin-top:14px}
 @media (prefers-reduced-motion:reduce){.chgtap.pop{animation:none}.chgbar i{transition:none}}
