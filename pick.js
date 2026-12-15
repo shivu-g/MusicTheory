@@ -55,7 +55,7 @@ function drawTab(name){const p=PATS[st.p],steps=parse(p.s),c=CH[name],cs=counts(
   steps.forEach((st2,k)=>{const hit=st2.some(r=>strOf(r,c)===s);const fr=c.f[s];
    h+='<span class="pcell'+(k%2===0?' beat':'')+(hit?' hit':'')+'" data-k="'+k+'">'+(hit?(fr<0?0:fr):'')+'</span>'});h+='</div>'}
  h+='<div class="prow pfing"'+(st.fing?'':' hidden')+'><span class="pstr" title="Picking-hand finger">Finger</span>';
- steps.forEach((st2,k)=>{h+='<span class="pcell" data-k="'+k+'">'+st2.map(r=>FING[r]).filter((x,i,a)=>a.indexOf(x)===i).join('')+'</span>'});h+='</div>';
+ steps.forEach((st2,k)=>{h+='<span class="pcell" data-k="'+k+'">'+st2.map(r=>FING[r]).filter((x,i,a)=>a.indexOf(x)===i).join('+')+'</span>'});h+='</div>';
  h+='<div class="prow pcount"><span class="pstr">Count</span>';cs.forEach((x,k)=>{h+='<span class="pcell" data-k="'+k+'">'+x+'</span>'});h+='</div>';
  t.innerHTML=h;
  $('pChordNow').textContent=name;
@@ -106,5 +106,5 @@ function halt(fromMetro){J.on=false;clearInterval(J.watch);H.offTick(tick);if(J.
  document.querySelectorAll('#pTab .pcell').forEach(el=>el.classList.remove('now'));markChip(-1)}
 $('pGo').onclick=go;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&J.on)halt()});
-drawAll();halt();
+drawAll();halt();setTimeout(drawOpts,400);
 })();
