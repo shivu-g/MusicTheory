@@ -88,7 +88,7 @@ function opts(){const q=R.q,box=$('nrOpts');box.innerHTML='';let list;
  box.className='nropts'+(list.length>4?' seven':'');
  list.forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=LET[o.l]+(o.a>0?'♯':o.a<0?'♭':'');b.dataset.k=o.l+':'+o.a;
   b.onclick=()=>answer(o,b);box.appendChild(b)})}
-function right(){R.done=true;if(R.first){R.streak++;const k=st.lv+':'+st.mode;if(!R.run&&R.streak>(st.best[k]||0)){st.best[k]=R.streak;save()}}else if(!R.run)R.streak=0;
+function right(){R.done=true;$('nrShow').hidden=true;if(R.first){R.streak++;const k=st.lv+':'+st.mode;if(!R.run&&R.streak>(st.best[k]||0)){st.best[k]=R.streak;save()}}else if(!R.run)R.streak=0;
  if(R.run)R.runN++;snd(R.q.m);drawQ('nrok');
  const best=st.best[st.lv+':'+st.mode]||0;
  $('nrRes').textContent=(st.mode===0?'Yes, '+nm(R.q)+'. Play it on the '+where(R.q.m)+'.':'Yes, that is '+nm(R.q)+'.'+(spots(R.q.m,...L[st.lv].show).length>1?' The other places to play it are marked.':''))+

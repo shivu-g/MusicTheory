@@ -79,10 +79,10 @@
 .cqhit:focus{outline:none}
 .cqhit:focus-visible{outline:none;fill:rgba(122,31,75,.14)}
 .cqhit:hover{fill:rgba(122,31,75,.08)}
-.cqopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:360px;margin:8px auto}
-.cqopts button{padding:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font:600 1.1rem var(--body,system-ui);color:var(--ink);cursor:pointer}
-.cqopts button.ok{background:var(--go);border-color:var(--go);color:#fff}
-.cqopts button.bad{border-color:var(--tritone);color:var(--tritone);opacity:.7}
+.cqopts{display:grid;width:100%;grid-template-columns:1fr 1fr;gap:8px;max-width:360px;margin:8px auto}
+#cq .cqopts button{min-height:48px;padding:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font:600 1.1rem var(--body,system-ui);color:var(--ink);cursor:pointer}
+#cq .cqopts button.ok,#cq .cqopts button.ok:disabled{opacity:1;background:var(--go);border-color:var(--go);color:#fff}
+#cq .cqopts button.bad{border-color:var(--tritone);color:var(--tritone);opacity:.7}
 .cqpos{justify-content:center;align-items:center;gap:12px}
 .cqpos span{min-width:110px;text-align:center;font-weight:600}
 .cqres{text-align:center;min-height:1.4em;font-weight:600}

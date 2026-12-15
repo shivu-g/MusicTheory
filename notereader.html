@@ -65,7 +65,7 @@
   <ul>
     <li>The five lines, from the bottom up, are E, G, B, D and F. The four spaces spell F, A, C, E.</li>
     <li>The small 8 under the clef means the guitar sounds one octave lower than written. All guitar music is written this way, so the notes fit on the staff.</li>
-    <li>Notes beyond the staff sit on short extra lines called ledger lines. The open low E string is on the third ledger line below.</li>
+    <li>Notes beyond the staff sit on short extra lines called ledger lines. The open low E string hangs just below the third ledger line under the staff.</li>
     <li>A sharp (♯) raises a note by one fret and a flat (♭) lowers it by one fret. Both last until the end of the bar.</li>
   </ul>
   <div class="nrref" id="nrLines"></div>
@@ -84,11 +84,11 @@
 .nrstaff .nrok{color:var(--go)}
 .nr8{font:600 13px var(--body,system-ui);fill:var(--ink);text-anchor:middle}
 .nrlab{font:600 12px var(--body,system-ui);fill:var(--muted);text-anchor:middle}
-.nropts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:380px;margin:8px auto}
+.nropts{display:grid;width:100%;grid-template-columns:repeat(4,1fr);gap:8px;max-width:380px;margin:8px auto}
 .nropts.seven{grid-template-columns:repeat(4,1fr)}
-.nropts button{padding:12px 4px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font:600 1.15rem var(--body,system-ui);color:var(--ink);cursor:pointer}
-.nropts button.ok{background:var(--go);border-color:var(--go);color:#fff}
-.nropts button.bad{border-color:var(--tritone);color:var(--tritone);opacity:.7}
+#nr .nropts button{min-height:48px;padding:12px 4px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font:600 1.15rem var(--body,system-ui);color:var(--ink);cursor:pointer}
+#nr .nropts button.ok,#nr .nropts button.ok:disabled{opacity:1;background:var(--go);border-color:var(--go);color:#fff}
+#nr .nropts button.bad{border-color:var(--tritone);color:var(--tritone);opacity:.7}
 .nrneck{overflow-x:auto;margin:6px 0}
 .nrneck svg{display:block;width:100%;min-width:300px;height:auto}
 .nrneck .fbcell:focus{outline:none}.nrneck .fbcell:focus-visible{fill:rgba(122,31,75,.14)}
@@ -99,7 +99,7 @@
 <script src="common.js?v=14"></script>
 <script src="neck.js?v=3"></script>
 <script src="home.js?v=46"></script>
-<script src="notereader.js?v=1"></script>
+<script src="notereader.js?v=2"></script>
 <script src="midi.js?v=3"></script>
 </body>
 </html>
