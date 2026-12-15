@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=12">
-<link rel="stylesheet" href="sage.css?v=29">
+<link rel="stylesheet" href="sage.css?v=30">
 </head>
 <body data-page="ch8" data-theme="sage">
 <main>
@@ -126,11 +126,11 @@
 <div class="pager"><a class="ghost" href="chapter-7.html">← Chapter 7</a><a href="chapter-9.html">Chapter 9: Substitution and borrowed chords →</a></div>
 <footer>Fret &amp; Key · Chapter 8: Seventh chords and voice leading</footer>
 </main>
-<script src="common.js?v=14"></script>
+<script src="common.js?v=15"></script>
 <script src="quiz-data/chapter-8.js?v=1"></script>
 <script src="learn.js?v=8"></script>
 <script>window.GTLearn&&GTLearn.seventhDrill("dSev")</script>
-<script src="neck.js?v=3"></script>
+<script src="neck.js?v=4"></script>
 <script>
 // from old chapter 2, lessons 1, 2, 3, 4
 (function(){
@@ -144,7 +144,7 @@ const T7=[
  {k:'maj7♯5',n:'Augmented major 7th',snd:'Bright and unsettled',th:['M','M','m'],t:[[0,0,'R','root'],[4,2,'3','major'],[8,4,'♯5','tritone'],[11,6,'7','major']]}];
 document.getElementById('sevs').innerHTML=T7.map(c=>{
  const th=k=>`<div class="gap ${k}">${k==='M'?'major 3rd':'minor 3rd'}</div>`;
- let st='';for(let i=3;i>=0;i--){const [s,lo,lb,f]=c.t[i];st+=`<div class="note" style="background:${col(f)};${f==='root'?'color:var(--root-ink)':''}"><span>${spell('C',lo,s)}</span><span>${i?lb:'1'}</span></div>`;if(i)st+=th(c.th[i-1])}
+ let st='';for(let i=3;i>=0;i--){const [s,lo,lb,f]=c.t[i];st+=`<div class="note" style="background:${col(f)};color:${INK(f)}"><span>${spell('C',lo,s)}</span><span>${i?lb:'1'}</span></div>`;if(i)st+=th(c.th[i-1])}
  return `<div class="triad"><h3>${c.n} ${PB(BOTH(c.t.map(x=>60+x[0])),"Play "+c.n)}</h3><div class="stack">${st}</div><div class="formula">C${c.k}</div><span class="cap">${c.t.map((x,i)=>i?x[2]:'1').join(' ')} · ${c.snd}</span></div>`}).join('');
 let A={root:0,type:0,lab:0};
 function renderA(){const r=RMAJ[A.root],c=T7[A.type],map={};c.t.forEach(([s,lo,lb,f])=>map[s]=[A.lab?spell(r,lo,s):lb,f]);

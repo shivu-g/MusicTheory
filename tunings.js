@@ -112,7 +112,7 @@ function box(sh,label,ivs){const fr=sh.fr,fretted=fr.filter(f=>f>0),mn=fretted.l
  if(base>1)s+=`<text x="${x0-11}" y="${y0+dy*.65}" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--muted)">${base}fr</text>`;
  fr.forEach((f,i)=>{const x=x0+i*dx;if(f<0)s+=`<text x="${x}" y="${y0-10}" text-anchor="middle" font-size="12" fill="var(--muted)">×</text>`;
   else if(f===0)s+=`<circle cx="${x}" cy="${y0-14}" r="5" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
-  else{const y=y0+(f-base+.5)*dy,iv=m12(tun().m[i]+f-st.r);s+=`<circle cx="${x}" cy="${y}" r="7.6" fill="${col(FAM[iv])}"${iv===0?' stroke="#2a2925" stroke-width="1.6"':''}/><text x="${x}" y="${y+3.4}" text-anchor="middle" font-size="${IVL[iv].length>1?7.5:9}" font-weight="700" fill="${iv===0?'var(--root-ink)':'#fff'}">${IVL[iv]}</text>`}});
+  else{const y=y0+(f-base+.5)*dy,iv=m12(tun().m[i]+f-st.r);s+=`<circle cx="${x}" cy="${y}" r="7.6" fill="${col(FAM[iv])}"${iv===0?' stroke="#2a2925" stroke-width="1.6"':''}/><text x="${x}" y="${y+3.4}" text-anchor="middle" font-size="${IVL[iv].length>1?7.5:9}" font-weight="700" fill="${INK(famOf(iv))}">${IVL[iv]}</text>`}});
  s+=`<text x="${W/2}" y="${H-8}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)" letter-spacing="1">${fr.map(f=>f<0?'x':f).join(' ')}</text>`;
  return s+'</svg>'}
 

@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=12">
-<link rel="stylesheet" href="sage.css?v=29">
+<link rel="stylesheet" href="sage.css?v=30">
 </head>
 <body data-page="ch3" data-theme="sage">
 <main>
@@ -111,11 +111,11 @@
 <div class="pager"><a class="ghost" href="chapter-2.html">← Chapter 2</a><a href="chapter-4.html">Chapter 4: Chords across the neck →</a></div>
 <footer>Fret &amp; Key · Chapter 3: The major scale, keys and triads</footer>
 </main>
-<script src="common.js?v=14"></script>
+<script src="common.js?v=15"></script>
 <script src="quiz-data/chapter-3.js?v=1"></script>
 <script src="learn.js?v=8"></script>
 <script>window.GTLearn&&(GTLearn.keyDrill("dKey"),GTLearn.triadDrill("dTri"))</script>
-<script src="neck.js?v=3"></script>
+<script src="neck.js?v=4"></script>
 <script>
 // from old chapter 1, lessons 8, 9, 10, 11
 (function(){
@@ -138,13 +138,13 @@ function mini(dots,cols,spec,fretLabel,bline){const fw=24,sy=15,x0=22,y0=10,W=x0
  for(let i=0;i<=cols;i++)s+=`<line x1="${x0+i*fw}" y1="${y0}" x2="${x0+i*fw}" y2="${y0+5*sy}" stroke="var(--string)" stroke-width="1.2"/>`;
  for(let i=0;i<6;i++){const y=y0+(5-i)*sy;s+=`<line x1="${x0}" y1="${y}" x2="${x0+cols*fw}" y2="${y}" stroke="var(--string)" stroke-width="${2.4-i*.3}"/><text x="8" y="${y+4}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--muted)">${SNM[i]}</text>`}
  if(bline)s+=`<line x1="${x0}" y1="${y0+1.5*sy}" x2="${x0+cols*fw}" y2="${y0+1.5*sy}" stroke="var(--tritone)" stroke-width="2" stroke-dasharray="5 4"/>`;
- dots.forEach(d=>{const x=x0+(d.c+.5)*fw,y=y0+(5-d.s)*sy;s+=`<circle cx="${x}" cy="${y}" r="8.5" fill="${col(d.fam)}"/><text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="${d.txt.length>1?8:10}" font-weight="700" fill="${d.fam==='root'?'var(--root-ink)':'#fff'}">${d.txt}</text>`});
+ dots.forEach(d=>{const x=x0+(d.c+.5)*fw,y=y0+(5-d.s)*sy;s+=`<circle cx="${x}" cy="${y}" r="8.5" fill="${col(d.fam)}"/><text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="${d.txt.length>1?8:10}" font-weight="700" fill="${INK(d.fam)}">${d.txt}</text>`});
  if(fretLabel!=null)s+=`<text x="${x0+fw/2}" y="${y0+5*sy+18}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">${fretLabel}</text>`;
  return s+'</svg>'}
 let R=0,filt=0,lab=0;
 function drawScale(){const r=RMAJ[R],names=MAJ.map((x,i)=>spell(r,i,x)),b=48+pcOf(r),map={};
  btns('scRoots',RMAJ,R,i=>{R=i;renderRoot()});
- let st='';MAJ.forEach((x,i)=>{st+=`<button type="button" class="cchip" data-play="m:${b+x}" style="background:${i?col(IV[x].f):'var(--root)'};color:${i?'#fff':'var(--root-ink)'}"><small>${i+1}</small>${names[i]}</button><i>${i===2||i===6?'H':'W'}</i>`});
+ let st='';MAJ.forEach((x,i)=>{st+=`<button type="button" class="cchip" data-play="m:${b+x}" style="background:${i?col(IV[x].f):'var(--root)'};color:${i?INK(IV[x].f):'var(--root-ink)'}"><small>${i+1}</small>${names[i]}</button><i>${i===2||i===6?'H':'W'}</i>`});
  $('scSteps').innerHTML=st+`<button type="button" class="cchip" data-play="m:${b+12}" style="background:var(--root);color:var(--root-ink)"><small>8</small>${names[0]}</button>`;
  $('scPlay').dataset.play='m:'+MAJ.concat(12).map(x=>b+x).join(',');
  MAJ.forEach((x,i)=>map[x]=[String(i+1),i?IV[x].f:'root']);drawFret('scFret',pcOf(r),map,r+' major scale on the fretboard');drawPiano('scPiano',pcOf(r),map,r+' major scale on the piano')}

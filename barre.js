@@ -45,7 +45,7 @@ function cbox(v,pc,b,label,small){const fw=small?24:30,sy=small?13:16,x0=small?2
  const cx=f=>x0+(f-b+.5)*fw,r=small?6.5:8.5;
  if(lo!=null){const x=cx(b),y1=y0+(5-hi)*sy,y2=y0+(5-lo)*sy;s+='<rect x="'+(x-r)+'" y="'+(y1-r)+'" width="'+(2*r)+'" height="'+(y2-y1+2*r)+'" rx="'+r+'" fill="var(--ink)" opacity=".82"/>'}
  v.forEach(d=>{if(!d)return;const iv=mod12(LOWM[d.s]+d.f-pc),x=cx(d.f),y=y0+(5-d.s)*sy,onBar=lo!=null&&d.f===b&&d.g===1;
-  if(st.lab==='iv'){const fam=famOf(iv),t=IVL[iv];s+='<circle cx="'+x+'" cy="'+y+'" r="'+(r-(onBar?1.2:0))+'" fill="'+col(fam)+'"'+(onBar?' stroke="#fff" stroke-width="1.2"':'')+'/><text x="'+x+'" y="'+(y+3.5)+'" text-anchor="middle" font-size="'+(t.length>1?(small?6.5:8):(small?8:10))+'" font-weight="700" fill="'+(fam==='root'?'var(--root-ink)':'#fff')+'">'+t+'</text>'}
+  if(st.lab==='iv'){const fam=famOf(iv),t=IVL[iv];s+='<circle cx="'+x+'" cy="'+y+'" r="'+(r-(onBar?1.2:0))+'" fill="'+col(fam)+'"'+(onBar?' stroke="#fff" stroke-width="1.2"':'')+'/><text x="'+x+'" y="'+(y+3.5)+'" text-anchor="middle" font-size="'+(t.length>1?(small?6.5:8):(small?8:10))+'" font-weight="700" fill="'+INK(fam)+'">'+t+'</text>'}
   else if(!onBar){s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="var(--ink)" opacity=".82"/><text x="'+x+'" y="'+(y+3.5)+'" text-anchor="middle" font-size="'+(small?8:10)+'" font-weight="700" fill="#fff">'+d.g+'</text>'}});
  if(lo!=null&&st.lab!=='iv')s+='<text x="'+cx(b)+'" y="'+(y0+(5-lo)*sy+3.5)+'" text-anchor="middle" font-size="'+(small?8:10)+'" font-weight="700" fill="#fff">1</text>';
  s+='<text x="'+(x0+fw/2)+'" y="'+(y0+5*sy+(small?15:19))+'" text-anchor="middle" font-size="'+(small?10:11)+'" font-weight="700" fill="var(--muted)">fret '+b+'</text>';

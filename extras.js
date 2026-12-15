@@ -15,7 +15,7 @@ function renderB(){const sc=SC[B.scale],roots=sc.minor?RMIN:RMAJ,r=roots[B.root]
  btns('bScales',SC.map(x=>x.n),B.scale,i=>{B.scale=i;renderB()});btns('bSev',['Triads','Seventh chords'],B.sev,i=>{B.sev=i;renderB()});btns('bRoots',roots,B.root,i=>{B.root=i;renderB()});
  const names=s.map((x,i)=>spell(r,i,x));const bm=48+pcOf(r),cm=i=>[0,2,4].concat(B.sev?[6]:[]).map(k=>bm+s[(i+k)%7]+(i+k>6?12:0));
  document.getElementById('bPlayScale').dataset.play='m:'+s.concat(12).map(x=>bm+x).join(',');document.getElementById('bPlayAll').dataset.play='ccccccc:'+s.map((x,i)=>cm(i).join(',')).join('|');
- let st='';s.forEach((x,i)=>{st+=`<span class="nchip" style="background:${i?col(FAM[x]):'var(--root)'};color:${i?'#fff':'var(--root-ink)'}">${DEG[x]}</span>`;const g=(i<6?s[i+1]:12)-x;st+=`<i>${g===1?'H':g===2?'W':'W+H'}</i>`});
+ let st='';s.forEach((x,i)=>{st+=`<span class="nchip" style="background:${i?col(FAM[x]):'var(--root)'};color:${i?INK(FAM[x]):'var(--root-ink)'}">${DEG[x]}</span>`;const g=(i<6?s[i+1]:12)-x;st+=`<i>${g===1?'H':g===2?'W':'W+H'}</i>`});
  st+=`<span class="nchip" style="background:var(--root);color:var(--root-ink)">1</span>`;document.getElementById('bSteps').innerHTML=st;
  const iv=(i,k)=>((s[(i+k)%7]-s[i])%12+12)%12;
  document.getElementById('bDia').innerHTML=s.map((x,i)=>{const t=iv(i,2),f=iv(i,4),v=iv(i,6);

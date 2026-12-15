@@ -24,7 +24,7 @@ function box(dots,label){const fr=dots.map(d=>d.f),fretted=fr.filter(f=>f>0),mx=
  for(let i=0;i<=cols;i++)s+=`<line x1="${x0+i*fw}" y1="${y0}" x2="${x0+i*fw}" y2="${y0+5*sy}" stroke="${i===0&&start===1?'var(--ink)':'var(--string)'}" stroke-width="${i===0&&start===1?4:1.2}"/>`;
  for(let i=0;i<6;i++){const y=y0+(5-i)*sy,d=dots.find(q=>q.s===i);s+=`<line x1="${x0}" y1="${y}" x2="${x0+cols*fw}" y2="${y}" stroke="var(--string)" stroke-width="${2.4-i*.3}"/><text x="7" y="${y+4}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--muted)">${SNM[i]}</text>`;
   if(!d)s+=`<text x="22" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--tritone)">×</text>`}
- dots.forEach(d=>{const x=d.f===0?22:x0+(d.f-start+.5)*fw,y=y0+(5-d.s)*sy;s+=`<circle cx="${x}" cy="${y}" r="${d.f===0?6.5:8.5}" fill="${col(d.fam)}"/><text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="${d.f===0?7:d.txt.length>1?8:10}" font-weight="700" fill="${d.fam==='root'?'var(--root-ink)':'#fff'}">${d.txt}</text>`});
+ dots.forEach(d=>{const x=d.f===0?22:x0+(d.f-start+.5)*fw,y=y0+(5-d.s)*sy;s+=`<circle cx="${x}" cy="${y}" r="${d.f===0?6.5:8.5}" fill="${col(d.fam)}"/><text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="${d.f===0?7:d.txt.length>1?8:10}" font-weight="700" fill="${INK(d.fam)}">${d.txt}</text>`});
  s+=`<text x="${x0+fw/2}" y="${y0+5*sy+19}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">${start>1?'fret '+start:'fret 1'}</text>`;
  return open+lefty(s,W)+'</svg>'}
 // the five open-chord shapes (frets low E to high e, null = not played)

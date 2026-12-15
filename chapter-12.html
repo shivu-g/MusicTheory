@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=12">
-<link rel="stylesheet" href="sage.css?v=29">
+<link rel="stylesheet" href="sage.css?v=30">
 </head>
 <body data-page="ch12" data-theme="sage">
 <main>
@@ -170,11 +170,11 @@
 <div class="pager"><a class="ghost" href="chapter-11.html">← Chapter 11</a><a href="chapter-13.html">Chapter 13: The jazz line workshop →</a></div>
 <footer>Fret &amp; Key · Chapter 12: Target tones, phrasing and practice</footer>
 </main>
-<script src="common.js?v=14"></script>
+<script src="common.js?v=15"></script>
 <script src="quiz-data/chapter-12.js?v=1"></script>
 <script src="learn.js?v=8"></script>
 <script>window.GTLearn&&GTLearn.chordToneDrill("dTone")</script>
-<script src="neck.js?v=3"></script>
+<script src="neck.js?v=4"></script>
 <script>
 // from old chapter 7, lessons 1, 2, 3, 4, 6, 7, 8
 (function(){
@@ -223,7 +223,7 @@ const PHR=[['Motif',[12,10,7,10,12]],['Repeat',[12,10,7,10,12]],['Vary the endin
 function drawPh(){const key=RMAJ[Ph],kp=pcOf(key),b=(kp>6?48:60)+kp,lab={0:'R',3:'♭3',5:'4',7:'5',10:'♭7',12:'R',15:'♭3'},lo={0:0,3:2,5:3,7:4,10:6,12:0,15:2};
  btns('phKey',RMAJ,Ph,i=>{Ph=i;drawPh()});
  $('phBtns').innerHTML=PHR.map(([n,p],i)=>`<button type="button" class="pbtn" data-play="m:${p.map(o=>b+o).join(',')}">▶ ${i+1}. ${n}</button>`).join('')+`<button type="button" class="pbtn" data-play="mmmm:${PHR.map(([n,p])=>p.map(o=>b+o).join(',')).join('|')}">▶ All four bars</button>`;
- $('phOut').innerHTML=PHR.map(([n,p],i)=>`<div class="chain"><span class="lab2" style="min-width:10em">${i+1}. ${n}</span>${p.map((o,j)=>`<span class="nchip" style="${i>1&&j===p.length-1?'background:var(--major);color:#fff':''}">${spell(key,lo[o],o%12)}<small style="display:block;font-size:.68rem;font-weight:600;opacity:.8">${lab[o]}</small></span>`).join('')}<i>rest</i></div>`).join('')}
+ $('phOut').innerHTML=PHR.map(([n,p],i)=>`<div class="chain"><span class="lab2" style="min-width:10em">${i+1}. ${n}</span>${p.map((o,j)=>`<span class="nchip" style="${i>1&&j===p.length-1?'background:var(--major);color:var(--ink)':''}">${spell(key,lo[o],o%12)}<small style="display:block;font-size:.68rem;font-weight:600;opacity:.8">${lab[o]}</small></span>`).join('')}<i>rest</i></div>`).join('')}
 drawPh();
 })();
 // from old chapter 12, lessons 4, 5
@@ -247,7 +247,7 @@ function drawTP(){const r=RMAJ[Tp.root],pc=pcOf(r),[nm,ct,pr,sn]=TP[Tp.t],b=60+p
 drawTP();
 })();
 </script>
-<script src="extras.js?v=2"></script>
+<script src="extras.js?v=3"></script>
 <script src="metro.js?v=2"></script>
 <script src="lesson.js?v=6"></script>
 <script src="midi.js?v=3"></script>
