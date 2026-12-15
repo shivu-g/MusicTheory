@@ -16,7 +16,7 @@ const EX=[
  {n:'The spider',lv:'Next step',a:'Two strings at a time: finger 1 on the lower string, 2 on the next string up, 3 back on the lower one, 4 on the upper one. Then move up a string. Keep every finger down close to the fret until it is needed.',
   g:F=>{const o=[];for(let s=0;s<5;s++)o.push({s,f:F,fi:1},{s:s+1,f:F+1,fi:2},{s,f:F+2,fi:3},{s:s+1,f:F+3,fi:4});return o},
   b:F=>{const o=[];for(let s=4;s>=0;s--)o.push({s:s+1,f:F+3,fi:4},{s,f:F+2,fi:3},{s:s+1,f:F+1,fi:2},{s,f:F,fi:1});return o}},
- {n:'Hammer-ons and pull-offs',lv:'Next step',leg:true,a:'Pick only the first note of each pair. Hammer the next finger down hard enough to sound the note (h), then pull it off with a little flick (p). Each string gets four pairs: fingers 1-2, 1-3, 1-4, then 2-4.',
+ {n:'Hammer-ons and pull-offs',lv:'Next step',leg:true,a:'Pick only the first note of each group of four. Hammer the next finger down hard enough to sound the note (h), then pull it off with a little flick (p). Each string gets four pairs: fingers 1-2, 1-3, 1-4, then 2-4.',
   g:F=>{const o=[],P=[[1,2],[1,3],[1,4],[2,4]];for(let s=0;s<6;s++)P.forEach(([a,c])=>o.push({s,f:F+a-1,fi:a},{s,f:F+c-1,fi:c,leg:'h'},{s,f:F+a-1,fi:a,leg:'p'},{s,f:F+c-1,fi:c,leg:'h'}));return o},
   b:F=>{const o=[],P=[[1,2],[1,3],[1,4],[2,4]];for(let s=5;s>=0;s--)P.forEach(([a,c])=>o.push({s,f:F+a-1,fi:a},{s,f:F+c-1,fi:c,leg:'h'},{s,f:F+a-1,fi:a,leg:'p'},{s,f:F+c-1,fi:c,leg:'h'}));return o}}
 ];
