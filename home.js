@@ -310,9 +310,9 @@ function matchScales(sel,home){const res=[];if(!sel.size)return res;const seen=n
  res.sort((a,b)=>(a.si===26)-(b.si===26)||a.extra-b.extra||(b.rootIn-a.rootIn)||a.si-b.si||a.r-b.r);
  // the chromatic scale holds every note, so it only shows when nothing else fits
  const nc=res.filter(x=>x.si!==26);return nc.length?nc:res}
-const SF=Object.assign({sel:[0,4,7],home:-1,names:0,pick:null,all:false,on:'p'},store.get('gtm-home-sf',{}));
+const SF=Object.assign({sel:[0,4,7],home:-1,names:0,pick:null,all:false,on:'p',pos:0},store.get('gtm-home-sf',{}));
 const sSel=new Set(SF.sel);
-function sfSave(){SF.sel=[...sSel];store.set('gtm-home-sf',{sel:SF.sel,home:SF.home,names:SF.names,on:SF.on})}
+function sfSave(){SF.sel=[...sSel];store.set('gtm-home-sf',{sel:SF.sel,home:SF.home,names:SF.names,on:SF.on,pos:SF.pos})}
 // guitar fretboard note picker, frets 0 to 12: tap any spot to switch that note on or off everywhere
 function gtrPicker(id,names,state,tap){const el=$(id);if(!el)return;const N=12,x0=44,fw=46,y0=22,sh=28,W=x0+N*fw+10,H=y0+sh*5+40;
  let s=`<rect x="${x0}" y="${y0-12}" width="${N*fw}" height="${sh*5+24}" rx="4" fill="var(--wood)"/>`;
@@ -345,10 +345,18 @@ function sfDraw(x){if(!x){$('sfTitle').textContent='';$('sfInfo').textContent=''
  const names=NAMESETS[SF.names],rn=names[x.r],nn=scaleNames(rn,x.iv,names),dl=degLabels(x.iv);
  $('sfTitle').textContent=rn+' '+x.name;$('sfInfo').textContent='Notes: '+nn.join(' ')+'  ·  Degrees: '+dl.join(' ');
  const map={};x.iv.forEach((v,i)=>{const p=mod12(x.r+v);map[v]=[dl[i],v===0?'root':sSel.has(p)?'go':'perfect']});
- neck('sfNeck',scaleDots(x.r,map,null,15),rn+' '+x.name+' on the fretboard',{frets:15});
+ const ps=sfPositions(x),pi=SF.pos>=1&&SF.pos<=ps.length?SF.pos:0,pp=pi?ps[pi-1]:null,nf=pp?Math.max(15,...pp.map(d=>d.f)):15;
+ if(has('sfPos')){$('sfPosRow').hidden=!ps.length;if(ps.length)btns('sfPos',['Whole neck'].concat(ps.map((_,i)=>String(i+1))),pi,i=>{SF.pos=i;sfSave();sfDraw(x)});
+  $('sfPosCap').textContent=!ps.length?'':pp?`Position ${pi} starts at fret ${pp[0].f} on the low E string, with ${x.iv.length===5?'two':'three'} notes on each string. Play it from the lowest note up.`:`Each position is one hand shape, ${x.iv.length===5?'two':'three'} notes on each string. Position 1 starts on the home note.`}
+ let dots=scaleDots(x.r,map,null,nf);if(pp){const on=new Set(pp.map(d=>d.s+':'+d.f));dots.forEach(d=>{d.dim=!on.has(d.s+':'+d.f)})}
+ neck('sfNeck',dots,rn+' '+x.name+(pp?', position '+pi:'')+' on the fretboard',{frets:nf});
  const pm={};x.iv.concat([12]).forEach((v,i)=>{const m=60+x.r+v;const lab=i===x.iv.length?dl[0]:dl[i];pm[m]=[lab,v%12===0?'root':sSel.has(mod12(x.r+v))?'go':'perfect']});
  keys('sfPiano',pm,48,83,rn+' '+x.name);
- $('sfPlayBtn').hidden=false;$('sfPlayBtn').dataset.play='m:'+x.iv.concat([12]).map(v=>48+x.r+v).join(',')}
+ $('sfPlayBtn').hidden=false;$('sfPlayBtn').textContent=pp?'▶ Play position '+pi:'▶ Play scale';$('sfPlayBtn').dataset.play='m:'+(pp?pp.map(d=>LOWM[d.s]+d.f):x.iv.concat([12]).map(v=>48+x.r+v)).join(',')}
+// scale positions: one per scale note on the low E string, position 1 on the home note; 2 notes per string for 5-note scales, 3 for 7-note scales
+function sfPositions(x){const n=x.iv.length;if(n!==5&&n!==7)return[];const nps=n===5?2:3,pcs=new Set(x.iv.map(v=>mod12(x.r+v)));
+ return x.iv.map(v=>{let m=LOWM[0]+mod12(x.r+v-LOWM[0]);const out=[];for(let s=0;s<6;s++)for(let j=0;j<nps;j++){if(s||j){m++;while(!pcs.has(mod12(m)))m++}out.push({s,m})}
+  let fr=out.map(d=>d.m-LOWM[d.s]);if(Math.min(...fr)<0)fr=fr.map(f=>f+12);return out.map((d,i)=>({s:d.s,f:fr[i]}))})}
 function initScales(){if(!has('sfNotes'))return;
  $('sfOut').addEventListener('click',e=>{const b=e.target.closest('.sfr');if(b){SF.pick=b.dataset.id;sfRender();return}if(e.target.closest('#sfMore')){SF.all=!SF.all;sfRender()}});
  if(has('sfKeys'))$('sfKeys').addEventListener('click',e=>{const k=e.target.closest('[data-pc]');if(!k)return;const p=+k.dataset.pc;sSel.has(p)?sSel.delete(p):sSel.add(p);SF.pick=null;sfRender()});
