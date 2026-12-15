@@ -7,11 +7,12 @@ const root=$('rtn');if(!root)return;
 // [title, what to do, link, link text, minutes for 10 / 20 / 30]
 const STEPS=[
  ['Tune up','Check every string before you start, so everything you play sounds right.','tuner.html','Open the tuner',[1,1,1]],
- ['Warm up','Play frets 1, 2, 3 and 4 on each string, one finger per fret, low E to high e and back. Go slowly with the metronome and keep each note clean.',null,'',[2,3,4]],
- ['Chord changes','Switch between your slowest pair of chords for one minute, then try to beat the score.','#chg','One-minute changes',[2,3,5]],
+ ['Warm up','Play frets 1, 2, 3 and 4 on each string, one finger per fret, low E to high e and back. Go slowly with the metronome and keep each note clean.',null,'',[2,3,3]],
+ ['Chord changes','Switch between your slowest pair of chords for one minute, then try to beat the score.','#chg','One-minute changes',[2,3,4]],
  ['Rhythm','Read a bar, count it out loud, then tap it in time. Move up a level after three clean bars in a row.','rhythm.html','Rhythm reader',[1,2,2]],
  ['Strumming','Keep one pattern going over a progression without stopping, even if a chord goes wrong.','strum.html','Strumming patterns',[1,2,3]],
  ['Fretboard','Name notes on the neck until you can answer without counting up from the open string.','fretboard.html','Fretboard notes',[2,2,3]],
+ ['Reading','Read notes on the staff and find each one on the neck, so sheet music and song books stop being a puzzle.','notereader.html?mode=find','Note reader',[0,0,2]],
  ['Scale','Play A minor pentatonic at the 5th fret up and down with the metronome, then make up a short phrase with it.','scale-finder.html?notes=0-2-4-7-9&home=9&pos=1','Open the scale',[0,3,5]],
  ['Ear','Name a few chords by ear: major or minor first, sevenths once those feel easy.','ear-trainer.html?hear=c&lvl=0','Open the ear trainer',[1,2,3]],
  ['Theory','Do one drill from the list below. Pick the one for the chapter you are reading.','#prPick','Choose a drill',[0,2,4]]
