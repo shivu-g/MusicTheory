@@ -105,6 +105,10 @@ function loop(){raf=requestAnimationFrame(loop);if(!an)return;
 async function start(){const b=$('tuStart');
  if(stream){stop();return}
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('tuHint').textContent='This browser cannot use the microphone. Try Chrome, Safari or Firefox over a normal web link.';return}
+ // #tuner-test: a built-in test tone (A string, 12 cents flat) instead of the microphone, to check the display
+ if(location.hash==='#tuner-test'){const c=ctx(),o=c.createOscillator(),g=c.createGain();o.type='sawtooth';o.frequency.value=110*Math.pow(2,-12/1200);g.gain.value=.3;o.connect(g);
+  an=c.createAnalyser();an.fftSize=4096;g.connect(an);o.start();stream={getTracks:()=>[{stop:()=>{try{o.stop()}catch(e){}}}]};src=g;buf=new Float32Array(an.fftSize);
+  b.textContent='Stop';b.setAttribute('aria-pressed','true');root.classList.add('on');hist=[];show(null);loop();return}
  b.disabled=true;$('tuHint').textContent='Waiting for the microphone…';
  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
  catch(e){stream=null;b.disabled=false;
