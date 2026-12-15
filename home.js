@@ -36,6 +36,8 @@ function level(i){const s=subsOn();if(i%s)return -1;const p=i/s;if(p===0)return 
 // speed trainer: raise the tempo by RAMP.step bpm every RAMP.bars bars while it plays (off on each page load)
 const RAMP={step:0,bars:4},RAMPS=[0,2,5];
 let running=false,nextT=0,tickI=0,timerId=null,rafId=0;const queue=[];
+// other tools (the progression player) can follow the beat: each listener gets (time, tick in bar, ticks per bar, tick length, level)
+const TICKL=[];
 let NOISE=null;
 function noiseBuf(c){if(NOISE&&NOISE.sampleRate===c.sampleRate)return NOISE;const n=Math.floor(c.sampleRate*.03),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);NOISE=b;return b}
 // one click: a short pitched blip plus a filtered noise tick, so it cuts through on small phone speakers.
@@ -48,7 +50,7 @@ function clickAt(t,lv){try{const c=ctx(),out=AUD.bus||c.destination,o=c.createOs
 const MCOUNT={n:0};
 // look further ahead while the page is in the background, where timers fire about once a second
 const ahead=()=>document.hidden?2.2:.12;
-function sched(){let c;try{c=ctx()}catch(e){return}if(c.state!=='running')return;if(nextT<c.currentTime)nextT=c.currentTime+.03;while(nextT<c.currentTime+ahead()){const i=tickI%perBar();if(RAMP.step&&i===0&&tickI>0&&(tickI/perBar())%RAMP.bars===0&&MT.bpm<260){MT.bpm=Math.min(260,MT.bpm+RAMP.step);mSave();setTimeout(mUi,0)}clickAt(nextT,level(i));queue.push({t:nextT,i});nextT+=tickDur();tickI++}}
+function sched(){let c;try{c=ctx()}catch(e){return}if(c.state!=='running')return;if(nextT<c.currentTime)nextT=c.currentTime+.03;while(nextT<c.currentTime+ahead()){const i=tickI%perBar();if(RAMP.step&&i===0&&tickI>0&&(tickI/perBar())%RAMP.bars===0&&MT.bpm<260){MT.bpm=Math.min(260,MT.bpm+RAMP.step);mSave();setTimeout(mUi,0)}clickAt(nextT,level(i));for(const f of TICKL){try{f(nextT,i,perBar(),tickDur(),level(i))}catch(e){}}queue.push({t:nextT,i});nextT+=tickDur();tickI++}}
 function frame(){if(!running)return;let c;try{c=ctx()}catch(e){return}while(queue.length&&queue[0].t<=c.currentTime){const q=queue.shift();light(q.i)}rafId=requestAnimationFrame(frame)}
 let wake=null,hinted=false;
 function wakeOn(){try{if(navigator.wakeLock&&!wake)navigator.wakeLock.request('screen').then(w=>{wake=w;w.addEventListener('release',()=>{wake=null})}).catch(()=>{})}catch(e){}}
@@ -507,7 +509,7 @@ function initNav(){const links=[...document.querySelectorAll('.tb-nav a[href^="#
  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-45% 0px -50% 0px'});
  links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)})}
 
-window.GTHome={shapeRows,cagedOf,metroClicks:()=>MCOUNT.n,metroRunning:()=>running,fingerings,easiest,standard,pickShapes,parseChords,detectKey,matchScales,pianoVoicing,toneNames,capoTable,easierWays,CT,CTX,fretStr,meterOf,level:i=>level(i),setMeter:(t,b)=>{MT.top=t;MT.bot=b;mUi()},setSub:s=>{MT.sub=s;mUi()}};
+window.GTHome={onTick:f=>{if(!TICKL.includes(f))TICKL.push(f)},offTick:f=>{const k=TICKL.indexOf(f);if(k>=0)TICKL.splice(k,1)},start:()=>{if(!running)mStart()},stop:()=>{if(running)mStop()},beatDur:()=>tickDur()*subsOn(),boxFor,shapeRows,cagedOf,metroClicks:()=>MCOUNT.n,metroRunning:()=>running,fingerings,easiest,standard,pickShapes,parseChords,detectKey,matchScales,pianoVoicing,toneNames,capoTable,easierWays,CT,CTX,fretStr,meterOf,level:i=>level(i),setMeter:(t,b)=>{MT.top=t;MT.bot=b;mUi()},setSub:s=>{MT.sub=s;mUi()}};
 function audioDebug(){if(location.hash!=='#audiodebug')return;const d=document.createElement('div');d.id='audioDebug';d.style.cssText='position:fixed;left:8px;bottom:8px;z-index:99;background:#000;color:#0f0;font:12px monospace;padding:6px 8px;border-radius:6px';document.body.appendChild(d);setInterval(()=>{d.textContent='audio:'+(typeof ac!=='undefined'&&ac?ac.state+' t='+ac.currentTime.toFixed(2):'none')+' clicks:'+MCOUNT.n+' running:'+running+' session:'+(navigator.audioSession?navigator.audioSession.type:'n/a')},250)}
 /* ---------- home: show course progress on the Learning block ---------- */
 function initBook(){const b=document.querySelector('a.book'),st=b&&b.querySelector('.steps');if(!st)return;let P={};try{P=JSON.parse(localStorage.getItem('gtm_progress_v2')||'{}')||{}}catch(e){}

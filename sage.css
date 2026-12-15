@@ -238,7 +238,7 @@ body[data-theme="sage"] .tuner{display:grid;gap:18px;grid-template-columns:1fr}
 .tuner.good .tuzone{opacity:1}
 .tuticks line{stroke:var(--muted);stroke-width:1.2;opacity:.55}.tuticks line.maj{stroke-width:2;opacity:.9}
 .tulab{font:500 15px var(--display);fill:var(--muted)}
-.tuneedle{transform-origin:100px 110px;transform:rotate(calc(var(--c,0) * 45deg));transition:transform .12s linear}
+.tuneedle{transform-origin:100px 110px;transform:rotate(calc(var(--c,0) * 80deg));transition:transform .12s linear}
 .tuneedle line{stroke:var(--ink);stroke-width:3;stroke-linecap:round;opacity:.25}
 .tuneedle circle{fill:var(--ink);opacity:.25}
 .tuner.live .tuneedle line,.tuner.live .tuneedle circle{opacity:1}
@@ -267,3 +267,32 @@ body[data-theme="sage"] .tuauto{font-size:.85rem;min-height:34px;padding:4px 12p
 body[data-theme="sage"] .tuauto[aria-pressed="true"]{background:#fff;color:var(--muted);border-color:var(--line);font-weight:500}
 .tutips{margin-top:14px}.tutips h2{font-size:1.35rem;margin:0 0 6px}.tutips ul{margin:0;padding-left:1.2em}.tutips li{margin:4px 0}
 @media (prefers-reduced-motion:reduce){.tuneedle{transition:none}}
+/* ---- Progression player (jam.html) ---- */
+.jh{font-size:1.3rem;margin:14px 0 8px}
+.jpres{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+body[data-theme="sage"] .jpre{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:10px 12px;border-radius:14px;background:var(--t-lilac);border-color:transparent}
+.jpre b{font-weight:600}.jpre span{font:400 .95rem var(--display);opacity:.85}
+body[data-theme="sage"] .jpre[aria-pressed="true"] span{opacity:1;color:#fff}
+.jown{margin-top:12px}
+.jpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px}
+body[data-theme="sage"] .jpick button{display:flex;flex-direction:column;align-items:center;padding:6px 2px;min-height:52px}
+.jpick b{font:500 1.05rem var(--display)}.jpick span{font-size:.75rem;font-weight:500;color:var(--muted)}
+.jownbtns{display:flex;gap:8px;margin-top:8px}
+.jplay{margin-top:14px}.jplay .jh{margin-top:0}
+.jseq{list-style:none;margin:10px 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.jseq li{border:1px solid var(--line);border-radius:12px;padding:6px 4px;text-align:center;background:#fff;transition:background .1s}
+.jseq li b{display:block;font:500 1.1rem var(--display)}.jseq li span{font-size:.8rem;color:var(--muted)}
+.jseq li.now{background:var(--acc);border-color:var(--acc);color:#fff}.jseq li.now span{color:rgba(255,255,255,.85)}
+.jseq li.empty{grid-column:1/-1;color:var(--muted)}
+.jgo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 12px}
+body[data-theme="sage"] .jgobtn{min-height:48px;min-width:150px;font-size:1.05rem;background:var(--acc);border-color:var(--acc);color:#fff}
+body[data-theme="sage"] .jgobtn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink)}
+.jshapes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.jshape{margin:0;padding:10px;border-radius:16px;background:var(--t-green);text-align:center}
+.jshape:not(.now){background:var(--bg);opacity:.85}
+.jshape figcaption{display:flex;align-items:baseline;justify-content:center;gap:6px;flex-wrap:wrap}
+.jshape figcaption span{font-size:.75rem;font-weight:600;color:var(--muted)}
+.jshape figcaption b{font:500 1.4rem var(--display)}.jshape figcaption i{font:italic 400 1rem var(--display);color:var(--muted)}
+.jshape svg{width:100%;max-width:190px;height:auto}
+.jshape small{color:var(--muted);font-variant-numeric:tabular-nums}
+.jam .muted,.jplay .muted{color:var(--muted)}
