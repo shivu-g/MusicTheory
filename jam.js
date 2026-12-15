@@ -75,7 +75,15 @@ function drawSeq(){const s=seq(),el=$('jSeq');
  el.innerHTML=s.length?s.map((n,i)=>{const c=chordOf(n);return `<li data-i="${i}"${J.on&&J.idx===i?' class="now"':''}><b>${c.lab}</b><span>${c.name}</span></li>`}).join(''):'<li class="empty">Tap the numerals above to add chords.</li>';
  const p=st.p>=0?PRESETS[st.q][st.p]:null;$('jAbout').textContent=p?p[2]:'Your own progression. It loops from the last chord back to the first.';
  $('jTitle').textContent='Key of '+keyName()+(st.q==='min'?' minor':' major');
- $('jGo').disabled=!s.length}
+ $('jGo').disabled=!s.length;drawSolo()}
+// which scale to improvise with over the progression, with a link that opens it in the scale finder
+function sfLink(iv,home,txt){const ns=[...new Set(iv.map(x=>(home+x)%12))].sort((a,b)=>a-b);return '<a href="scale-finder.html?notes='+ns.join('-')+'&amp;home='+home+'">'+txt+'</a>'}
+function drawSolo(){const el=$('jSolo');if(!el)return;const k=st.k,MP=[0,2,4,7,9],mP=[0,3,5,7,10];
+ if(st.q==='min'){const n=RMIN[k];el.innerHTML='To solo over it, try '+sfLink(mP,k,n+' minor pentatonic')+', or the full '+sfLink([0,2,3,5,7,8,10],k,n+' natural minor')+' scale once that feels easy.';return}
+ const n=RMAJ[k],rel=RMIN[(k+9)%12],name=st.p>=0?PRESETS.maj[st.p][0]:'';
+ if(name==='Twelve-bar blues'){el.innerHTML='To solo over it, try '+sfLink(mP,k,n+' minor pentatonic')+' for the classic blues sound, or '+sfLink(MP,k,n+' major pentatonic')+' for a sweeter one.';return}
+ if(name==='Rock with ♭VII'){el.innerHTML='To solo over it, try '+sfLink([0,2,4,5,7,9,10],k,n+' Mixolydian')+', the major scale with a lowered 7th, which fits the ♭VII chord.';return}
+ el.innerHTML='To solo over it, try '+sfLink(MP,k,n+' major pentatonic')+'. It has the same notes as '+rel+' minor pentatonic, so the same shapes work.'}
 function shapeSvg(c,label){if(!c.v)return '<p class="muted">No shape found.</p>';return H.boxFor(c.v,c.pc,c.ct,label)}
 function drawShapes(){const s=seq();if(!s.length){$('jNow').innerHTML='';$('jNext').innerHTML='';return}
  const i=J.on&&J.idx>=0?J.idx:0,a=chordOf(s[i]),b=chordOf(s[(i+1)%s.length]);

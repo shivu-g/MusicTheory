@@ -384,3 +384,5 @@ body[data-theme="sage"] .chgrow{display:grid;grid-template-columns:1fr auto auto
 .chgspark i:last-child{background:var(--acc)}
 .chgstart{display:flex;flex-direction:column;gap:6px;margin-top:14px}
 @media (prefers-reduced-motion:reduce){.chgtap.pop{animation:none}.chgbar i{transition:none}}
+.jsolo{margin:4px 0 12px;color:var(--muted)}
+.jsolo a{color:var(--acc);font-weight:600}
