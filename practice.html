@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=12">
 <link rel="stylesheet" href="home.css?v=27">
-<link rel="stylesheet" href="sage.css?v=22">
+<link rel="stylesheet" href="sage.css?v=23">
 <meta name="theme-color" content="#eef1ec">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -46,12 +46,23 @@
 <p class="crumb"><a href="learning.html">Learning</a></p>
 <section class="toolsec toolpage" id="practice" aria-labelledby="ptitle">
   <h1 class="tooltitle" id="ptitle">Practice</h1>
-  <p class="sub">Ten-minute drills, in the order the chapters teach them. Turn your sound on, pick one and go. Each drill keeps score until you leave the page.</p>
+  <p class="sub">A daily routine, a chord-change timer, and short drills in the order the chapters teach them. Turn your sound on, pick one and go.</p>
   <div class="tune" role="group" aria-labelledby="tuneH">
    <h2 id="tuneH">Tune up first</h2>
    <p>Tap a string to hear the note it should sound. Turn on Keep ringing to hear it again every few seconds while you turn the peg. To tune with your microphone instead, open the <a href="tuner.html">Tuner</a>.</p>
    <div class="tunerow"><button type="button" class="tpeg" data-m="40" aria-pressed="false" aria-label="Low E string, E2"><b>E</b><span>E2</span></button><button type="button" class="tpeg" data-m="45" aria-pressed="false" aria-label="A string, A2"><b>A</b><span>A2</span></button><button type="button" class="tpeg" data-m="50" aria-pressed="false" aria-label="D string, D3"><b>D</b><span>D3</span></button><button type="button" class="tpeg" data-m="55" aria-pressed="false" aria-label="G string, G3"><b>G</b><span>G3</span></button><button type="button" class="tpeg" data-m="59" aria-pressed="false" aria-label="B string, B3"><b>B</b><span>B3</span></button><button type="button" class="tpeg" data-m="64" aria-pressed="false" aria-label="High e string, E4"><b>e</b><span>E4</span></button></div>
    <button type="button" class="tunekeep" aria-pressed="false">Keep ringing</button>
+  </div>
+  <div class="rtn" id="rtn" role="group" aria-labelledby="rtnH">
+   <h2 id="rtnH">Today's routine</h2>
+   <p>Not sure what to practise? Pick how long you have and press Start. A chime tells you when to move to the next step.</p>
+   <div class="ctl"><div class="grp"><span class="lab">Time</span><span class="grp seg" id="rLen"></span></div></div>
+   <div class="rclock"><div class="rtime" id="rClock" role="timer" aria-live="off">1:00</div><div class="rnow" id="rNow" aria-live="polite"></div></div>
+   <div class="rbar" aria-hidden="true"><i></i></div>
+   <div class="jgo"><button type="button" class="pbtn jgobtn" id="rGo" aria-pressed="false">▶ Start the routine</button><button type="button" id="rPause" hidden>Pause</button><button type="button" id="rBack" hidden aria-label="Previous step">◀ Back</button><button type="button" id="rNext" hidden aria-label="Next step">Next ▶</button></div>
+   <p class="muted" id="rStat" aria-live="polite"></p>
+   <p class="muted rtotal" id="rTotal"></p>
+   <ol class="rlist" id="rList"></ol>
   </div>
   <div class="chg" id="chg" role="group" aria-labelledby="chgH">
    <h2 id="chgH">One-minute changes</h2>
@@ -67,7 +78,7 @@
    <div class="chglist" id="cListBox" hidden><h3>Your pairs</h3><p class="muted">Most recent first. The bars are your last seven scores. Tap a pair to practise it again.</p><div id="cList"></div></div>
    <div class="chgstart"><span class="lab">Good first pairs</span><span class="grp" id="cStart"></span></div>
   </div>
-  <div class="pr-pick" role="group" aria-label="Choose a drill">
+  <div class="pr-pick" id="prPick" role="group" aria-label="Choose a drill">
    <div class="pr-stage lv-beg"><h2>First steps</h2><div class="pr-chips">
     <button type="button" class="pr-chip" data-d="dNote" data-fn="noteDrill"><b>Name the note</b><span>Find any note on the two bass strings.</span><em>From chapter 1</em></button>
     <button type="button" class="pr-chip" data-d="dEar" data-fn="earDrill"><b>Hear the interval</b><span>Two notes, one after the other. How far apart?</span><em>From chapter 1</em></button>
@@ -122,6 +133,7 @@ document.querySelector('.pr-pick').addEventListener('click',e=>{const b=e.target
 })();
 </script>
 <script src="changes.js?v=1"></script>
+<script src="routine.js?v=1"></script>
 <script src="midi.js?v=3"></script>
 </body>
 </html>

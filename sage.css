@@ -386,3 +386,27 @@ body[data-theme="sage"] .chgrow{display:grid;grid-template-columns:1fr auto auto
 @media (prefers-reduced-motion:reduce){.chgtap.pop{animation:none}.chgbar i{transition:none}}
 .jsolo{margin:4px 0 12px;color:var(--muted)}
 .jsolo a{color:var(--acc);font-weight:600}
+/* practice routine */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rtn{margin:18px 0;padding:18px 18px 20px;background:#fff;border-radius:22px}
+.rtn h2{font:400 1.5rem/1.1 var(--display);color:var(--ink);margin:0 0 6px}
+.rtn>p{color:var(--muted);max-width:62ch}
+.rclock{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-top:12px}
+.rtime{font:400 3.2rem/1 var(--display);font-variant-numeric:tabular-nums;color:var(--ink)}
+.rtn.run .rtime{color:var(--acc)}
+.rnow{font-weight:600;color:var(--ink)}
+.rbar{height:6px;border-radius:3px;background:var(--t-green);overflow:hidden;margin:10px 0 12px}
+.rbar i{display:block;height:100%;width:calc(var(--done,0) * 100%);background:var(--acc);transition:width .25s linear}
+.rtn .jgo button[hidden]{display:none}
+.rtotal{margin:0 0 6px}
+.rlist{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:r}
+.rlist li{counter-increment:r;position:relative;padding:12px 14px 12px 50px;border-radius:14px;background:#f7f9f6;border:1px solid var(--line)}
+.rlist li::before{content:counter(r);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 .85rem var(--body);background:var(--t-lilac);color:var(--ink)}
+.rlist li.now{background:#fff;box-shadow:0 0 0 2px var(--acc) inset}
+.rlist li.now::before{background:var(--acc);color:#fff}
+.rlist li.done{opacity:.6}.rlist li.done::before{content:"✓";background:var(--t-green)}
+.rhead{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.rhead b{font-weight:600}.rhead span{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rlist p{margin:4px 0 6px;color:var(--muted);font-size:.95rem;line-height:1.4}
+.rlist a{color:var(--acc);font-weight:600}
+@media (prefers-reduced-motion:reduce){.rbar i{transition:none}}
