@@ -8,7 +8,7 @@ const T=[
 ['Add9 chord','A major or minor chord with the 9th (the 2nd an octave up) added on top, and no 7th. Cadd9 is C, E, G, D.',[['Chord finder','chord-finder.html?chord=Cadd9'],C(4)]],
 ['Arpeggio','The notes of a chord played one at a time instead of together.',[['Arpeggio library','arpeggios.html'],['Fingerpicking patterns','pick.html']]],
 ['Bar (measure)','A short, equal slice of music marked off by lines. In 4/4 each bar holds four beats.',[['Rhythm reader','rhythm.html'],C(2)]],
-['Barre chord','A chord where one finger presses several strings across the same fret. It lets one shape move to any key.',[['Chord finder','chord-finder.html?chord=F'],['Chord quiz','chordquiz.html?lvl=3'],C(4)]],
+['Barre chord','A chord where one finger presses several strings across the same fret. It lets one shape move to any key.',[['Barre chords','barre.html?r=5'],['Chord finder','chord-finder.html?chord=F'],C(4)]],
 ['Bend','Pushing a string sideways while fretting it so the note rises in pitch. In tab, 7b9 means bend fret 7 up to the sound of fret 9.',[['Guitar licks','licks.html'],['Tab player','tab.html']]],
 ['Blue note','The ♭5 added to the minor pentatonic to make the blues scale. In A it is E♭.',[['12-bar blues','blues.html'],C(6)]],
 ['Borrowed chord','A chord taken from the parallel key, such as ♭VI or iv from C minor used in C major.',[C(9)]],
