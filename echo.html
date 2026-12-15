@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play it back · Fret &amp; Key</title>
+<meta name="description" content="An ear trainer for guitar: hear a short melody from one scale box, then find it on the neck by ear, note by note.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="home.css?v=27">
+<link rel="stylesheet" href="sage.css?v=28">
+<meta name="theme-color" content="#eef1ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+#ec .ecrow{display:flex;flex-wrap:wrap;gap:6px}
+#ecKey{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#ecPos{display:flex;gap:6px;flex-wrap:wrap}
+#ecNeck{overflow-x:auto;margin:10px 0 4px}
+#ecNeck svg{min-width:360px;width:100%;height:auto;max-height:260px}
+#ec .ecdots{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+#ec .ecdot{min-width:2.4em;height:2.4em;padding:0 6px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-weight:600;border:2px dashed var(--muted);opacity:.7}
+#ec .ecdot.got{border:2px solid #2f7d55;background:#2f7d55;color:#fff;opacity:1}
+#ec .ecdot.cur{border-style:solid;border-color:var(--acc);opacity:1}
+#ec .ecres{font-size:1.05rem;min-height:1.6em;margin:6px 0}
+#ec .ecbig{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+</style>
+
+</head>
+<body data-home="1" data-tool="1" data-theme="sage">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar" id="top">
+  <div class="tb-in">
+    <a class="brand" href="index.html" aria-label="Fret &amp; Key, all tools"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12.5h26M3 19.5h26" stroke="currentColor" stroke-width="1.2" opacity=".6"/><path d="M11.5 6v20M20.5 6v20" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="3.2" fill="var(--acc)"/></svg><span class="brand-word">Fret &amp; Key</span></a>
+    <div class="metro2" role="group" aria-label="Metronome">
+      <button type="button" class="mplay" id="mPlay" aria-pressed="false" aria-label="Start the metronome">▶</button>
+      <div class="mbpm">
+        <button type="button" id="mDn" aria-label="1 bpm slower">−</button>
+        <label class="mbpmnum"><input type="number" id="mBpm" min="30" max="260" inputmode="numeric" aria-label="Tempo in beats per minute"><span class="munit" id="mUnit">bpm</span></label>
+        <button type="button" id="mUp" aria-label="1 bpm faster">+</button>
+      </div>
+      <div class="msig" id="mSig" role="group" aria-label="Time signature"><div class="msrow"><button type="button" id="mTopDn" aria-label="Fewer beats in a bar">−</button><b id="mTop" title="Beats in a bar">4</b><button type="button" id="mTopUp" aria-label="More beats in a bar">+</button></div><div class="msrow"><button type="button" id="mBotDn" aria-label="Longer note gets the beat">−</button><b id="mBot" title="The note that gets the beat">4</b><button type="button" id="mBotUp" aria-label="Shorter note gets the beat">+</button></div></div>
+      <span class="mdots" id="mDots" aria-hidden="true"></span><span class="mcount" id="mCount" aria-live="off"></span>
+      <button type="button" class="mmore" id="mMore" aria-expanded="false" aria-controls="mExtra" aria-label="More metronome settings"><span aria-hidden="true">•••</span></button>
+      <div class="mextra" id="mExtra">
+        <span class="mstep"><button type="button" id="mDn5" aria-label="5 bpm slower">−5</button><button type="button" id="mUp5" aria-label="5 bpm faster">+5</button></span>
+        <input type="range" id="mSlide" min="30" max="260" aria-label="Tempo slider">
+        <span class="mtempo" id="mTempoName"></span>
+        <label class="mlab">Clicks <select id="mSub" aria-label="Clicks per beat"></select></label>
+        <button type="button" id="mAcc" aria-pressed="true" title="Louder click on beat 1 and on each group">Accent</button>
+        <button type="button" id="mTap" title="Tap this button in time to set the tempo">Tap tempo</button>
+        <button type="button" id="mRamp" aria-pressed="false" title="Practise getting faster: the tempo goes up a little every 4 bars">Speed up: off</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<main id="main" class="toolmain">
+<p class="crumb"><a href="index.html">All tools</a></p>
+<section class="toolsec toolpage xtool">
+  <div class="toolhead"><h1 class="tooltitle">Play it back</h1>
+  <p class="sub">Hear a short melody, then find it on the neck. This is the skill behind working out songs and solos by ear. Every melody comes from one box of the scale, starts on a note you are shown, and you tap the rest in order. Any spot on the neck with the right pitch counts.</p></div>
+<div class="card" id="ec">
+  <h2 class="jh">Scale</h2>
+  <div class="ecrow" id="ecScale" role="group" aria-label="Scale"></div>
+  <h2 class="jh">Key</h2>
+  <div id="ecKey" role="group" aria-label="Key"></div>
+  <h2 class="jh">Position</h2>
+  <div id="ecPos" role="group" aria-label="Position in the scale"></div>
+  <h2 class="jh">Level</h2>
+  <div class="jpres" id="ecLv" role="group" aria-label="Level"></div>
+  <p class="muted" id="ecWhere"></p>
+  <div class="ecbig"><button type="button" class="pbtn jgobtn" id="ecHear">▶ Hear it</button><button type="button" id="ecSlow">Slower</button><button type="button" id="ecBoxHear">Hear the box</button><button type="button" id="ecBox" aria-pressed="true">Show the box</button></div>
+  <div class="ecdots" id="ecDots" role="img"></div>
+  <p class="ecres" id="ecRes" aria-live="polite"></p>
+  <div id="ecNeck" class="fbneck"></div>
+  <div class="ecbig"><button type="button" id="ecShow" hidden>Show me</button><button type="button" class="pbtn" id="ecNext" hidden>Next melody</button></div>
+  <p class="muted" id="ecScore" aria-live="polite"></p>
+</div>
+<div class="card tutips">
+  <h2>How to get better at this</h2>
+  <ul>
+    <li>Sing the melody back first, even quietly. If you can sing it, you can find it.</li>
+    <li>Ask one question per note: does it go up or down, and is it a small step or a jump? The hint after a wrong note answers the first one for you.</li>
+    <li>Press Hear the box before you start. It plays every note in the box, low to high and back, so your ear knows the notes on offer.</li>
+    <li>Darker dots on the neck are the home note of the key. Most melodies start or end there.</li>
+    <li>When it gets easy, turn off Show the box, move to another position, or go up a level.</li>
+    <li>Sing scale degrees in the <a href="ear-trainer.html">Ear trainer</a>, and see each box whole in the <a href="scale-finder.html">Scale finder</a>.</li>
+  </ul>
+</div>
+</section>
+<footer class="foot"><a href="index.html">All tools</a><a href="ear-trainer.html">Ear trainer</a><a href="#top">Back to top</a></footer>
+</main>
+<script src="common.js?v=14"></script>
+<script src="neck.js?v=3"></script>
+<script src="home.js?v=46"></script>
+<script src="echo.js?v=1"></script>
+<script src="midi.js?v=3"></script>
+</body>
+</html>
