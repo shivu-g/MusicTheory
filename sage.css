@@ -441,3 +441,4 @@ body[data-theme="sage"] .mx .mc{height:30px;font-size:.85rem}
 body[data-theme="sage"] #eqAns{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
 body[data-theme="sage"] .etb.ok{background:var(--go);border-color:var(--go);color:#fff}
 body[data-theme="sage"] .etb:disabled:not(.ok):not(.bad){opacity:.55}
+body[data-theme="sage"] .etb.ok:disabled,body[data-theme="sage"] .etb.bad:disabled{opacity:1}
