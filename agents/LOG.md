@@ -153,4 +153,4 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Dec 15 ~00:34Z: Home Practice tile now says "A daily routine, a chord-change timer and quick theory drills." Chapter 6 links the Progression player in A minor for soloing practice.
 - 00:35Z Dec 15: wide teaching tables (ch 1 interval ladder and interval table, ch 9 seventh-chord grid, ch 10 modes table) now fit at phone width instead of scrolling sideways. Checked live at 500px. sage.css v26.
 - 00:36Z Dec 15: transposer gets a Strum along link that opens the song in the progression player in the new key (shown when every chord is a plain triad or 7th the player knows). home.js v42.
-- 12-15 00:41Z Scale finder: Position picker (Whole neck or 1 to N) for 5- and 7-note scales, dims the rest of the neck, Play plays the position (home.js v43).
+- 12-15 00:41Z Scale finder: Position picker (Whole neck or 1 to N) for 5- and 7-note scales, dims the rest of the neck, Play plays the position (home.js v43; v44 shades the position and scrolls it into view on phones).

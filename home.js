@@ -349,7 +349,9 @@ function sfDraw(x){if(!x){$('sfTitle').textContent='';$('sfInfo').textContent=''
  if(has('sfPos')){$('sfPosRow').hidden=!ps.length;if(ps.length)btns('sfPos',['Whole neck'].concat(ps.map((_,i)=>String(i+1))),pi,i=>{SF.pos=i;sfSave();sfDraw(x)});
   $('sfPosCap').textContent=!ps.length?'':pp?`Position ${pi} starts at fret ${pp[0].f} on the low E string, with ${x.iv.length===5?'two':'three'} notes on each string. Play it from the lowest note up.`:`Each position is one hand shape, ${x.iv.length===5?'two':'three'} notes on each string. Position 1 starts on the home note.`}
  let dots=scaleDots(x.r,map,null,nf);if(pp){const on=new Set(pp.map(d=>d.s+':'+d.f));dots.forEach(d=>{d.dim=!on.has(d.s+':'+d.f)})}
- neck('sfNeck',dots,rn+' '+x.name+(pp?', position '+pi:'')+' on the fretboard',{frets:nf});
+ const fs=pp?pp.map(d=>d.f):[],lo=pp?Math.min(...fs):0,hi=pp?Math.max(...fs):0;
+ neck('sfNeck',dots,rn+' '+x.name+(pp?', position '+pi+', frets '+lo+' to '+hi:'')+' on the fretboard',pp?{frets:nf,win:[lo,hi]}:{frets:nf});
+ if(pp){const w=$('sfNeck').parentElement;w.scrollLeft=Math.max(0,(60+(Math.max(lo,1)-1)*792/nf)/880*w.scrollWidth-24)}
  const pm={};x.iv.concat([12]).forEach((v,i)=>{const m=60+x.r+v;const lab=i===x.iv.length?dl[0]:dl[i];pm[m]=[lab,v%12===0?'root':sSel.has(mod12(x.r+v))?'go':'perfect']});
  keys('sfPiano',pm,48,83,rn+' '+x.name);
  $('sfPlayBtn').hidden=false;$('sfPlayBtn').textContent=pp?'▶ Play position '+pi:'▶ Play scale';$('sfPlayBtn').dataset.play='m:'+(pp?pp.map(d=>LOWM[d.s]+d.f):x.iv.concat([12]).map(v=>48+x.r+v)).join(',')}
