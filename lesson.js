@@ -62,7 +62,7 @@
   for(var bi=0;bi<blocks.length&&n<MAXLINKS;bi++){var blk=blocks[bi];
    if(blk.closest('.quiz,.trytool,.toc,.needs,.deeprow,nav,button,a,label,figure,.ctl,.gpop'))continue;
    var walker=document.createTreeWalker(blk,NodeFilter.SHOW_TEXT,null),nodes=[],nd;
-   while(nd=walker.nextNode()){if(nd.parentNode.closest('a,button,code,svg,b.no-gl,h1,h2,h3,h4,.quiz'))continue;nodes.push(nd)}
+   while(nd=walker.nextNode()){if(nd.parentNode.closest('a,button,code,svg,label,b.no-gl,h1,h2,h3,h4,.quiz'))continue;nodes.push(nd)}
    nodes.forEach(function(tn){if(n>=MAXLINKS)return;var txt=tn.nodeValue,m,last=0,frag=null;re.lastIndex=0;
     while((m=re.exec(txt))&&n<MAXLINKS){var t=find(m[2]);if(!t||used[t[0]])continue;used[t[0]]=1;n++;
      frag=frag||document.createDocumentFragment();var st=m.index+m[1].length;
