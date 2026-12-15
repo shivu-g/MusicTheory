@@ -324,7 +324,7 @@ function gtrPicker(id,names,state,tap){const el=$(id);if(!el)return;const N=12,x
   if(on)dots+=`<circle cx="${x}" cy="${y}" r="11.5" fill="${on==='home'?'var(--root)':'var(--go)'}"${on==='home'?' stroke="var(--ink)" stroke-width="2"':''}/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="12" font-weight="700" fill="${on==='home'?'var(--root-ink)':'#10140f'}">${esc(names[p])}</text>`}
  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Guitar neck. Tap a spot to switch that note on or off.">`+lefty(s+`<g style="pointer-events:none">${dots}</g>`+hit,W)+'</svg>';
  if(!el._wired){el._wired=1;el.addEventListener('click',e=>{const r=e.target.closest('.gp');if(!r)return;const p=+r.dataset.pc;tone(+r.dataset.m,0,.6);el._tap(p)})}el._tap=tap}
-function sfRender(){if(!has('sfNotes'))return;try{const a=[...sSel].sort((x,y)=>x-y);history.replaceState(null,'',(a.length?'?notes='+a.join('-')+(SF.home>=0?'&home='+SF.home:''):location.pathname)+location.hash)}catch(e){}const names=NAMESETS[SF.names];
+function sfRender(){if(!has('sfNotes'))return;try{const a=[...sSel].sort((x,y)=>x-y);history.replaceState(null,'',(a.length?'?notes='+a.join('-')+(SF.home>=0?'&home='+SF.home:'')+(SF.pos?'&pos='+SF.pos:''):location.pathname)+location.hash)}catch(e){}const names=NAMESETS[SF.names];
  noteStrip('sfNotes',names,p=>sSel.has(p)?(SF.home===p?'home':'on'):'',p=>{sSel.has(p)?sSel.delete(p):sSel.add(p);if(sSel.has(p))tone(60+p,0,.6);SF.pick=null;sfRender()},'Notes you are playing');
  nameTog('sfNames',SF.names,i=>{SF.names=i;sfRender()});
  if(has('sfPickOn')){btns('sfPickOn',['Piano','Guitar'],SF.on==='g'?1:0,i=>{SF.on=i?'g':'p';sfRender()});$('sfNotes').hidden=SF.on==='g';$('sfGtrWrap').hidden=SF.on!=='g';
@@ -346,7 +346,7 @@ function sfDraw(x){if(!x){$('sfTitle').textContent='';$('sfInfo').textContent=''
  $('sfTitle').textContent=rn+' '+x.name;$('sfInfo').textContent='Notes: '+nn.join(' ')+'  ·  Degrees: '+dl.join(' ');
  const map={};x.iv.forEach((v,i)=>{const p=mod12(x.r+v);map[v]=[dl[i],v===0?'root':sSel.has(p)?'go':'perfect']});
  const ps=sfPositions(x),pi=SF.pos>=1&&SF.pos<=ps.length?SF.pos:0,pp=pi?ps[pi-1]:null,nf=pp?Math.max(15,...pp.map(d=>d.f)):15;
- if(has('sfPos')){$('sfPosRow').hidden=!ps.length;if(ps.length)btns('sfPos',['Whole neck'].concat(ps.map((_,i)=>String(i+1))),pi,i=>{SF.pos=i;sfSave();sfDraw(x)});
+ if(has('sfPos')){$('sfPosRow').hidden=!ps.length;if(ps.length)btns('sfPos',['Whole neck'].concat(ps.map((_,i)=>String(i+1))),pi,i=>{SF.pos=i;sfRender()});
   $('sfPosCap').textContent=!ps.length?'':pp?`Position ${pi} starts at fret ${pp[0].f} on the low E string, with ${x.iv.length===5?'two':'three'} notes on each string. Play it from the lowest note up.`:`Each position is one hand shape, ${x.iv.length===5?'two':'three'} notes on each string. Position 1 starts on the home note.`}
  let dots=scaleDots(x.r,map,null,nf);if(pp){const on=new Set(pp.map(d=>d.s+':'+d.f));dots.forEach(d=>{d.dim=!on.has(d.s+':'+d.f)})}
  const fs=pp?pp.map(d=>d.f):[],lo=pp?Math.min(...fs):0,hi=pp?Math.max(...fs):0;
@@ -364,7 +364,7 @@ function initScales(){if(!has('sfNotes'))return;
  if(has('sfKeys'))$('sfKeys').addEventListener('click',e=>{const k=e.target.closest('[data-pc]');if(!k)return;const p=+k.dataset.pc;sSel.has(p)?sSel.delete(p):sSel.add(p);SF.pick=null;sfRender()});
  $('sfHome').addEventListener('change',e=>{SF.home=+e.target.value;SF.pick=null;sfRender()});
  $('sfClear').onclick=()=>{sSel.clear();SF.home=-1;SF.pick=null;sfRender()};
- const qp=new URLSearchParams(location.search),qn=qp.get('notes');if(qn&&/^\d{1,2}(-\d{1,2}){0,11}$/.test(qn)){const ns=qn.split('-').map(Number).filter(n=>n>=0&&n<12);if(ns.length){sSel.clear();ns.forEach(n=>sSel.add(n));const h=parseInt(qp.get('home'),10);SF.home=h>=0&&h<12&&sSel.has(h)?h:-1;SF.pick=null;if(has('sfHome'))$('sfHome').value=String(SF.home)}}
+ const qp=new URLSearchParams(location.search),qn=qp.get('notes');if(qn&&/^\d{1,2}(-\d{1,2}){0,11}$/.test(qn)){const ns=qn.split('-').map(Number).filter(n=>n>=0&&n<12);if(ns.length){sSel.clear();ns.forEach(n=>sSel.add(n));const h=parseInt(qp.get('home'),10);SF.home=h>=0&&h<12&&sSel.has(h)?h:-1;SF.pick=null;if(has('sfHome'))$('sfHome').value=String(SF.home)}const pq=parseInt(qp.get('pos'),10);SF.pos=pq>=1&&pq<=7?pq:0}
  // MIDI: every note you play is added to the selection
  document.addEventListener('fkmidi',ev=>{const n=ev.detail.on;if(n==null)return;const p=mod12(n);sSel.has(p)?sSel.delete(p):sSel.add(p);SF.pick=null;sfRender()});
  sfRender()}
