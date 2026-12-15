@@ -97,10 +97,13 @@ function backing(t,dur,bar){const ch=B.L.ch.split(' to ')[bar>0&&B.L.ch.includes
 // ---------- playing ----------
 const J={on:false,ph:'wait',beat:0,watch:0,started:false};
 const later=(t,f)=>setTimeout(()=>{if(J.on)f()},Math.max(0,(t-ac.currentTime)*1000));
-function light(c,t){later(t,()=>{document.querySelectorAll('#lkTab .lkcell.now').forEach(el=>el.classList.remove('now'));
- document.querySelectorAll('#lkTab .lkcell[data-c="'+c+'"]').forEach(el=>el.classList.add('now'));
- document.querySelectorAll('#lkNeck g.now').forEach(el=>el.classList.remove('now'));
- B.ns.filter(n=>n.c===c).forEach(n=>{const g=document.querySelector('#lkNeck g[data-play="m:'+n.m+'"]');if(g)g.classList.add('now')})})}
+function light(c,t){later(t,()=>{const hit=B.ns.filter(n=>n.c===c);
+ document.querySelectorAll('#lkTab .lkcount .lkcell.now').forEach(el=>el.classList.remove('now'));
+ const cnt=document.querySelector('#lkTab .lkcount .lkcell[data-c="'+c+'"]');if(cnt)cnt.classList.add('now');
+ if(!hit.length)return; // a held note stays lit until the next note starts
+ document.querySelectorAll('#lkTab .lkcell.hit.now,#lkNeck g.now').forEach(el=>el.classList.remove('now'));
+ document.querySelectorAll('#lkTab .lkcell.hit[data-c="'+c+'"]').forEach(el=>el.classList.add('now'));
+ hit.forEach(n=>{const g=document.querySelector('#lkNeck g[data-play="m:'+n.m+'"]');if(g)g.classList.add('now')})})}
 function tick(t,i,pb,td,lv){if(!J.on||lv<0)return;
  if(J.ph==='wait'){if(i!==0)return;if(st.cnt){J.ph='count';$('lkStat').textContent='Count in: 1 bar';return}J.ph='play';J.beat=0}
  else if(J.ph==='count'){if(i!==0)return;J.ph='play';J.beat=0}
