@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 const root=$('hm');if(!root)return;
-const NN=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
+const NN=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
 const nn=m=>NN[m%12]+(Math.floor(m/12)-1);
 const H=[{f:12,x:12,add:12,iv:'octave',fam:'root',where:'right over the 12th fret wire',easy:1},
  {f:7,x:7,add:19,iv:'octave and a 5th',fam:'perfect',where:'over the 7th fret wire (the 19th gives the same note)',easy:1},
