@@ -16,7 +16,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const R={right:0,tries:0,streak:0,q:null,t0:0,times:[],lock:false,marks:[]};
 const lab=pc=>NAT.includes(pc)?SH[pc]:SH[pc]+'/'+FL[pc];
 
-function cells(){const [a,b]=RANGES[st.rng],out=[];st.str.forEach((on,s)=>{if(!on)return;for(let f=a;f<=b;f++){const pc=(OPEN[s]+f)%12;if(!st.nat||NAT.includes(pc))out.push({s,f,pc})}});return out}
+function cells(){const [a,b]=RANGES[st.rng],out=[];st.str.forEach((on,s)=>{if(!on)return;for(let f=Math.max(1,a);f<=b;f++){const pc=(OPEN[s]+f)%12;if(!st.nat||NAT.includes(pc))out.push({s,f,pc})}});return out}
 function draw(){const [a,b]=RANGES[st.rng],n=b-a+1,open=a===0,fw=open?Math.max(44,600/n):Math.max(48,600/n),x0=open?62:40,sh=34,y0=22,W=x0+(open?n-1:n)*fw+14,Hh=y0+5*sh+30;
  const X=f=>open?(f===0?x0-22:x0+(f-.5)*fw):x0+(f-a+.5)*fw,Y=s=>y0+s*sh;
  let g=`<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Guitar neck, frets ${a} to ${b}">`;
@@ -30,7 +30,7 @@ function draw(){const [a,b]=RANGES[st.rng],n=b-a+1,open=a===0,fw=open?Math.max(4
  // tap targets
  for(let s=0;s<6;s++)for(let f=a;f<=b;f++){const on=st.str[s];g+=`<rect class="fbcell${on?'':' off'}" data-s="${s}" data-f="${f}"${on?` role="button" aria-label="${SNAME[s]} string, fret ${f}"`:''} x="${X(f)-(f===0&&open?18:fw/2)}" y="${Y(s)-sh/2}" width="${f===0&&open?36:fw}" height="${sh}" fill="transparent"/>`}
  g+='<g id="fbMarks"></g></svg>';$('fbNeck').innerHTML=g;R.X=X;R.Y=Y;marks()}
-function marks(){const el=document.getElementById('fbMarks');if(!el)return;el.innerHTML=R.marks.map(k=>`<g class="fbm ${k.c}"><circle cx="${R.X(k.f)}" cy="${R.Y(k.s)}" r="13"/><text x="${R.X(k.f)}" y="${R.Y(k.s)+4.5}" text-anchor="middle">${k.t||''}</text></g>`).join('')}
+function marks(){const el=document.getElementById('fbMarks');if(!el)return;el.innerHTML=R.marks.map(k=>`<g class="fbm ${k.c}"><circle cx="${R.X(k.f)}" cy="${R.Y(k.s)}" r="15"/><text x="${R.X(k.f)}" y="${R.Y(k.s)+4.5}" text-anchor="middle">${k.t||''}</text></g>`).join('')}
 
 function pick(){const c=cells();if(!c.length)return null;let q;
  for(let k=0;k<20;k++){q=c[Math.floor(Math.random()*c.length)];if(!R.q||q.s!==R.q.s||q.pc!==R.q.pc)break}
@@ -62,7 +62,7 @@ $('fbNeck').addEventListener('click',e=>{const c=e.target.closest('.fbcell');if(
  answer((OPEN[s]+f)%12===R.q.pc,s,f)});
 $('fbAns').addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(!b||R.lock||!R.q)return;const pc=+b.dataset.pc;answer(pc===R.q.pc,R.q.s,R.q.f,pc);sound(R.q.s,R.q.f)});
 
-function ctls(){btns('fbMode',['Find it','Name it'],st.mode==='name'?1:0,i=>{st.mode=i?'name':'find';save();ctls();next()});
+function ctls(){btns('fbMode',['Find it','Name it'],st.mode==='name'?1:0,i=>{st.mode=i?'name':'find';save();ctls();score_reset();next()});
  const el=$('fbStr');el.innerHTML=SNAME.map((n,s)=>`<button type="button" data-s="${s}" aria-pressed="${!!st.str[s]}">${n}</button>`).join('');
  el.onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const s=+b.dataset.s;st.str[s]=!st.str[s];if(!st.str.some(Boolean))st.str[s]=true;save();ctls();draw();next()};
  btns('fbRng',RANGES.map(r=>r[2]),st.rng,i=>{st.rng=i;save();ctls();draw();next()});
