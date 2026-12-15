@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Note reader · Fret &amp; Key</title>
+<meta name="description" content="Learn to read notes on the staff for guitar. Name each note, or find where it is played on the neck, from first position to the 12th fret.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="home.css?v=27">
+<link rel="stylesheet" href="sage.css?v=28">
+<meta name="theme-color" content="#eef1ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body data-home="1" data-tool="1" data-theme="sage">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar" id="top">
+  <div class="tb-in">
+    <a class="brand" href="index.html" aria-label="Fret &amp; Key, all tools"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12.5h26M3 19.5h26" stroke="currentColor" stroke-width="1.2" opacity=".6"/><path d="M11.5 6v20M20.5 6v20" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="3.2" fill="var(--acc)"/></svg><span class="brand-word">Fret &amp; Key</span></a>
+    <div class="metro2" role="group" aria-label="Metronome">
+      <button type="button" class="mplay" id="mPlay" aria-pressed="false" aria-label="Start the metronome">▶</button>
+      <div class="mbpm">
+        <button type="button" id="mDn" aria-label="1 bpm slower">−</button>
+        <label class="mbpmnum"><input type="number" id="mBpm" min="30" max="260" inputmode="numeric" aria-label="Tempo in beats per minute"><span class="munit" id="mUnit">bpm</span></label>
+        <button type="button" id="mUp" aria-label="1 bpm faster">+</button>
+      </div>
+      <div class="msig" id="mSig" role="group" aria-label="Time signature"><div class="msrow"><button type="button" id="mTopDn" aria-label="Fewer beats in a bar">−</button><b id="mTop" title="Beats in a bar">4</b><button type="button" id="mTopUp" aria-label="More beats in a bar">+</button></div><div class="msrow"><button type="button" id="mBotDn" aria-label="Longer note gets the beat">−</button><b id="mBot" title="The note that gets the beat">4</b><button type="button" id="mBotUp" aria-label="Shorter note gets the beat">+</button></div></div>
+      <span class="mdots" id="mDots" aria-hidden="true"></span><span class="mcount" id="mCount" aria-live="off"></span>
+      <button type="button" class="mmore" id="mMore" aria-expanded="false" aria-controls="mExtra" aria-label="More metronome settings"><span aria-hidden="true">•••</span></button>
+      <div class="mextra" id="mExtra">
+        <span class="mstep"><button type="button" id="mDn5" aria-label="5 bpm slower">−5</button><button type="button" id="mUp5" aria-label="5 bpm faster">+5</button></span>
+        <input type="range" id="mSlide" min="30" max="260" aria-label="Tempo slider">
+        <span class="mtempo" id="mTempoName"></span>
+        <label class="mlab">Clicks <select id="mSub" aria-label="Clicks per beat"></select></label>
+        <button type="button" id="mAcc" aria-pressed="true" title="Louder click on beat 1 and on each group">Accent</button>
+        <button type="button" id="mTap" title="Tap this button in time to set the tempo">Tap tempo</button>
+        <button type="button" id="mRamp" aria-pressed="false" title="Practise getting faster: the tempo goes up a little every 4 bars">Speed up: off</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="toolmain">
+<p class="crumb"><a href="index.html">All tools</a></p>
+<section class="toolsec toolpage xtool">
+  <div class="toolhead"><h1 class="tooltitle">Note reader</h1>
+  <p class="sub">Learn to read notes on the staff the way guitar music is written. Name each note, or find where you play it on the neck. A few minutes a day and you will read a melody without counting lines.</p></div>
+<div class="card" id="nr">
+  <div class="ctl"><span class="grp seg" id="nrMode"></span></div>
+  <div class="pickrow small"><span class="lab">Level</span><span class="grp chips" id="nrLvl"></span></div>
+  <p class="cap" id="nrAbout"></p>
+  <p class="nrask" id="nrAsk" aria-live="polite"></p>
+  <div class="nrstaff" id="nrStaff"></div>
+  <div class="nropts" id="nrOpts"></div>
+  <div class="nrneck" id="nrNeckWrap" hidden><div class="fbneck" id="nrNeck"></div></div>
+  <p class="cap nrres" id="nrRes" aria-live="polite"></p>
+  <div class="ctl plays"><button type="button" class="pbtn" id="nrHear">▶ Hear it</button><button type="button" class="pbtn" id="nrShow" hidden>Show me</button><button type="button" class="pbtn go" id="nrRun" aria-pressed="false">▶ 60-second run</button></div>
+  <p class="cap nrclock" id="nrClock" aria-live="polite"></p>
+  <p class="cap">On a computer you can press the letter keys C to B to answer in the first two levels.</p>
+</div>
+<div class="card tutips">
+  <h2>How to read notes for guitar</h2>
+  <ul>
+    <li>The five lines, from the bottom up, are E, G, B, D and F. The four spaces spell F, A, C, E.</li>
+    <li>The small 8 under the clef means the guitar sounds one octave lower than written. All guitar music is written this way, so the notes fit on the staff.</li>
+    <li>Notes beyond the staff sit on short extra lines called ledger lines. The open low E string is on the third ledger line below.</li>
+    <li>A sharp (♯) raises a note by one fret and a flat (♭) lowers it by one fret. Both last until the end of the bar.</li>
+  </ul>
+  <div class="nrref" id="nrLines"></div>
+  <p class="cap">The lines and spaces of the treble staff.</p>
+  <div class="nrref" id="nrOpenRef"></div>
+  <p class="cap">The six open strings, from low E to high e.</p>
+  <p>To learn where every note sits on the neck, try <a href="fretboard.html">Fretboard notes</a>. To read rhythm as well as pitch, try the <a href="rhythm.html">Rhythm reader</a>. Chapter 1 of <a href="learning.html">Learning</a> covers note names.</p>
+</div>
+</section>
+<footer class="foot"><a href="index.html">All tools</a><a href="practice.html">Practice</a><a href="#top">Back to top</a></footer>
+</main>
+<style>
+.nrask{text-align:center;font-weight:600;margin:14px 0 4px}
+.nrstaff{background:var(--wood);border-radius:12px;padding:4px;margin:8px auto 6px;max-width:380px;color:var(--ink)}
+.nrsvg{display:block;width:100%;height:auto;color:inherit}
+.nrstaff .nrok{color:var(--go)}
+.nr8{font:600 13px var(--body,system-ui);fill:var(--ink);text-anchor:middle}
+.nrlab{font:600 12px var(--body,system-ui);fill:var(--muted);text-anchor:middle}
+.nropts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:380px;margin:8px auto}
+.nropts.seven{grid-template-columns:repeat(4,1fr)}
+.nropts button{padding:12px 4px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font:600 1.15rem var(--body,system-ui);color:var(--ink);cursor:pointer}
+.nropts button.ok{background:var(--go);border-color:var(--go);color:#fff}
+.nropts button.bad{border-color:var(--tritone);color:var(--tritone);opacity:.7}
+.nrneck{overflow-x:auto;margin:6px 0}
+.nrneck svg{display:block;width:100%;min-width:300px;height:auto}
+.nrneck .fbcell:focus{outline:none}.nrneck .fbcell:focus-visible{fill:rgba(122,31,75,.14)}
+.nrres{min-height:2.8em;text-align:center}
+.nrclock{text-align:center;font-weight:600;min-height:1.3em}
+.nrref{background:var(--wood);border-radius:12px;padding:4px;max-width:420px;color:var(--ink);margin-top:10px}
+</style>
+<script src="common.js?v=14"></script>
+<script src="neck.js?v=3"></script>
+<script src="home.js?v=46"></script>
+<script src="notereader.js?v=1"></script>
+<script src="midi.js?v=3"></script>
+</body>
+</html>
