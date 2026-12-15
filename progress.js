@@ -8,7 +8,7 @@ const maxOf=o=>{if(typeof o==='number')return o;if(!o||typeof o!=='object')retur
 const rows=[];
 // Learning: checkpoint ticks are stored as { 'ch3-0': true, ... }
 const P=get('gtm_progress_v2')||{},ticks=Object.keys(P).filter(k=>P[k]===true&&/^ch\d+-\d+$/.test(k));
-if(ticks.length){const chs=new Set(ticks.map(k=>k.split('-')[0]));rows.push(['Learning','learning.html',ticks.length+' checkpoint item'+(ticks.length>1?'s':'')+' ticked in '+chs.size+' chapter'+(chs.size>1?'s':'')])}
+if(ticks.length){const chs=new Set(ticks.map(k=>k.split('-')[0]));rows.push(['Learning','learning.html',ticks.length+' item'+(ticks.length>1?'s':'')+' ticked, '+chs.size+' chapter'+(chs.size>1?'s':'')])}
 const streak=(name,href,key,field,unit)=>{const s=get(key),m=s?maxOf(s[field||'best']):0;if(m>0)rows.push([name,href,'best streak '+m+(unit||'')])};
 streak('Fretboard notes','fretboard.html','fk-fbt');
 streak('Note reader','notereader.html','fk-notereader');
@@ -23,7 +23,7 @@ const ch=get('fk-changes');if(ch&&ch.pairs){let bk=null,b=0;for(const k in ch.pa
 // finger warm-ups: best clean tempo across exercises
 const WN=['1 2 3 4 up the strings','Finger order','The spider','Hammer-ons and pull-offs'];
 const wl=get('fk-warm-log');if(wl){let best=null;for(const k in wl){(wl[k]||[]).forEach(x=>{if(x&&typeof x.bpm==='number'&&(!best||x.bpm>best.bpm))best={bpm:x.bpm,k}})}
- if(best){const [x,o]=best.k.split('-'),n=WN[+x]||'Warm-up';rows.push(['Finger warm-ups','warmup.html',best.bpm+' bpm, '+n+(o?' '+o.split('').join(' '):'')])}}
+ if(best){const [x,o]=best.k.split('-'),n=WN[+x]||'Warm-up';rows.push(['Finger warm\u2011ups','warmup.html',best.bpm+' bpm, '+n+(o?' '+o.split('').join(' '):'')])}}
 const list=document.getElementById('progList'),none=document.getElementById('progNone');
 if(!rows.length){none.hidden=false;list.hidden=true;return}
 none.hidden=true;list.hidden=false;
