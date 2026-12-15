@@ -26,16 +26,16 @@ function bell(m,t,dur,cents,pk){const c=ctx();try{
  const nd={o,g,stop(){try{o.stop();o2.stop()}catch(e){}}};AUD.nodes.add(nd);o.onended=()=>AUD.nodes.delete(nd)}catch(e){}}
 
 // ---------- the neck, drawn with harmonics sitting on the fret wires ----------
-function drawNeck(){const list=H.filter(h=>st.all||h.easy),W=880,x0=56,fw=(W-x0-20)/12.4,y0=26,sh=30;
+function drawNeck(){const list=H.filter(h=>st.all||h.easy),W=620,x0=40,fw=(W-x0-12)/12.4,y0=26,sh=32;
  const X=f=>x0+f*fw;let s='<rect x="'+x0+'" y="'+(y0-12)+'" width="'+(fw*12.4)+'" height="'+(sh*5+24)+'" rx="4" fill="var(--wood)"/>';
  [3,5,7,9].forEach(f=>s+='<circle cx="'+X(f-.5)+'" cy="'+(y0+sh*2.5)+'" r="5" fill="var(--line)"/>');
  s+='<circle cx="'+X(11.5)+'" cy="'+(y0+sh*1.5)+'" r="5" fill="var(--line)"/><circle cx="'+X(11.5)+'" cy="'+(y0+sh*3.5)+'" r="5" fill="var(--line)"/>';
  for(let f=0;f<=12;f++){s+='<line x1="'+X(f)+'" y1="'+(y0-12)+'" x2="'+X(f)+'" y2="'+(y0+sh*5+12)+'" stroke="'+(f?'var(--string)':'var(--ink)')+'" stroke-width="'+(f?1.5:5)+'"/>';
   if(f)s+='<text x="'+X(f)+'" y="'+(y0+sh*5+30)+'" text-anchor="middle" font-size="12" font-weight="600" fill="var(--muted)">'+f+'</text>'}
  for(let i=0;i<6;i++){s+='<line x1="'+x0+'" y1="'+(y0+i*sh)+'" x2="'+X(12.4)+'" y2="'+(y0+i*sh)+'" stroke="var(--string)" stroke-width="'+(1+(5-i)*.45)+'"/>';
-  s+='<text x="'+(x0-30)+'" y="'+(y0+i*sh+4)+'" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">'+SNM[5-i]+'</text>'}
+  s+='<text x="'+(x0-22)+'" y="'+(y0+i*sh+4)+'" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">'+SNM[5-i]+'</text>'}
  for(let st6=0;st6<6;st6++)list.forEach(h=>{const m=LOWM[st6]+h.add,x=X(h.x),y=y0+(5-st6)*sh,txt=st.lab==='iv'?{12:'R',19:'5',24:'R',28:'3',31:'5'}[h.add]:NN[m%12];
-  s+='<g class="hmdot" tabindex="0" role="button" data-m="'+m+'" aria-label="'+SNM[st6]+' string harmonic at fret '+(h.f===3.2?'3.2':h.f)+': '+nn(m)+'"><circle cx="'+x+'" cy="'+y+'" r="12" fill="var(--paper,#fff)" stroke="'+col(h.fam)+'" stroke-width="3"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="'+(txt.length>2?9:11)+'" font-weight="700" fill="var(--ink)">'+txt+'</text></g>'});
+  s+='<g class="hmdot" tabindex="0" role="button" data-m="'+m+'" aria-label="'+SNM[st6]+' string harmonic at fret '+(h.f===3.2?'3.2':h.f)+': '+nn(m)+'"><circle cx="'+x+'" cy="'+y+'" r="13" fill="var(--paper,#fff)" stroke="'+col(h.fam)+'" stroke-width="3"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="'+(txt.length>1?11:13)+'" font-weight="700" fill="var(--ink)">'+txt+'</text></g>'});
  $('hmNeck').innerHTML='<svg viewBox="0 0 '+W+' '+(y0+sh*5+40)+'" role="group" aria-label="Natural harmonics on each string">'+lefty(s,W)+'</svg>';
  $('hmNeck').querySelectorAll('.hmdot').forEach(g=>{const play=()=>{unlockAudio(true);bell(+g.dataset.m,ctx().currentTime+.02,2.6)};g.onclick=play;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play()}}})}
 function drawTable(){const list=H.filter(h=>st.all||h.easy);
