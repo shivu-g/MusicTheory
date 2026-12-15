@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone and modes · Fret &amp; Key</title>
+<meta name="description" content="Play a drone on any note and hear the seven modes against it: formulas, colour notes, parent major scales, the notes on the guitar neck, and a quiz to name modes by ear.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="home.css?v=27">
+<link rel="stylesheet" href="sage.css?v=28">
+<meta name="theme-color" content="#eef1ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+#drone .dctl{display:flex;flex-direction:column;gap:10px;margin:6px 0 12px}
+#drone .dctl .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#dRoot{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#drone .dvol{display:flex;align-items:center;gap:10px}
+#drone .dvol input{flex:1;max-width:260px}
+#drone.playing .jgobtn{animation:dpulse 2.4s ease-in-out infinite}
+@keyframes dpulse{50%{box-shadow:0 0 0 8px rgba(47,143,127,.18)}}
+@media (prefers-reduced-motion:reduce){#drone.playing .jgobtn{animation:none}}
+#dMode{display:flex;flex-wrap:wrap;gap:6px}
+#mode .dname{font:500 1.9rem var(--display);margin:12px 0 2px}
+#dForm{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0}
+body[data-theme="sage"] #dForm .dchip{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 2px;border-radius:12px;background:var(--t-green,#e6efe6);border-color:transparent;min-width:0}
+#dForm .dchip b{font:500 1.15rem var(--display)}
+#dForm .dchip span{font-size:.85rem;font-weight:600;opacity:.8}
+body[data-theme="sage"] #dForm .dchip.root{background:var(--ink);color:#fff}
+body[data-theme="sage"] #dForm .dchip.col{background:var(--acc);color:#fff}
+#dNeck{overflow-x:auto;margin:8px 0}
+#dNeck svg{min-width:560px;width:100%;height:auto}
+#qOpts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+body[data-theme="sage"] #qOpts button{min-height:44px;padding:0 16px}
+body[data-theme="sage"] #qOpts button.ok{background:var(--go,#2f8f5f);border-color:var(--go,#2f8f5f);color:#fff;opacity:1}
+body[data-theme="sage"] #qOpts button.no{text-decoration:line-through;opacity:.55}
+#quiz .qres{min-height:1.5em;font-weight:500}
+#quiz .qres.good{color:var(--go,#2f8f5f)}
+#qLv{display:flex;flex-wrap:wrap;gap:6px}
+</style>
+</head>
+<body data-home="1" data-tool="1" data-theme="sage">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar" id="top">
+  <div class="tb-in">
+    <a class="brand" href="index.html" aria-label="Fret &amp; Key, all tools"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12.5h26M3 19.5h26" stroke="currentColor" stroke-width="1.2" opacity=".6"/><path d="M11.5 6v20M20.5 6v20" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="3.2" fill="var(--acc)"/></svg><span class="brand-word">Fret &amp; Key</span></a>
+    <div class="metro2" role="group" aria-label="Metronome">
+      <button type="button" class="mplay" id="mPlay" aria-pressed="false" aria-label="Start the metronome">▶</button>
+      <div class="mbpm">
+        <button type="button" id="mDn" aria-label="1 bpm slower">−</button>
+        <label class="mbpmnum"><input type="number" id="mBpm" min="30" max="260" inputmode="numeric" aria-label="Tempo in beats per minute"><span class="munit" id="mUnit">bpm</span></label>
+        <button type="button" id="mUp" aria-label="1 bpm faster">+</button>
+      </div>
+      <div class="msig" id="mSig" role="group" aria-label="Time signature"><div class="msrow"><button type="button" id="mTopDn" aria-label="Fewer beats in a bar">−</button><b id="mTop" title="Beats in a bar">4</b><button type="button" id="mTopUp" aria-label="More beats in a bar">+</button></div><div class="msrow"><button type="button" id="mBotDn" aria-label="Longer note gets the beat">−</button><b id="mBot" title="The note that gets the beat">4</b><button type="button" id="mBotUp" aria-label="Shorter note gets the beat">+</button></div></div>
+      <span class="mdots" id="mDots" aria-hidden="true"></span><span class="mcount" id="mCount" aria-live="off"></span>
+      <button type="button" class="mmore" id="mMore" aria-expanded="false" aria-controls="mExtra" aria-label="More metronome settings"><span aria-hidden="true">•••</span></button>
+      <div class="mextra" id="mExtra">
+        <span class="mstep"><button type="button" id="mDn5" aria-label="5 bpm slower">−5</button><button type="button" id="mUp5" aria-label="5 bpm faster">+5</button></span>
+        <input type="range" id="mSlide" min="30" max="260" aria-label="Tempo slider">
+        <span class="mtempo" id="mTempoName"></span>
+        <label class="mlab">Clicks <select id="mSub" aria-label="Clicks per beat"></select></label>
+        <button type="button" id="mAcc" aria-pressed="true" title="Louder click on beat 1 and on each group">Accent</button>
+        <button type="button" id="mTap" title="Tap this button in time to set the tempo">Tap tempo</button>
+        <button type="button" id="mRamp" aria-pressed="false" title="Practise getting faster: the tempo goes up a little every 4 bars">Speed up: off</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="toolmain">
+<p class="crumb"><a href="index.html">All tools</a></p>
+<section class="toolsec toolpage xtool">
+  <div class="toolhead"><h1 class="tooltitle">Drone and modes</h1>
+  <p class="sub">A drone is one note that keeps sounding while you play. Against it, every note of a scale has its own colour, which is the best way to hear what makes each mode different. Start the drone, pick a mode, and play its notes over it.</p></div>
+<div class="card" id="drone">
+  <h2 class="jh">Drone</h2>
+  <div class="dctl">
+    <div><span class="lab">Note</span><div id="dRoot" role="group" aria-label="Drone note"></div></div>
+    <div class="grp"><span class="lab">Sound</span><span class="grp" id="dSnd" role="group" aria-label="Drone sound"></span></div>
+    <div class="grp"><span class="lab">Notes</span><span class="grp" id="dFive" role="group" aria-label="Drone notes"></span></div>
+    <label class="dvol"><span class="lab">Volume</span><input type="range" id="dVol" min="5" max="100" aria-label="Drone volume"></label>
+  </div>
+  <div class="jgo"><button type="button" class="pbtn jgobtn" id="dGo" aria-pressed="false">▶ Start drone</button><span class="muted" id="dNow" aria-live="polite"></span></div>
+  <p class="muted">Tanpura plucks the 5th, the octave twice and the low root in a slow cycle, the way the Indian drone instrument does.</p>
+</div>
+<div class="card" id="mode">
+  <h2 class="jh">Mode</h2>
+  <div id="dMode" role="group" aria-label="Mode"></div>
+  <h2 class="dname" id="dName"></h2>
+  <p id="dMood"></p>
+  <div id="dForm" role="group" aria-label="Notes of the mode, tap to hear each one"></div>
+  <p id="dCol"></p>
+  <p class="muted" id="dPar"></p>
+  <div class="jgo"><button type="button" class="pbtn" id="dPlay" aria-pressed="false">▶ Play the scale over the drone</button></div>
+  <div id="dNeck"></div>
+  <p class="muted">Tap any note on the neck to hear it. The colour note has the same dark colour as in the row of notes above. Frets 0 to 12; the same pattern repeats from fret 12.</p>
+</div>
+<div class="card" id="quiz">
+  <h2 class="jh">Which mode is it?</h2>
+  <p class="muted">You hear a drone, then a scale up and down over it, on a random note. Name the mode.</p>
+  <div id="qLv" role="group" aria-label="Level"></div>
+  <div class="jgo"><button type="button" class="pbtn jgobtn" id="qPlay">▶ Play a mode</button><button type="button" id="qAgain" hidden>Hear it again</button><button type="button" id="qNext" hidden>Next one</button></div>
+  <div id="qOpts" role="group" aria-label="Your answer"></div>
+  <p class="qres" id="qRes" aria-live="polite"></p>
+  <p><button type="button" id="qShow">Show this mode above</button> <span class="muted" id="qBest"></span></p>
+</div>
+<div class="card tutips">
+  <h2>How to practise with a drone</h2>
+  <ul>
+    <li>Play one note of the mode at a time and hold it over the drone. Some notes sound calm against it (the root, 3rd and 5th) and some pull or clash. That pull is the mode's character.</li>
+    <li>Spend extra time on the colour note. Play the root, then the colour note, then back to the root.</li>
+    <li>Compare two modes on the same root, like D Dorian then D Aeolian. Only one note changes, and the drone makes it obvious.</li>
+    <li>Make up short phrases that end on the root. Over a drone, even a few notes sound like music.</li>
+    <li>A drone is also good for tuning your ear: sing a note, then check it on the guitar.</li>
+    <li>Modes are explained in <a href="chapter-10.html">chapter 10</a>. To find mode shapes across the neck, use the <a href="scale-finder.html">Scale finder</a>.</li>
+  </ul>
+</div>
+</section>
+<footer class="foot"><a href="index.html">All tools</a><a href="ear-trainer.html">Ear trainer</a><a href="#top">Back to top</a></footer>
+</main>
+<script src="common.js?v=14"></script>
+<script src="neck.js?v=3"></script>
+<script src="home.js?v=46"></script>
+<script src="drone.js?v=1"></script>
+<script src="midi.js?v=3"></script>
+</body>
+</html>
