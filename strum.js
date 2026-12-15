@@ -24,7 +24,7 @@ const okPat=(s,len)=>typeof s==='string'&&s.length===len&&/^[DUX-]+$/.test(s);
 const st={p:Number.isInteger(S.p)&&S.p>=-1&&S.p<PATS.length?S.p:2,own:okPat(S.own,8)||okPat(S.own,16)?S.own:'D-DU-UDU',
  c:Number.isInteger(S.c)&&S.c>=0&&S.c<CH.length?S.c:0,sw:!!S.sw,cnt:S.cnt!==false};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const pat=()=>st.p===-1?{n:'Your pattern',s:st.own,b:4,a:'Tap a slot to change it: down, up, muted, then empty.'}:PATS[st.p];
+const pat=()=>st.p===-1?{n:'Your pattern',s:st.own,b:4,a:'Tap a slot to change it. Numbered slots go down, muted, empty. The slots in between go up, empty.'}:PATS[st.p];
 
 // ---------- drawing ----------
 const GL={D:'↓',U:'↑',X:'✕','-':''},SAY={D:'down',U:'up',X:'muted down'};
@@ -99,5 +99,5 @@ function halt(fromMetro){J.on=false;clearInterval(J.watch);H.offTick(tick);if(J.
  document.querySelectorAll('#sGrid .scell').forEach(el=>el.classList.remove('now'))}
 $('sGo').onclick=go;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&J.on)halt()});
-drawAll();halt();
+drawAll();halt();setTimeout(drawGrid,400);
 })();

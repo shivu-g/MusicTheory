@@ -324,6 +324,7 @@ body[data-theme="sage"] .dia{min-width:0;grid-template-columns:repeat(4,minmax(0
 .strum .jt{font-size:1.5rem;margin:16px 0 2px}.strum .jabout{margin:0 0 10px}
 .spres .jpre span{font-family:var(--body);font-size:.85rem;letter-spacing:.06em}
 body[data-theme="sage"] .spres .jpre.own{background:var(--t-peach)}
+body[data-theme="sage"] .spres .jpre.own[aria-pressed="true"]{background:var(--acc);color:#fff}
 .sgrid{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));gap:4px;margin:6px 0 6px}
 .sgrid.g16{grid-template-columns:repeat(8,minmax(0,1fr));row-gap:10px}
 @media (min-width:760px){.sgrid.g16{grid-template-columns:repeat(16,minmax(0,1fr))}}
@@ -338,6 +339,6 @@ body[data-theme="sage"] button.scell{padding:6px 0 8px;min-height:0;border-radiu
 .scell.now{background:var(--acc)!important;border-color:var(--acc)!important;transform:translateY(-2px)}
 .scell.now i,.scell.now b,.scell.now .ghost{color:#fff}
 .sgrid.own .scell{cursor:pointer}
-.smeter{min-height:1.2em;margin:2px 0 4px;font-size:.9rem}
+.smeter{margin:2px 0 4px;font-size:.9rem}.smeter:empty{display:none}
 .strum .ctl button+button{margin-left:8px}
 @media (prefers-reduced-motion:reduce){.scell{transition:none}.scell.now{transform:none}}
