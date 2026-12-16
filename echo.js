@@ -79,7 +79,7 @@ function drawOpts(){btns('ecScale',SCALES.map(x=>x.n),st.s,i=>{st.s=i;st.pos=1;r
   b.innerHTML='<b>'+L.n+'</b><span>'+L.d+'</span>';b.onclick=()=>{st.lv=i;restart()};box.appendChild(b)});
  $('ecBox').setAttribute('aria-pressed',String(st.box));
  $('ecWhere').textContent=keyName()+' '+sc().n.toLowerCase()+', position '+st.pos+', frets '+Math.min(...P.map(d=>d.f))+' to '+Math.max(...P.map(d=>d.f))+'.';
- try{history.replaceState(null,'','echo.html?r='+st.r+'&s='+st.s+'&pos='+st.pos+'&lvl='+st.lv)}catch(e){}}
+ try{history.replaceState(null,'','echo.html?r='+st.r+'&s='+st.s+'&pos='+st.pos+'&lvl='+st.lv+location.hash)}catch(e){}}
 function restart(){save();place();R.score=0;R.tries=0;R.streak=0;drawOpts();newRound();drawScore()}
 $('ecBox').onclick=()=>{st.box=!st.box;save();drawOpts();drawNeck()};
 $('ecHear').onclick=()=>hear(1);$('ecSlow').onclick=()=>hear(2);$('ecShow').onclick=showMe;$('ecNext').onclick=newRound;
