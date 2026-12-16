@@ -104,8 +104,8 @@ function gtrNote(inst,n,t,dur,o){o=o||{};if(inst==='synth')return false;
   if(n.vib&&r.src.detune){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=5.5;lg.gain.setValueAtTime(0,t);lg.gain.setValueAtTime(0,t+Math.min(.25,dur*.3));
    lg.gain.linearRampToValueAtTime(32,t+Math.min(.6,dur*.6));l.connect(lg);lg.connect(r.src.detune);l.start(t);l.stop(t+dur+.6)}}catch(e){}
  return true}
-function tone(m,when,dur,t0,inst){try{ctx();const t=(t0!=null?t0:ac.currentTime+.03)+when,v=inst||VOICE;
-  if(v!=='synth'&&sampleNote(v,m,t,dur))return;synthTone(m,when,dur,t0)}catch(e){}}
+function tone(m,when,dur,t0,inst,vel){try{ctx();const t=(t0!=null?t0:ac.currentTime+.03)+when,v=inst||VOICE;
+  if(v!=='synth'){const r=sampleNote(v,m,t,dur,{vel});if(r)return r}synthTone(m,when,dur,t0)}catch(e){}}
 // start fetching the chosen sound soon after the page settles, and at the latest on the first tap
 (function(){const go=()=>{if(VOICE!=='synth')loadVoice(VOICE)};
  if(document.readyState==='complete')setTimeout(go,1200);else window.addEventListener('load',()=>setTimeout(go,1200));

@@ -44,7 +44,7 @@ const PICK={maj:['I','ii','iii','IV','V','vi','vii°','I7','IV7','V7','ii7','Ima
 const KEY='fk-jam';let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
 const st={k:Number.isInteger(S.k)&&S.k>=0&&S.k<12?S.k:7,q:S.q==='min'?'min':'maj',p:Number.isInteger(S.p)?S.p:0,
  own:Array.isArray(S.own)?S.own.filter(n=>NUM[n]).slice(0,16):[],per:[0.5,1,2].includes(S.per)?S.per:1,
- sty:['bar','beat','arp'].includes(S.sty)?S.sty:'beat',cnt:S.cnt!==false,tv:S.tv===1?1:0};
+ sty:['bar','beat','pat','arp'].includes(S.sty)?S.sty:'beat',cnt:S.cnt!==false,tv:S.tv===1?1:0};
 if(st.p>=PRESETS[st.q].length&&st.p!==-1)st.p=0;
 // links from other tools: jam.html?key=7&q=maj&prog=I-V-vi-IV opens that progression (a matching preset if there is one)
 (function(){const q=new URLSearchParams(location.search),k=+q.get('key'),qq=q.get('q'),pr=q.get('prog');
@@ -82,7 +82,7 @@ function drawOwn(){const box=$('jOwn');box.hidden=st.p!==-1;if(box.hidden)return
  $('jClear').onclick=()=>{st.own=[];save();drawSeq();drawShapes();suggest()};suggest()}
 function drawOpts(){
  btns('jPer',['Half a bar','1 bar','2 bars'],[0.5,1,2].indexOf(st.per),i=>{st.per=[0.5,1,2][i];save();drawOpts()});
- btns('jSty',['One strum','Every beat','Picked'],['bar','beat','arp'].indexOf(st.sty),i=>{st.sty=['bar','beat','arp'][i];save();drawOpts()});
+ btns('jSty',['One strum','Every beat','Down and up','Picked'],['bar','beat','pat','arp'].indexOf(st.sty),i=>{st.sty=['bar','beat','pat','arp'][i];save();drawOpts()});
  const c=$('jCount');c.setAttribute('aria-pressed',String(st.cnt));c.onclick=()=>{st.cnt=!st.cnt;c.setAttribute('aria-pressed',String(st.cnt));save()}}
 function drawSeq(){const s=seq(),el=$('jSeq');
  el.innerHTML=s.length?s.map((n,i)=>{const c=chordOf(n);return `<li data-i="${i}"${J.on&&J.idx===i?' class="now"':''}><b>${c.lab}</b><span>${c.name}</span></li>`}).join(''):'<li class="empty">Tap the numerals above to add chords.</li>';
@@ -127,7 +127,11 @@ function drawAll(){drawKey();drawPresets();drawOwn();drawOpts();drawSeq();drawSh
 
 // ---------- playing ----------
 const J={on:false,started:false,units:-1,wait:0,idx:-1,watch:0,lastBeat:0};
-function strum(ms,t,dur,gap){ms.forEach((m,k)=>tone(m,k*(gap||.022),dur,t))}
+// a down strum hits low to high, an up strum the top four strings high to low and softer, like a real hand
+function strum(ms,t,dur,gap,vel){const n=ms.length;ms.forEach((m,k)=>tone(m,k*(gap||.022),dur,t,null,(vel||1)*(1-.05*k/n)))}
+function upStrum(ms,t,dur){ms.slice(-4).reverse().forEach((m,k)=>tone(m,k*.013,dur,t,null,.62-.04*k))}
+// "down, down up, up down up": the strum most songs use. Each slot is an eighth note; the number is how long it rings.
+const PAT=[['D',2],0,['D',1],['U',2],0,['U',1],['D',1],['U',1]];
 function show(i,t){const ms=Math.max(0,(t-ac.currentTime)*1000);setTimeout(()=>{if(!J.on)return;J.idx=i;
  document.querySelectorAll('#jSeq li').forEach(li=>li.classList.toggle('now',+li.dataset.i===i));drawShapes();
  $('jStat').textContent='Playing chord '+(i+1)+' of '+seq().length},ms)}
@@ -142,7 +146,10 @@ function tick(t,i,pb,td,lv){if(!J.on)return;const s=seq();if(!s.length)return;
  if(st.sty==='bar'){if(bound&&(J.units-1)%(half?1:Math.max(1,st.per))===0)strum(ms,t,Math.min(4,td*pb*(half?.5:Math.max(1,st.per))*.97),.03);return}
  if(lv<0)return;
  if(st.sty==='beat'){// down-strum on each beat, the first beat of a chord a little fuller
-  strum(bound?ms:ms.slice(-4),t,beat*.95,bound?.022:.014);return}
+  strum(bound?ms:ms.slice(-4),t,beat*.95,bound?.022:.014,bound?1:.85);return}
+ if(st.sty==='pat'){// two eighth-note slots per beat
+  [0,1].forEach(h=>{const p=PAT[((i*2)+h)%8];if(!p)return;const tt=t+h*beat/2,d=p[1]*beat/2*.96;
+   if(p[0]==='D')strum(ms,tt,d,bound&&!h?.02:.014,bound&&!h?1:.82);else upStrum(ms,tt,d)});return}
  // picked: bass on the beat, then the top strings on the off-beat
  const top=ms.slice(1),k=(J.pick=(J.pick||0)+1);
  tone(bound?ms[0]:top[(k*2)%top.length],0,beat*1.6,t);

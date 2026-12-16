@@ -70,8 +70,8 @@ function chuck(t){try{const c=ctx(),src=c.createBufferSource(),bp=c.createBiquad
  g.gain.exponentialRampToValueAtTime(.001,t+.06);src.connect(bp);bp.connect(g);g.connect(AUD.bus||c.destination);src.start(t);src.stop(t+.09)}catch(e){}}
 function midis(){const c=CH[st.c],v=H.standard(c[2],H.CTX[c[1]].iv,0);return v&&v.midis?v.midis:[]}
 function stroke(c,t,len){const ms=midis();if(!ms.length)return;
- if(c==='D'){ms.forEach((m,k)=>tone(m,k*.011,len,t))}
- else if(c==='U'){ms.slice(-4).reverse().forEach((m,k)=>tone(m,k*.01,len*.8,t))}
+ if(c==='D'){const n=ms.length;ms.forEach((m,k)=>tone(m,k*.011,len,t,null,1-.05*k/n))}
+ else if(c==='U'){ms.slice(-4).reverse().forEach((m,k)=>tone(m,k*.012,len*.8,t,null,.64-.04*k))}
  else if(c==='X'){chuck(t);ms.slice(0,3).forEach((m,k)=>tone(m,k*.006,.05,t,VOICE==='synth'?'synth':'mute'))}}
 
 // ---------- playing ----------
