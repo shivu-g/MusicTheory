@@ -46,7 +46,7 @@ function show(e){const ok=Math.abs(e)<=.02;
 function stats(){const n=hits.length,el=$('tmStats');if(!n){el.innerHTML='';$('tmSub').textContent='';return}
  const avg=hits.reduce((a,b)=>a+b,0)/n,spread=hits.reduce((a,b)=>a+Math.abs(b-avg),0)/n,inT=Math.round(hits.filter(x=>Math.abs(x)<=.02).length/n*100);
  el.innerHTML='<div><b>'+n+'</b><span>notes heard</span></div><div><b>'+inT+'%</b><span>within 20 ms</span></div>'+
-  '<div><b>'+(ms(avg)<4?'On':ms(avg)+' ms')+'</b><span>'+(ms(avg)<4?'on average':'on average '+(avg<0?'early':'late'))+'</span></div><div><b>±'+ms(spread)+' ms</b><span>spread</span></div>';
+  '<div><b>'+(ms(avg)<4?'On time':ms(avg)+' ms')+'</b><span>'+(ms(avg)<4?'on average, give or take 3 ms':'on average '+(avg<0?'early':'late'))+'</span></div><div><b>±'+ms(spread)+' ms</b><span>spread</span></div>';
  $('tmSub').textContent=n<8?'Keep going':spread<.012?'Very steady':spread<.025?'Steady':'Wandering a bit, try a slower tempo';
  if(n>=16&&inT>st.best){st.best=inT;save()}showBest()}
 function showBest(){$('tmBest').textContent=st.best?'Your best: '+st.best+'% of notes within 20 ms (16 notes or more).':''}
