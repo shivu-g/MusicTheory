@@ -65,10 +65,10 @@ function synthTone(m,when,dur,t0){try{ctx();
 // pitched to the note in between. Each sound loads the first time it is needed; until a note's file is ready the
 // simple synth tone plays instead, so nothing is ever silent.
 const SMP={ver:1,list:{steel:[36,93],nylon:[36,93],clean:[36,93],drive:[36,87],mute:[36,75],piano:[24,105]},
- lvl:{steel:.5,nylon:.5,clean:.42,drive:.3,mute:.5,piano:.46},buf:{},off:{},load:{}};
+ lvl:{steel:.5,nylon:.5,clean:.42,drive:.3,mute:.5,piano:.46},buf:{},off:{},load:{},ok:{},bad:{}};
 const VOICES=[['steel','Steel-string guitar'],['nylon','Nylon-string guitar'],['clean','Electric guitar'],['piano','Piano'],['synth','Simple tone']];
 let VOICE=(()=>{try{const v=localStorage.getItem('fk-voice');return VOICES.some(x=>x[0]===v)?v:'steel'}catch(e){return 'steel'}})();
-function setVoice(v){if(!VOICES.some(x=>x[0]===v))return;VOICE=v;try{localStorage.setItem('fk-voice',v)}catch(e){}loadVoice(v);
+function setVoice(v){if(!VOICES.some(x=>x[0]===v))return;VOICE=v;try{localStorage.setItem('fk-voice',v)}catch(e){}loadVoice(v);voiceNote();
  document.querySelectorAll('[data-voice-pick]').forEach(sel=>{sel.value=v})}
 // a tool that suits another guitar (an electric for licks and blues) asks for it; it is used unless the player picked a sound themselves
 function voiceFor(pref){return pref&&VOICE==='steel'&&SMP.list[pref]?pref:VOICE}
@@ -82,7 +82,10 @@ function loadVoice(inst){if(!SMP.list[inst])return Promise.resolve();if(SMP.load
  // middle of the guitar first, so the notes people play most are ready soonest
  ms.sort((x,y)=>Math.abs(x-57)-Math.abs(y-57));
  return SMP.load[inst]=Promise.all(ms.map(m=>fetch(base+'sounds/'+inst+'/'+m+'.mp3?v='+SMP.ver).then(res=>{if(!res.ok)throw new Error(res.status);return res.arrayBuffer()})
-  .then(a=>decodeBuf(c,a)).then(b=>{SMP.buf[inst+m]=b;SMP.off[inst+m]=leadIn(b)}).catch(()=>{})))}
+  .then(a=>decodeBuf(c,a)).then(b=>{SMP.buf[inst+m]=b;SMP.off[inst+m]=leadIn(b);SMP.ok[inst]=(SMP.ok[inst]||0)+1;voiceNote()}).catch(()=>{SMP.bad[inst]=(SMP.bad[inst]||0)+1;voiceNote()})))}
+function voiceNote(){const el=document.getElementById('mVoiceNote');if(!el)return;if(VOICE==='synth'){el.textContent='';return}
+ const r=SMP.list[VOICE],all=Math.floor((r[1]-r[0])/3)+1,ok=SMP.ok[VOICE]||0,bad=SMP.bad[VOICE]||0;
+ el.textContent=ok>=all?'Ready':ok+bad>=all?(ok?'Partly loaded':'Could not load, using simple tone'):'Loading '+ok+' of '+all}
 // plays one recorded note; returns {src,g,rate} so a tool can bend or slide it, or null when the file is not ready yet
 function sampleNote(inst,m,t,dur,o){o=o||{};if(!SMP.list[inst]){return null}
  const k=smpKey(inst,m),b=SMP.buf[inst+k];if(!b){loadVoice(inst);return null}
@@ -155,5 +158,5 @@ document.addEventListener('DOMContentLoaded',()=>{
  const s=document.createElement('select');s.setAttribute('data-voice-pick','');s.setAttribute('aria-label','Sound for the notes and chords');
  VOICES.forEach(([v,n])=>{const o=document.createElement('option');o.value=v;o.textContent=n;if(v===VOICE)o.selected=true;s.appendChild(o)});
  s.onchange=()=>{setVoice(s.value);try{unlockAudio(false);stopSound();tone(52,0,1.2);tone(56,.04,1.2);tone(59,.08,1.2);tone(64,.12,1.4)}catch(e){}};
- l.appendChild(s);ex.appendChild(l)};
+ l.appendChild(s);const nt=document.createElement('small');nt.id='mVoiceNote';nt.className='mvnote';nt.setAttribute('aria-live','polite');l.appendChild(nt);ex.appendChild(l);voiceNote()};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add()})();

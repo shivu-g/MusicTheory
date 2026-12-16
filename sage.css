@@ -468,3 +468,4 @@ body[data-theme="sage"] .chgrow.progrow{grid-template-columns:minmax(0,1fr) auto
 body[data-theme="sage"] .cn2{color:var(--ink)}
 body[data-theme="sage"] .gap.M,body[data-theme="sage"] .badge.check{color:#8a5e00}
 body[data-theme="sage"] .badge.check{border-color:#8a5e00}
+.mvnote{margin-left:6px;font-size:.75rem;color:var(--muted);font-weight:500}
