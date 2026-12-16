@@ -207,3 +207,4 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Dec 16: Play it back: 'Play it on your guitar' switch, the microphone hears each note (any octave) and marks it; mutes while melodies play; #echo-test.
 - Dec 16: Note reader Find it: 'Play it on your guitar' switch, mic checks the exact note incl. octave; #nr-test.
 - Dec 16: Play it on your guitar moved to one shared listener (FKTuner.micSwitch in tuner.js); added to Fretboard notes Find it (#fb-test).
+- Dec 16: home intro says where to change the guitar sound and room sound.
