@@ -15,7 +15,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 #sd .sdopen{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:4px 0 6px}
-#sd .sdfile{position:relative;overflow:hidden}
+#sd .sdfile{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;padding:0 20px;font-weight:600;border:1px solid var(--acc);cursor:pointer}
+#sd .sdfile:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+@media (hover:none){#sd .sddrop{display:none}}
 #sd .sdfile input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
 #sd .sddrop{border:1.5px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--muted);margin:8px 0}
 #sd .sddrop.over{border-color:var(--acc);color:var(--acc);background:var(--t-lilac,#f1ecf6)}
@@ -114,7 +116,7 @@
 <script src="common.js?v=18"></script>
 <script src="neck.js?v=4"></script>
 <script src="home.js?v=46"></script>
-<script src="slow.js?v=1"></script>
+<script src="slow.js?v=2"></script>
 <script src="midi.js?v=3"></script>
 </body>
 </html>

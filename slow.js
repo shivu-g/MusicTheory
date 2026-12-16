@@ -45,7 +45,7 @@ function draw(){const w=wave.clientWidth,h=wave.clientHeight;if(!w)return;const 
  if(can.width!==Math.round(w*dpr)||can.height!==Math.round(h*dpr)){can.width=Math.round(w*dpr);can.height=Math.round(h*dpr)}
  const g=can.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
  const D=au.duration,acc=cssv('--acc','#7a1f4b'),ink=cssv('--ink','#1c2622');
- if(isFinite(D)&&D>0&&st.A!=null){const x0=st.A/D*w,x1=(st.B!=null?st.B:au.currentTime)/D*w;g.fillStyle=acc;g.globalAlpha=.16;g.fillRect(Math.min(x0,x1),0,Math.abs(x1-x0),h);g.globalAlpha=1;
+ if(isFinite(D)&&D>0&&st.A!=null){const x0=st.A/D*w,x1=(st.B!=null?st.B:au.currentTime)/D*w;g.fillStyle='#fff';g.globalAlpha=.7;g.fillRect(Math.min(x0,x1),0,Math.abs(x1-x0),h);g.globalAlpha=1;
   g.fillStyle=acc;g.fillRect(x0-1,0,2,h);if(st.B!=null)g.fillRect(x1-1,0,2,h)}
  const P=st.peaks,cx=h/2;g.fillStyle=ink;g.globalAlpha=.55;
  if(P){const bw=2,gap=1,cols=Math.floor(w/(bw+gap));for(let i=0;i<cols;i++){const a=Math.floor(i/cols*P.length),b2=Math.max(a+1,Math.floor((i+1)/cols*P.length));let p=0;for(let j=a;j<b2;j++)if(P[j]>p)p=P[j];const y=Math.max(1,p*(h*.42));g.fillRect(i*(bw+gap),cx-y,bw,y*2)}}
