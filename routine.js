@@ -37,8 +37,8 @@ function draw(){drawLen();const p=plan(),ol=$('rList');ol.innerHTML='';
 // sound: a soft two-note chime at each step change, scheduled ahead in the audio clock so it still plays if
 // the screen is on another tab; the timer itself works from the wall clock for the same reason
 function chimes(){stopSound();const p=plan();let t=R.left;
- for(let j=R.i+1;j<p.length;j++){tone(79,t,.5);tone(84,t+.16,.7);t+=p[j].m*60}
- tone(84,t,.4);tone(88,t+.16,.4);tone(91,t+.32,.9)}
+ for(let j=R.i+1;j<p.length;j++){tone(79,t,.5,undefined,"piano");tone(84,t+.16,.7,undefined,"piano");t+=p[j].m*60}
+ tone(84,t,.4,undefined,"piano");tone(88,t+.16,.4,undefined,"piano");tone(91,t+.32,.9,undefined,"piano")}
 function start(){unlockAudio(true);const p=plan();R.on=true;R.paused=false;R.i=0;R.left=p[0].m*60;R.until=performance.now()+R.left*1000;chimes();run();draw();ui()}
 function run(){clearInterval(R.timer);R.timer=setInterval(tick,250);tick()}
 function tick(){const p=plan();let left=(R.until-performance.now())/1000;

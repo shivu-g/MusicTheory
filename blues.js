@@ -53,7 +53,7 @@ function change(){const was=J.on;if(was)halt();save();draw();if(was)go()}
 
 // ---------- sound ----------
 const hz=m=>440*Math.pow(2,(m-69)/12);
-function pluck(m,t,dur,pk,bright){const c=ctx();try{
+function pluck(m,t,dur,pk,bright){const c=ctx();if(gtrNote(voiceFor('clean'),{m},t,dur,{vel:Math.min(1,pk/.17)}))return;try{
  const o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),g2=c.createGain(),lp=c.createBiquadFilter();
  o.type='triangle';o2.type='sawtooth';g2.gain.value=.25;lp.type='lowpass';o.frequency.value=o2.frequency.value=hz(m);
  lp.frequency.setValueAtTime(bright||1400,t);lp.frequency.exponentialRampToValueAtTime(380,t+Math.max(.06,dur));
@@ -95,3 +95,5 @@ $('blGo').onclick=go;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&J.on)halt()});
 draw();halt();
 })();
+// fetch the electric guitar notes early so the first play uses them
+setTimeout(()=>{try{loadVoice(voiceFor('clean'))}catch(e){}},1500);

@@ -40,7 +40,7 @@ const R={on:false,done:false,end:0,count:0,timer:null,phase:'',next:0};
 function setClock(s){s=Math.max(0,Math.ceil(s));$('cTime').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 function setCount(){$('cCount').textContent=R.count;$('cCountWord').textContent=R.count===1?'change':'changes'}
 function strum(i,when){const v=shape(i);if(!v||!v.midis)return;v.midis.forEach((m,k)=>tone(m,when+k*.018,.9))}
-function blip(m,when,dur){tone(m,when,dur||.12)}
+function blip(m,when,dur){tone(m,when,dur||.12,undefined,"piano")}
 function start(){unlockAudio(true);H.stop&&H.stop();R.on=true;R.done=false;R.count=0;R.next=0;setCount();$('cAfter').hidden=true;$('cTap').disabled=false;$('cTap').focus({preventScroll:true});
  $('cGo').textContent='■ Stop';$('cGo').setAttribute('aria-pressed','true');root.classList.add('run');
  // three count-in clicks a second apart, then the minute

@@ -53,13 +53,60 @@ function unlockAudio(keep){try{const c=ctx();
   AUD.el.loop=!!keep;if(keep||AUD.el.paused){const p=AUD.el.play();if(p&&p.catch)p.catch(()=>{})}}catch(e){}}
 function releaseAudio(){if(AUD.el){AUD.el.loop=false}}
 ['pointerdown','touchend','keydown','click'].forEach(ev=>document.addEventListener(ev,()=>unlockAudio(false),{capture:true,passive:true}));
-function tone(m,when,dur,t0){try{ctx();
+function synthTone(m,when,dur,t0){try{ctx();
   const t=(t0!=null?t0:ac.currentTime+.03)+when,f=440*Math.pow(2,(m-69)/12),o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),g2=ac.createGain(),lp=ac.createBiquadFilter();
   o.type='triangle';o2.type='sawtooth';o.frequency.value=f;o2.frequency.value=f;g2.gain.value=.22;lp.type='lowpass';
   lp.frequency.setValueAtTime(3400,t);lp.frequency.exponentialRampToValueAtTime(650,t+dur);
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.2,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
   o.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);g.connect(AUD.bus||ac.destination);o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05);
   const n={o,o2,g};AUD.nodes.add(n);o.onended=()=>AUD.nodes.delete(n)}catch(e){}}
+// ---------- recorded instrument sounds ----------
+// Real recorded notes (MusyngKite soundfont, CC BY-SA 3.0, see sounds/CREDITS.md), one file every 3 half steps,
+// pitched to the note in between. Each sound loads the first time it is needed; until a note's file is ready the
+// simple synth tone plays instead, so nothing is ever silent.
+const SMP={ver:1,list:{steel:[36,93],nylon:[36,93],clean:[36,93],drive:[36,87],mute:[36,75],piano:[24,105]},
+ lvl:{steel:.5,nylon:.5,clean:.42,drive:.3,mute:.5,piano:.46},buf:{},off:{},load:{}};
+const VOICES=[['steel','Steel-string guitar'],['nylon','Nylon-string guitar'],['clean','Electric guitar'],['piano','Piano'],['synth','Simple tone']];
+let VOICE=(()=>{try{const v=localStorage.getItem('fk-voice');return VOICES.some(x=>x[0]===v)?v:'steel'}catch(e){return 'steel'}})();
+function setVoice(v){if(!VOICES.some(x=>x[0]===v))return;VOICE=v;try{localStorage.setItem('fk-voice',v)}catch(e){}loadVoice(v);
+ document.querySelectorAll('[data-voice-pick]').forEach(sel=>{sel.value=v})}
+// a tool that suits another guitar (an electric for licks and blues) asks for it; it is used unless the player picked a sound themselves
+function voiceFor(pref){return pref&&VOICE==='steel'&&SMP.list[pref]?pref:VOICE}
+function smpKey(inst,m){const r=SMP.list[inst],k=r[0]+Math.round((m-r[0])/3)*3;return Math.max(r[0],Math.min(r[1],k))}
+function smpBase(){const sc=document.querySelector('script[src*="common.js"]');return sc?sc.getAttribute('src').replace(/common\.js.*$/,''):''}
+function decodeBuf(c,a){return new Promise((ok,no)=>{try{const p=c.decodeAudioData(a,ok,no);if(p&&p.then)p.then(ok,no)}catch(e){no(e)}})}
+function leadIn(b){const d=b.getChannelData(0),n=Math.min(d.length,4000);for(let i=0;i<n;i++)if(Math.abs(d[i])>.004)return Math.max(0,i-8)/b.sampleRate;return 0}
+function loadVoice(inst){if(!SMP.list[inst])return Promise.resolve();if(SMP.load[inst])return SMP.load[inst];
+ let c;try{c=ctx()}catch(e){return Promise.resolve()}
+ const r=SMP.list[inst],base=smpBase(),ms=[];for(let m=r[0];m<=r[1];m+=3)ms.push(m);
+ // middle of the guitar first, so the notes people play most are ready soonest
+ ms.sort((x,y)=>Math.abs(x-57)-Math.abs(y-57));
+ return SMP.load[inst]=Promise.all(ms.map(m=>fetch(base+'sounds/'+inst+'/'+m+'.mp3?v='+SMP.ver).then(res=>{if(!res.ok)throw new Error(res.status);return res.arrayBuffer()})
+  .then(a=>decodeBuf(c,a)).then(b=>{SMP.buf[inst+m]=b;SMP.off[inst+m]=leadIn(b)}).catch(()=>{})))}
+// plays one recorded note; returns {src,g,rate} so a tool can bend or slide it, or null when the file is not ready yet
+function sampleNote(inst,m,t,dur,o){o=o||{};if(!SMP.list[inst]){return null}
+ const k=smpKey(inst,m),b=SMP.buf[inst+k];if(!b){loadVoice(inst);return null}
+ try{const c=ctx(),src=c.createBufferSource(),g=c.createGain(),rate=Math.pow(2,(m-k)/12),lv=(SMP.lvl[inst]||.45)*(o.vel==null?1:o.vel);
+  src.buffer=b;src.playbackRate.setValueAtTime(rate,t);
+  g.gain.setValueAtTime(lv,t);const end=t+Math.max(.04,dur);g.gain.setValueAtTime(lv,end);g.gain.setTargetAtTime(.0001,end,o.rel||.07);
+  src.connect(g);g.connect(o.dest||AUD.bus||c.destination);src.start(t,SMP.off[inst+k]||0);src.stop(Math.min(end+.6,t+b.duration/rate+.05));
+  const n={o:src,g};AUD.nodes.add(n);src.onended=()=>AUD.nodes.delete(n);return {src,g,rate}}catch(e){return null}}
+// a guitar note with the moves players use: slide in from another note, bend, vibrato, palm-muted dead note.
+// Returns false when the recorded file is not ready, so the caller can play its own synth version.
+function gtrNote(inst,n,t,dur,o){o=o||{};if(inst==='synth')return false;
+ const r=sampleNote(n.mute?'mute':inst,n.m,t,n.mute?Math.min(dur,.1):dur,{vel:o.vel,dest:o.dest});if(!r)return false;
+ try{const pr=r.src.playbackRate,base=r.rate;
+  if(n.from!=null){pr.setValueAtTime(base*Math.pow(2,(n.from-n.m)/12),t);pr.exponentialRampToValueAtTime(base,t+(o.slide||.07))}
+  if(n.bend){pr.setValueAtTime(base,t+.05);pr.linearRampToValueAtTime(base*Math.pow(2,n.bend/12),t+Math.min(.3,dur*.6))}
+  if(n.vib&&r.src.detune){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=5.5;lg.gain.setValueAtTime(0,t);lg.gain.setValueAtTime(0,t+Math.min(.25,dur*.3));
+   lg.gain.linearRampToValueAtTime(32,t+Math.min(.6,dur*.6));l.connect(lg);lg.connect(r.src.detune);l.start(t);l.stop(t+dur+.6)}}catch(e){}
+ return true}
+function tone(m,when,dur,t0,inst){try{ctx();const t=(t0!=null?t0:ac.currentTime+.03)+when,v=inst||VOICE;
+  if(v!=='synth'&&sampleNote(v,m,t,dur))return;synthTone(m,when,dur,t0)}catch(e){}}
+// start fetching the chosen sound soon after the page settles, and at the latest on the first tap
+(function(){const go=()=>{if(VOICE!=='synth')loadVoice(VOICE)};
+ if(document.readyState==='complete')setTimeout(go,1200);else window.addEventListener('load',()=>setTimeout(go,1200));
+ document.addEventListener('pointerdown',go,{once:true,capture:true,passive:true})})();
 function play(spec,t0){const [mode,list]=spec.split(':'),groups=list.split('|').map(g=>g.split(',').map(Number));let t=0;
  groups.forEach((ns,gi)=>{const m=mode.length>1?mode[gi%mode.length]:mode;
   if(m==='m'){ns.forEach(n=>{tone(n,t,1.1,t0);t+=.42})}else{ns.forEach((n,i)=>tone(n,t+i*.025,1.9,t0));t+=1.2}
@@ -68,7 +115,7 @@ function play(spec,t0){const [mode,list]=spec.split(':'),groups=list.split('|').
 // a progression spec has several groups and starts with c, e.g. "cccc:48,52,55|..."
 const isProg=s=>!!s&&s.includes('|')&&s.charAt(0)==='c';
 const specDur=s=>s.split(':')[1].split('|').length*1.35;
-function stopSound(){if(!ac)return;AUD.nodes.forEach(n=>{try{n.g.gain.cancelScheduledValues(ac.currentTime);n.g.gain.setTargetAtTime(.0001,ac.currentTime,.015);n.o.stop(ac.currentTime+.1);n.o2.stop(ac.currentTime+.1)}catch(e){}});AUD.nodes.clear()}
+function stopSound(){if(!ac)return;AUD.nodes.forEach(n=>{try{n.g.gain.cancelScheduledValues(ac.currentTime);n.g.gain.setTargetAtTime(.0001,ac.currentTime,.015);n.o.stop(ac.currentTime+.1);n.o2&&n.o2.stop(ac.currentTime+.1)}catch(e){}});AUD.nodes.clear()}
 function stopLoop(){const was=!!AUD.btn;clearTimeout(AUD.timer);AUD.timer=null;if(AUD.btn){AUD.btn.setAttribute('aria-pressed','false');AUD.btn.textContent='↻ Loop'}AUD.btn=null;if(was)stopSound()}
 function toggleLoop(btn,spec){const same=AUD.btn===btn;stopLoop();if(same)return;
  const src=()=>(btn._play&&btn._play.dataset.play)||spec;
@@ -102,3 +149,11 @@ document.addEventListener('DOMContentLoaded',()=>{
    cb.addEventListener('change',()=>{if(cb.checked)st[id]=true;else delete st[id];save();upd()})});
   if(head){head.classList.add('chk-head');head.append(pill)}
   upd()})});
+// ---------- sound picker in the metronome's ••• panel, on every page ----------
+(function(){const add=()=>{const ex=document.getElementById('mExtra');if(!ex||ex.querySelector('[data-voice-pick]'))return;
+ const l=document.createElement('label');l.className='mlab mvoice';l.textContent='Sound ';
+ const s=document.createElement('select');s.setAttribute('data-voice-pick','');s.setAttribute('aria-label','Sound for the notes and chords');
+ VOICES.forEach(([v,n])=>{const o=document.createElement('option');o.value=v;o.textContent=n;if(v===VOICE)o.selected=true;s.appendChild(o)});
+ s.onchange=()=>{setVoice(s.value);try{unlockAudio(false);stopSound();tone(52,0,1.2);tone(56,.04,1.2);tone(59,.08,1.2);tone(64,.12,1.4)}catch(e){}};
+ l.appendChild(s);ex.appendChild(l)};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add()})();

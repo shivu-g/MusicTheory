@@ -72,7 +72,7 @@ function midis(){const c=CH[st.c],v=H.standard(c[2],H.CTX[c[1]].iv,0);return v&&
 function stroke(c,t,len){const ms=midis();if(!ms.length)return;
  if(c==='D'){ms.forEach((m,k)=>tone(m,k*.011,len,t))}
  else if(c==='U'){ms.slice(-4).reverse().forEach((m,k)=>tone(m,k*.01,len*.8,t))}
- else if(c==='X'){chuck(t);ms.slice(0,3).forEach((m,k)=>tone(m,k*.006,.05,t))}}
+ else if(c==='X'){chuck(t);ms.slice(0,3).forEach((m,k)=>tone(m,k*.006,.05,t,VOICE==='synth'?'synth':'mute'))}}
 
 // ---------- playing ----------
 const J={on:false,ph:'wait',b:0,watch:0,started:false,P:null};
@@ -101,3 +101,4 @@ $('sGo').onclick=go;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&J.on)halt()});
 drawAll();halt();setTimeout(drawGrid,400);
 })();
+setTimeout(()=>{try{if(VOICE!=='synth')loadVoice('mute')}catch(e){}},1500);

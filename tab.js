@@ -65,7 +65,7 @@ function parse(txt){const lines=txt.replace(/\t/g,'    ').split(/\r?\n/),groups=
  return {slots,blocks,tun,tname,odd,maxF:Math.max(0,...slots.flatMap(s=>s.notes.map(n=>(n.fret||0)+(n.bend||0))))}}
 // ---------- sound ----------
 const hz=m=>440*Math.pow(2,(m-69)/12);
-function pluck(n,t,dur){const c=ctx();try{
+function pluck(n,t,dur){const c=ctx();if(gtrNote(voiceFor('clean'),n.mute?{m:P.tun[n.li]+5,mute:1}:n,t,n.mute?.06:Math.max(.1,dur),{vel:n.leg?.72:1}))return;try{
  const o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),g2=c.createGain(),lp=c.createBiquadFilter(),f=hz(n.mute?(P.tun[n.li]+5):n.m);
  o.type='triangle';o2.type='sawtooth';g2.gain.value=n.mute?.4:.22;lp.type='lowpass';
  const pk=n.mute?.14:n.leg?.12:.2,end=n.mute?.06:Math.max(.1,dur);
@@ -146,3 +146,5 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&J.on)halt(
 if(st.txt){$('tpText').value=st.txt;$('tpAbout').textContent='Your tab. Set how long each dash lasts, then press Play.';drawCtl();load(st.txt)}else pickEx(st.ex);
 halt();
 })();
+// fetch the electric guitar notes early so the first play uses them
+setTimeout(()=>{try{loadVoice(voiceFor('clean'))}catch(e){}},1500);

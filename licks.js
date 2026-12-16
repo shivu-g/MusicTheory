@@ -78,7 +78,7 @@ $('lkBack').onclick=()=>{st.back=!st.back;save();drawOpts()};
 
 // ---------- sound ----------
 const hz=m=>440*Math.pow(2,(m-69)/12);
-function pluck(n,t,dur,pk){const c=ctx();try{
+function pluck(n,t,dur,pk){const c=ctx();if(gtrNote(voiceFor('clean'),n,t,Math.max(.1,dur),{vel:n.leg?.72:1,slide:n.sl?.09:.03}))return;try{
  const o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),g2=c.createGain(),lp=c.createBiquadFilter(),f=hz(n.m);
  o.type='triangle';o2.type='sawtooth';g2.gain.value=.22;lp.type='lowpass';pk=pk||(n.leg?.13:.2);const end=Math.max(.1,dur);
  lp.frequency.setValueAtTime(n.leg?2400:3400,t);lp.frequency.exponentialRampToValueAtTime(600,t+Math.max(.08,Math.min(end,1.8)));
@@ -129,3 +129,5 @@ $('lkGo').onclick=go;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&J.on)halt()});
 drawAll();halt();
 })();
+// fetch the electric guitar notes early so the first play uses them
+setTimeout(()=>{try{loadVoice(voiceFor('clean'))}catch(e){}},1500);

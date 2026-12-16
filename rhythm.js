@@ -82,7 +82,7 @@ function draw(extra){$('rhStaff').innerHTML=svgBar(ev,{extra,label:'One bar of r
 const mark=(i,c)=>{const g=document.querySelector('#rhStaff .rn[data-k="'+i+'"]');if(g){g.classList.remove('now','ok','near','miss');if(c)g.classList.add(c)}};
 
 // ---------- sound ----------
-function tock(t,len){const c=ctx();try{const o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),g2=c.createGain(),lp=c.createBiquadFilter();
+function tock(t,len){const c=ctx();if(VOICE!=='synth'&&sampleNote('mute',55,t,Math.min(.4,Math.max(.09,len*.7)),{vel:1,rel:.04}))return;try{const o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),g2=c.createGain(),lp=c.createBiquadFilter();
  o.type='triangle';o2.type='square';o.frequency.value=392;o2.frequency.value=196;g2.gain.value=.08;lp.type='lowpass';lp.frequency.value=2200;
  const end=Math.min(.45,Math.max(.09,len*.7));g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.32,t+.006);g.gain.exponentialRampToValueAtTime(.0005,t+end);
  o.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);g.connect(AUD.bus||c.destination);o.start(t);o2.start(t);o.stop(t+end+.05);o2.stop(t+end+.05);
@@ -165,3 +165,4 @@ document.querySelectorAll('[data-cell]').forEach(el=>{const k=el.dataset.cell,c=
 
 lvUi();make();draw();setStat('Count it out loud, press Listen to check, then Tap it.');
 })();
+setTimeout(()=>{try{if(VOICE!=='synth')loadVoice('mute')}catch(e){}},1500);

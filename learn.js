@@ -125,7 +125,7 @@ function iiVIDrill(id){drill(id,()=>{const i=rnd(IIK),ans=twoFive(i);
 const RH=[[1,0,1,0,1,0,1,0],[1,1,1,1,1,1,1,1],[1,0,0,0,1,0,0,0],[1,0,1,1,1,0,1,1],[1,1,1,0,1,1,1,0],[1,0,0,1,0,0,1,0],[0,1,0,1,0,1,0,1],[1,0,1,0,0,1,1,0],[1,1,0,1,1,0,1,0],[1,0,0,1,1,0,1,0]];
 const CNT=['1','&','2','&','3','&','4','&'];
 function grid(p){return '<span class="rg">'+p.map((x,i)=>`<i class="${x?'on':''}${i%2?'':' bt'}"><em>${CNT[i]}</em></i>`).join('')+'</span>'}
-function playRh(p,bpm){const e=60/bpm/2;try{for(let i=0;i<8;i++)tone(i%2?79:84,i*e,.05);p.forEach((x,i)=>{if(x)tone(52,i*e,.32)})}catch(err){}}
+function playRh(p,bpm){const e=60/bpm/2;try{for(let i=0;i<8;i++)synthTone(i%2?79:84,i*e,.05);p.forEach((x,i)=>{if(x)tone(52,i*e,.32)})}catch(err){}}
 function rhythmDrill(id){const box=el(id);if(!box)return;let score=0,tries=0,cur,opts,ans;
  function make(){const idx=[...RH.keys()].sort(()=>Math.random()-.5).slice(0,3);opts=idx.map(i=>RH[i]);ans=Math.floor(Math.random()*3);cur=opts[ans]}
  function show(){make();box.innerHTML=`<div class="qhead"><b>Read the rhythm</b><span class="dscore">${score} of ${tries}</span></div><p class="qq">The high clicks count 1 & 2 & 3 & 4 &. Which grid matches the low notes?</p><button type="button" class="pbtn go dplay">▶ Play it</button><div class="qopts">${opts.map((o,k)=>`<button type="button" data-k="${k}" aria-label="Pattern ${k+1}">${grid(o)}</button>`).join('')}</div><p class="qwhy" aria-live="polite"></p>`;setTimeout(()=>playRh(cur,84),80)}
