@@ -32,7 +32,7 @@ function pool(){const lv=L[st.lv],set=new Set();lv.s.forEach(s=>{for(let f=lv.f[
  return [...set].filter(m=>lv.acc||NATPC.includes(m%12)).sort((x,y)=>x-y)}
 function pick(){const p=pool();let m;for(let k=0;k<30;k++){m=p[Math.floor(Math.random()*p.length)];if(m!==R.last)break}
  R.last=m;return spell(m,Math.random()<.5?1:-1)}
-const snd=m=>{try{unlockAudio(true);play('m:'+m)}catch(e){}};
+let muteTill=0;const snd=m=>{try{unlockAudio(true);play('m:'+m)}catch(e){}muteTill=performance.now()+1300};
 
 // ---------- drawing ----------
 const G=12,YT=50,YB=YT+4*G,X0=0;
@@ -79,7 +79,7 @@ function drawQ(cls){$('nrStaff').innerHTML=staff([{q:R.q,x:140,cls}],{label:R.do
 function next(){clearTimeout(R.adv);R.q=pick();R.first=true;R.done=false;R.wrong=0;R.marks=[];
  drawQ('');$('nrRes').textContent='';$('nrShow').hidden=true;
  $('nrAsk').textContent=st.mode===0?'Which note is this?':'Where do you play this note?';
- if(st.mode===0){$('nrOpts').hidden=false;$('nrNeckWrap').hidden=true;opts()}else{$('nrOpts').hidden=true;$('nrNeckWrap').hidden=false;neck()}}
+ if(st.mode===0){$('nrOpts').hidden=false;$('nrNeckWrap').hidden=true;opts();micOff()}else{$('nrOpts').hidden=true;$('nrNeckWrap').hidden=false;neck();if(mic&&mic.play)mic.play(R.q.m)}}
 function opts(){const q=R.q,box=$('nrOpts');box.innerHTML='';let list;
  if(!L[st.lv].acc)list=[...LET].map((c,l)=>({l,a:0}));
  else{const c=[{l:q.l,a:q.a}],add=o=>{if(!c.some(x=>x.l===o.l&&x.a===o.a)&&!(o.l===2&&o.a===1)&&!(o.l===6&&o.a===1)&&!(o.l===3&&o.a===-1)&&!(o.l===0&&o.a===-1))c.push(o)};
@@ -100,9 +100,9 @@ function answer(o,b){if(R.done)return;
  else{b.classList.add('bad');b.disabled=true;wrongTry('Not '+b.textContent+'. '+hint())}}
 function hint(){const d=dn(R.q);if(d<30)return 'The written note is below the staff: count down the ledger lines from E on the bottom line.';if(d>38)return 'The written note is above the staff: count up from F on the top line.';
  return d%2===0?'The written note sits on a line. Lines from the bottom are E, G, B, D, F.':'The written note sits in a space. Spaces from the bottom are F, A, C, E.'}
-function tap(s,f){if(R.done)return;const m=OPEN[s]+f;
+function tap(s,f,quiet){if(R.done)return;const m=OPEN[s]+f;
  if(m===R.q.m){R.marks=[{s,f,c:'ok',t:nm(R.q)}];spots(m,...L[st.lv].show).forEach(o=>{if(o.s!==s)R.marks.push({s:o.s,f:o.f,c:'show',t:nm(R.q)})});marks();right()}
- else{const t=spell(m,R.q.a||1);R.marks=R.marks.filter(k=>k.c!=='no');R.marks.push({s,f,c:'no',t:nm(t)});marks();snd(m);
+ else{const t=spell(m,R.q.a||1);R.marks=R.marks.filter(k=>k.c!=='no');R.marks.push({s,f,c:'no',t:nm(t)});marks();if(!quiet)snd(m);
   const same=(m-R.q.m)%12===0;wrongTry(same?'Right letter, wrong octave. '+(m>R.q.m?'Go lower.':'Go higher.'):'You tapped '+nm(t)+'. '+hint())}}
 function showMe(){if(R.done)return;R.first=false;
  if(st.mode===0){[...$('nrOpts').children].forEach(x=>{x.disabled=true;if(x.dataset.k===R.q.l+':'+R.q.a)x.classList.add('ok')})}
@@ -131,5 +131,33 @@ function ui(){btns('nrMode',['Name it','Find it on the neck'],st.mode,i=>{st.mod
 $('nrShow').onclick=showMe;$('nrRun').onclick=startRun;$('nrHear').onclick=()=>R.q&&snd(R.q.m);
 document.addEventListener('keydown',e=>{if(st.mode!==0||L[st.lv].acc||R.done||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;
  const l=LET.indexOf(e.key.toUpperCase());if(l<0)return;const b=[...$('nrOpts').children].find(x=>x.dataset.k===l+':0');if(b&&!b.disabled){e.preventDefault();answer({l,a:0},b)}});
+// ---------- Find it on a real guitar: the microphone hears each new note (pitch by the tuner's FKTuner.yin) ----------
+let mic=null,lastM=-1,quietN=9,micHist=[];
+function heardNote(m){if(st.mode!==1||R.done)return;$('nrHeard').textContent='Heard '+nm(spell(m,R.q.a||1));
+ const p=m===R.q.m?spots(m,0,15).find(o=>{const[a,b]=L[st.lv].show;return o.f>=a&&o.f<=b})||spots(m,0,15)[0]:spots(m,...L[st.lv].show)[0]||spots(m,0,15)[0];
+ if(p)tap(p.s,p.f,true)}
+function micLoop(){if(!mic)return;mic.raf=requestAnimationFrame(micLoop);
+ mic.an.getFloatTimeDomainData(mic.buf);const T=window.FKTuner,r=T.yin(mic.buf,mic.an.context.sampleRate,.15);
+ if(performance.now()<muteTill){micHist=[];return}
+ if(!(r.f>0)||r.rms<.012){if(++quietN>=4){micHist=[];lastM=-1}return}
+ let m=Math.round(T.midiOf(r.f));if(m<36||m>92)return;
+ micHist.push(m);if(micHist.length>3)micHist.shift();if(micHist.length<3||micHist.some(x=>x!==m))return;
+ if(m!==lastM||quietN>=4){lastM=m;quietN=0;heardNote(m)}else quietN=0}
+async function micOn(){const b=$('nrMic');if(mic){micOff();return}
+ if(!window.FKTuner){$('nrHeard').textContent='Listening is not available here.';return}
+ unlockAudio(true);const c=ctx(),m={};
+ if(location.hash==='#nr-test'){// test hook: plays each asked note into the listener only, a moment after it appears
+  const o=c.createOscillator(),g=c.createGain();o.type='triangle';g.gain.value=0;o.connect(g);m.an=c.createAnalyser();m.an.fftSize=2048;g.connect(m.an);o.start();
+  m.play=q=>{const t=c.currentTime+.7;o.frequency.setValueAtTime(440*Math.pow(2,(q-69)/12),t);g.gain.setValueAtTime(.3,t);g.gain.setValueAtTime(0,t+.5)};m.stop=()=>{try{o.stop()}catch(e){}}}
+ else{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('nrHeard').textContent='This browser cannot use the microphone.';return}
+  b.disabled=true;$('nrHeard').textContent='Waiting for the microphone…';let st0;
+  try{st0=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+  catch(e){b.disabled=false;$('nrHeard').textContent=e&&e.name==='NotAllowedError'?'The microphone is blocked. Allow it for this site in the browser settings, then try again.':'No microphone was found.';return}
+  const src=c.createMediaStreamSource(st0);m.an=c.createAnalyser();m.an.fftSize=2048;src.connect(m.an);m.stop=()=>{try{src.disconnect()}catch(e){}st0.getTracks().forEach(t=>t.stop())}}
+ m.buf=new Float32Array(m.an.fftSize);mic=m;b.disabled=false;b.setAttribute('aria-checked','true');quietN=9;micHist=[];lastM=-1;
+ $('nrHeard').textContent='Listening. Play the note.';micLoop();if(m.play&&R.q&&!R.done)m.play(R.q.m)}
+function micOff(){if(!mic)return;cancelAnimationFrame(mic.raf);mic.stop();mic=null;$('nrMic').setAttribute('aria-checked','false');$('nrHeard').textContent=''}
+$('nrMic').onclick=micOn;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)micOff()});
 ui();refs();next();
 })();

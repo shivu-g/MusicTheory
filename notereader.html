@@ -54,11 +54,12 @@
   <p class="nrask" id="nrAsk" aria-live="polite"></p>
   <div class="nrstaff" id="nrStaff"></div>
   <div class="nropts" id="nrOpts"></div>
-  <div class="nrneck" id="nrNeckWrap" hidden><div class="fbneck" id="nrNeck"></div></div>
+  <div class="nrneck" id="nrNeckWrap" hidden><div class="nrmic"><button type="button" class="tusw" id="nrMic" role="switch" aria-checked="false"><span class="tuknob" aria-hidden="true"></span><span class="tuswlab">Play it on your guitar</span></button><span class="muted" id="nrHeard"></span></div><div class="fbneck" id="nrNeck"></div></div>
   <p class="cap nrres" id="nrRes" aria-live="polite"></p>
   <div class="ctl plays"><button type="button" class="pbtn" id="nrHear">▶ Hear it</button><button type="button" class="pbtn" id="nrShow" hidden>Show me</button><button type="button" class="pbtn go" id="nrRun" aria-pressed="false">▶ 60-second run</button></div>
   <p class="cap nrclock" id="nrClock" aria-live="polite"></p>
   <p class="cap">On a computer you can press the letter keys C to B to answer in the first two levels.</p>
+  <p class="cap">In Find it on the neck you can answer on your real guitar: turn on Play it on your guitar. The microphone checks the exact note, octave included, so play it where it sits on the staff, one clear note at a time.</p>
 </div>
 <div class="card tutips">
   <h2>How to read notes for guitar</h2>
@@ -90,6 +91,7 @@
 #nr .nropts button.ok,#nr .nropts button.ok:disabled{opacity:1;background:var(--go);border-color:var(--go);color:#fff}
 #nr .nropts button.bad{border-color:var(--tritone);color:var(--tritone);opacity:.7}
 .nrneck{overflow-x:auto;margin:6px 0}
+.nrmic{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 4px}.nrmic .muted{font-size:.92rem}
 .nrneck svg{display:block;width:100%;min-width:300px;height:auto}
 .nrneck .fbcell:focus{outline:none}.nrneck .fbcell:focus-visible{fill:rgba(122,31,75,.14)}
 .nrres{min-height:2.8em;text-align:center}
@@ -99,7 +101,8 @@
 <script src="common.js?v=19"></script>
 <script src="neck.js?v=4"></script>
 <script src="home.js?v=46"></script>
-<script src="notereader.js?v=3"></script>
+<script src="tuner.js?v=4"></script>
+<script src="notereader.js?v=4"></script>
 <script src="midi.js?v=3"></script>
 </body>
 </html>
