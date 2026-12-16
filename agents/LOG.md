@@ -200,3 +200,4 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Dec 16: New tool Slow down a song (slow.html + slow.js): open a recording, speed 30-125% with pitch kept, wave, loop by buttons or drag, pause before repeat, speed up each loop, example made from the site's guitar notes.
 - Dec 16: New tool Record yourself (record.html + record.js): mic recording with metronome count-in, optional click, level meter, takes list with play, save, delete; #record-test hook.
 - Dec 16: 30-minute routine ends with a Listen back step (Record yourself).
+- Dec 16: Bend trainer (bend.html + bend.js): pick string, fret and bend size, hear the target and a demo bend, then the mic shows a live marker against the target, cents short or too far, and the time held in tune with a best hold (fk-bend). #bend-test demo. Linked from home and Guitar licks.

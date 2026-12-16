@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bend trainer · Fret &amp; Key</title>
+<meta name="description" content="Check your guitar string bends with your microphone: hear the target note, bend up to it and see live how close you get and how long you hold it in tune.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="home.css?v=27">
+<link rel="stylesheet" href="sage.css?v=33">
+<meta name="theme-color" content="#eef1ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+#bt .btpick{display:flex;flex-direction:column;gap:10px;margin:4px 0 10px}
+#bt .btpick .lab{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}
+#btStr,#btFr,#btAmt{display:flex;flex-wrap:wrap;gap:6px}
+#bt .btwhat{font:500 1.35rem var(--display);margin:14px 0 4px}
+#bt .btmeter{position:relative;height:120px;margin:16px 4px 6px}
+#bt .bttrack{position:absolute;left:0;right:0;top:50px;height:14px;border-radius:8px;background:var(--t-blue)}
+#bt .btgoal{position:absolute;top:44px;height:26px;border-radius:8px;background:#dff0e7;border:2px solid #3f9a6b;transform:translateX(-50%)}
+#bt .btmark{position:absolute;top:30px;width:14px;height:54px;border-radius:7px;background:var(--acc);transform:translateX(-50%);transition:left .07s linear;opacity:0}
+#bt.live .btmark{opacity:1}
+#bt.good .btmark{background:#3f9a6b}
+#bt .bttick{position:absolute;top:72px;transform:translateX(-50%);text-align:center;font-size:.8rem;color:var(--muted);white-space:nowrap}
+#bt .bttick b{display:block;font:600 1rem var(--body);color:var(--ink)}
+#bt .bttick::before{content:"";position:absolute;left:50%;top:-24px;height:22px;border-left:1.5px solid var(--line)}
+#bt .btread{font:500 1.6rem var(--display);text-align:center;margin:4px 0 0;min-height:1.3em}
+#bt .btsub{text-align:center;color:var(--muted);margin:2px 0 8px;min-height:1.3em}
+#bt .btrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+#bt .btbest{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body data-home="1" data-tool="1" data-theme="sage">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar" id="top">
+  <div class="tb-in">
+    <a class="brand" href="index.html" aria-label="Fret &amp; Key, all tools"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12.5h26M3 19.5h26" stroke="currentColor" stroke-width="1.2" opacity=".6"/><path d="M11.5 6v20M20.5 6v20" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="3.2" fill="var(--acc)"/></svg><span class="brand-word">Fret &amp; Key</span></a>
+    <div class="metro2" role="group" aria-label="Metronome">
+      <button type="button" class="mplay" id="mPlay" aria-pressed="false" aria-label="Start the metronome">▶</button>
+      <div class="mbpm">
+        <button type="button" id="mDn" aria-label="1 bpm slower">−</button>
+        <label class="mbpmnum"><input type="number" id="mBpm" min="30" max="260" inputmode="numeric" aria-label="Tempo in beats per minute"><span class="munit" id="mUnit">bpm</span></label>
+        <button type="button" id="mUp" aria-label="1 bpm faster">+</button>
+      </div>
+      <div class="msig" id="mSig" role="group" aria-label="Time signature"><div class="msrow"><button type="button" id="mTopDn" aria-label="Fewer beats in a bar">−</button><b id="mTop" title="Beats in a bar">4</b><button type="button" id="mTopUp" aria-label="More beats in a bar">+</button></div><div class="msrow"><button type="button" id="mBotDn" aria-label="Longer note gets the beat">−</button><b id="mBot" title="The note that gets the beat">4</b><button type="button" id="mBotUp" aria-label="Shorter note gets the beat">+</button></div></div>
+      <span class="mdots" id="mDots" aria-hidden="true"></span><span class="mcount" id="mCount" aria-live="off"></span>
+      <button type="button" class="mmore" id="mMore" aria-expanded="false" aria-controls="mExtra" aria-label="More metronome settings"><span aria-hidden="true">•••</span></button>
+      <div class="mextra" id="mExtra">
+        <span class="mstep"><button type="button" id="mDn5" aria-label="5 bpm slower">−5</button><button type="button" id="mUp5" aria-label="5 bpm faster">+5</button></span>
+        <input type="range" id="mSlide" min="30" max="260" aria-label="Tempo slider">
+        <span class="mtempo" id="mTempoName"></span>
+        <label class="mlab">Clicks <select id="mSub" aria-label="Clicks per beat"></select></label>
+        <button type="button" id="mAcc" aria-pressed="true" title="Louder click on beat 1 and on each group">Accent</button>
+        <button type="button" id="mTap" title="Tap this button in time to set the tempo">Tap tempo</button>
+        <button type="button" id="mRamp" aria-pressed="false" title="Practise getting faster: the tempo goes up a little every 4 bars">Speed up: off</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<main id="main" class="toolmain">
+<p class="crumb"><a href="index.html">All tools</a></p>
+<section class="toolsec toolpage xtool">
+  <div class="toolhead"><h1 class="tooltitle">Bend trainer</h1>
+  <p class="sub">A bend that stops short sounds out of tune. Pick a string, a fret and how far to bend, hear the note you are aiming for, then bend with the microphone on and watch the marker reach the green target. Hold it there.</p></div>
+<div class="card" id="bt">
+  <div class="btpick">
+    <div><span class="lab">String</span><div id="btStr" role="group" aria-label="String"></div></div>
+    <div><span class="lab">Fret</span><div id="btFr" role="group" aria-label="Fret"></div></div>
+    <div><span class="lab">Bend up</span><div id="btAmt" role="group" aria-label="How far to bend"></div></div>
+  </div>
+  <h2 class="btwhat" id="btWhat"></h2>
+  <p class="muted" id="btHow"></p>
+  <div class="btrow"><button type="button" id="btHearT">▶ Hear the target note</button><button type="button" id="btHearB">▶ Hear the bend</button></div>
+  <div class="btrow"><button type="button" class="tusw" id="btGo" role="switch" aria-checked="false"><span class="tuknob" aria-hidden="true"></span><span class="tuswlab">Listen with the microphone</span></button></div>
+  <div class="btmeter" aria-hidden="true"><div class="bttrack"></div><div class="btgoal" id="btGoal"></div><div class="btmark" id="btMark"></div><div id="btTicks"></div></div>
+  <p class="btread" id="btRead" aria-live="polite"></p>
+  <p class="btsub" id="btSub"></p>
+  <p class="btbest" id="btBest"></p>
+</div>
+<div class="card tutips">
+  <h2>How to bend in tune</h2>
+  <ul>
+    <li>Push with two or three fingers together. For a bend with your ring finger, put your middle and first fingers on the same string behind it to help.</li>
+    <li>The power comes from turning your wrist, like turning a door handle, not from pushing with the fingertips. Hook your thumb over the top of the neck for leverage.</li>
+    <li>On the G, B and high e strings push the string up toward the ceiling. On the low strings pull it down toward the floor so it does not slide off the neck.</li>
+    <li>Hear the target first, then bend until your note matches it. That is why the trainer plays the fretted note you are aiming for.</li>
+    <li>Once you can hold the target, add vibrato: let the bend down a little and push it back up, evenly, a few times a second.</li>
+    <li>Lighter strings bend more easily. If whole-step bends hurt, start with half steps on the B string around fret 8 to 10. Try them in real phrases with <a href="licks.html">Guitar licks</a>.</li>
+  </ul>
+</div>
+</section>
+<footer class="foot"><a href="index.html">All tools</a><a href="licks.html">Guitar licks</a><a href="#top">Back to top</a></footer>
+</main>
+<script src="common.js?v=18"></script>
+<script src="neck.js?v=4"></script>
+<script src="home.js?v=46"></script>
+<script src="tuner.js?v=4"></script>
+<script src="bend.js?v=1"></script>
+<script src="midi.js?v=3"></script>
+</body>
+</html>
