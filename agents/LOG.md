@@ -206,3 +206,4 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Dec 16: soft room sound around recorded notes (Room picker Dry/Room/Hall in the ••• panel, fk-room, default Room); metronome and synth tones stay dry.
 - Dec 16: Play it back: 'Play it on your guitar' switch, the microphone hears each note (any octave) and marks it; mutes while melodies play; #echo-test.
 - Dec 16: Note reader Find it: 'Play it on your guitar' switch, mic checks the exact note incl. octave; #nr-test.
+- Dec 16: Play it on your guitar moved to one shared listener (FKTuner.micSwitch in tuner.js); added to Fretboard notes Find it (#fb-test).

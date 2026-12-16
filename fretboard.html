@@ -50,6 +50,7 @@
 <div class="card fbt" id="fbt">
   <div class="ctl"><div class="grp"><span class="grp seg" id="fbMode"></span></div></div>
   <p class="fbask" id="fbAsk" aria-live="polite"></p>
+  <div class="fbmic" id="fbMicRow" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 6px"><button type="button" class="tusw" id="fbMic" role="switch" aria-checked="false"><span class="tuknob" aria-hidden="true"></span><span class="tuswlab">Play it on your guitar</span></button><span class="muted" id="fbHeard" style="font-size:.92rem"></span></div>
   <div class="fbneck" id="fbNeck"></div>
   <div class="fbans" id="fbAns" hidden></div>
   <p class="fbsay" id="fbSay" aria-live="polite"></p>
@@ -63,6 +64,7 @@
 <div class="card tutips">
   <h2>Shortcuts that help</h2>
   <ul>
+    <li>In Find it, turn on Play it on your guitar and play the note on your real guitar instead of tapping. The microphone hears the note and marks the matching fret on the string asked for.</li>
     <li>Fret 12 is the open string again, an octave higher. So fret 13 is the same note as fret 1, and so on up the neck.</li>
     <li>The high E string has the same notes as the low E string, just two octaves higher. Learn one and you know both.</li>
     <li>Between E and F, and between B and C, there is only one fret. Every other pair of natural notes is two frets apart.</li>
@@ -75,7 +77,8 @@
 <script src="common.js?v=19"></script>
 <script src="neck.js?v=4"></script>
 <script src="home.js?v=46"></script>
-<script src="fretboard.js?v=3"></script>
+<script src="tuner.js?v=5"></script>
+<script src="fretboard.js?v=4"></script>
 <script src="midi.js?v=3"></script>
 </body>
 </html>

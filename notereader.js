@@ -131,33 +131,13 @@ function ui(){btns('nrMode',['Name it','Find it on the neck'],st.mode,i=>{st.mod
 $('nrShow').onclick=showMe;$('nrRun').onclick=startRun;$('nrHear').onclick=()=>R.q&&snd(R.q.m);
 document.addEventListener('keydown',e=>{if(st.mode!==0||L[st.lv].acc||R.done||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;
  const l=LET.indexOf(e.key.toUpperCase());if(l<0)return;const b=[...$('nrOpts').children].find(x=>x.dataset.k===l+':0');if(b&&!b.disabled){e.preventDefault();answer({l,a:0},b)}});
-// ---------- Find it on a real guitar: the microphone hears each new note (pitch by the tuner's FKTuner.yin) ----------
-let mic=null,lastM=-1,quietN=9,micHist=[];
+// ---------- Find it on a real guitar: the microphone hears each new note (FKTuner.micSwitch in tuner.js) ----------
+let mic=null;
 function heardNote(m){if(st.mode!==1||R.done)return;$('nrHeard').textContent='Heard '+nm(spell(m,R.q.a||1));
- const p=m===R.q.m?spots(m,0,15).find(o=>{const[a,b]=L[st.lv].show;return o.f>=a&&o.f<=b})||spots(m,0,15)[0]:spots(m,...L[st.lv].show)[0]||spots(m,0,15)[0];
- if(p)tap(p.s,p.f,true)}
-function micLoop(){if(!mic)return;mic.raf=requestAnimationFrame(micLoop);
- mic.an.getFloatTimeDomainData(mic.buf);const T=window.FKTuner,r=T.yin(mic.buf,mic.an.context.sampleRate,.15);
- if(performance.now()<muteTill){micHist=[];return}
- if(!(r.f>0)||r.rms<.012){if(++quietN>=4){micHist=[];lastM=-1}return}
- let m=Math.round(T.midiOf(r.f));if(m<36||m>92)return;
- micHist.push(m);if(micHist.length>3)micHist.shift();if(micHist.length<3||micHist.some(x=>x!==m))return;
- if(m!==lastM||quietN>=4){lastM=m;quietN=0;heardNote(m)}else quietN=0}
-async function micOn(){const b=$('nrMic');if(mic){micOff();return}
- if(!window.FKTuner){$('nrHeard').textContent='Listening is not available here.';return}
- unlockAudio(true);const c=ctx(),m={};
- if(location.hash==='#nr-test'){// test hook: plays each asked note into the listener only, a moment after it appears
-  const o=c.createOscillator(),g=c.createGain();o.type='triangle';g.gain.value=0;o.connect(g);m.an=c.createAnalyser();m.an.fftSize=2048;g.connect(m.an);o.start();
-  m.play=q=>{const t=c.currentTime+.7;o.frequency.setValueAtTime(440*Math.pow(2,(q-69)/12),t);g.gain.setValueAtTime(.3,t);g.gain.setValueAtTime(0,t+.5)};m.stop=()=>{try{o.stop()}catch(e){}}}
- else{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('nrHeard').textContent='This browser cannot use the microphone.';return}
-  b.disabled=true;$('nrHeard').textContent='Waiting for the microphone…';let st0;
-  try{st0=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
-  catch(e){b.disabled=false;$('nrHeard').textContent=e&&e.name==='NotAllowedError'?'The microphone is blocked. Allow it for this site in the browser settings, then try again.':'No microphone was found.';return}
-  const src=c.createMediaStreamSource(st0);m.an=c.createAnalyser();m.an.fftSize=2048;src.connect(m.an);m.stop=()=>{try{src.disconnect()}catch(e){}st0.getTracks().forEach(t=>t.stop())}}
- m.buf=new Float32Array(m.an.fftSize);mic=m;b.disabled=false;b.setAttribute('aria-checked','true');quietN=9;micHist=[];lastM=-1;
- $('nrHeard').textContent='Listening. Play the note.';micLoop();if(m.play&&R.q&&!R.done)m.play(R.q.m)}
-function micOff(){if(!mic)return;cancelAnimationFrame(mic.raf);mic.stop();mic=null;$('nrMic').setAttribute('aria-checked','false');$('nrHeard').textContent=''}
-$('nrMic').onclick=micOn;
-document.addEventListener('visibilitychange',()=>{if(document.hidden)micOff()});
+ const [a,b]=L[st.lv].show,p=spots(m,a,b)[0]||spots(m,0,15)[0];if(p)tap(p.s,p.f,true)}
+function micOff(){if(mic)mic.stop()}
+if(window.FKTuner&&FKTuner.micSwitch)mic=FKTuner.micSwitch($('nrMic'),$('nrHeard'),{onNote:heardNote,muted:()=>performance.now()<muteTill,
+ test:location.hash==='#nr-test',ready:'Listening. Play the note.',onStart:L=>{if(L.play&&R.q&&!R.done)L.play(R.q.m)}});
+else $('nrMic').hidden=true;
 ui();refs();next();
 })();

@@ -42,6 +42,36 @@ const midiOf=(f,a4)=>69+12*Math.log2(f/(a4||440));
 const freqOf=(m,a4)=>(a4||440)*Math.pow(2,(m-69)/12);
 window.FKTuner={yin:yin,midiOf:midiOf,freqOf:freqOf,TUNINGS:TUNINGS};
 if(typeof document==='undefined')return;
+// "Play it on your guitar" for the games: hears each new note (3 steady readings after a gap or a change of note).
+// FKTuner.micSwitch(button, statusEl, {onNote(m), muted(), test, ready, onStart(L), onStop()}) wires a role=switch button.
+// With test set, a quiet tone stands in for the guitar: L.play(midi, delay, length) plays into the listener only.
+function listen(o){const L={mic:null,play:null};let lastM=-1,quietN=9,hist=[];
+ function loop(){const m=L.mic;if(!m)return;m.raf=requestAnimationFrame(loop);m.an.getFloatTimeDomainData(m.buf);
+  if(o.muted&&o.muted()){hist=[];return}
+  const r=yin(m.buf,m.an.context.sampleRate,.15);
+  if(!(r.f>0)||r.rms<.012){if(++quietN>=4){hist=[];lastM=-1}return}
+  const n=Math.round(midiOf(r.f));if(n<36||n>92)return;hist.push(n);if(hist.length>3)hist.shift();if(hist.length<3||hist.some(x=>x!==n))return;
+  if(n!==lastM||quietN>=4){lastM=n;quietN=0;o.onNote(n)}else quietN=0}
+ L.reset=()=>{hist=[];lastM=-1};
+ L.on=async()=>{if(L.mic)return true;unlockAudio(true);const c=ctx(),m={};
+  if(o.test){const os=c.createOscillator(),g=c.createGain();os.type='triangle';g.gain.value=0;os.connect(g);m.an=c.createAnalyser();m.an.fftSize=2048;g.connect(m.an);os.start();
+   L.play=(q,d,len)=>{const t=c.currentTime+(d==null?.7:d);os.frequency.setValueAtTime(freqOf(q),t);g.gain.setValueAtTime(.3,t);g.gain.setValueAtTime(0,t+(len||.5))};m.stop=()=>{try{os.stop()}catch(e){}}}
+  else{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){o.say('This browser cannot use the microphone.');return false}
+   let sm;try{sm=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+   catch(e){o.say(e&&e.name==='NotAllowedError'?'The microphone is blocked. Allow it for this site in the browser settings, then try again.':'No microphone was found.');return false}
+   const src=c.createMediaStreamSource(sm);m.an=c.createAnalyser();m.an.fftSize=2048;src.connect(m.an);m.stop=()=>{try{src.disconnect()}catch(e){}sm.getTracks().forEach(t=>t.stop())}}
+  m.buf=new Float32Array(m.an.fftSize);L.mic=m;quietN=9;L.reset();loop();return true};
+ L.off=()=>{if(!L.mic)return;cancelAnimationFrame(L.mic.raf);L.mic.stop();L.mic=null;L.play=null};
+ return L}
+function micSwitch(btn,out,o){const say=t=>{out.textContent=t};
+ const L=listen({onNote:o.onNote,muted:o.muted,test:o.test,say});
+ L.stop=()=>{if(!L.mic)return;L.off();btn.setAttribute('aria-checked','false');say('');o.onStop&&o.onStop()};
+ btn.addEventListener('click',async()=>{if(L.mic){L.stop();return}
+  btn.disabled=true;if(!o.test)say('Waiting for the microphone…');const ok=await L.on();btn.disabled=false;
+  if(ok){btn.setAttribute('aria-checked','true');say(o.ready||'Listening.');o.onStart&&o.onStart(L)}});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)L.stop()});
+ return L}
+window.FKTuner.micSwitch=micSwitch;
 
 const $=id=>document.getElementById(id);
 const root=$('tuner');if(!root)return;

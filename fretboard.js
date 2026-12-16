@@ -40,13 +40,14 @@ function next(){R.lock=false;R.marks=[];const q=pick();R.q=q;if(!q){$('fbAsk').t
  if(st.mode==='find'){R.name=NAT.includes(q.pc)?SH[q.pc]:(Math.random()<.5?SH[q.pc]:FL[q.pc]);
   $('fbAsk').innerHTML=`Find <b>${R.name}</b> on the ${SNAME[q.s]} string`;$('fbAns').hidden=true}
  else{R.marks=[{s:q.s,f:q.f,c:'ask',t:'?'}];$('fbAsk').innerHTML=`Name the note on the ${SNAME[q.s]} string, fret ${q.f}`;drawAns();$('fbAns').hidden=false}
- $('fbSay').textContent='';marks()}
+ $('fbSay').textContent='';marks();$('fbMicRow').style.display=st.mode==='find'?'flex':'none';if(st.mode!=='find'&&mic)mic.stop();else if(mic&&mic.play)mic.play(target())}
 function drawAns(){const pcs=st.nat?NAT:[0,1,2,3,4,5,6,7,8,9,10,11];
  $('fbAns').innerHTML=pcs.map(p=>`<button type="button" data-pc="${p}">${lab(p)}</button>`).join('')}
 function score(ok){R.tries++;if(ok){R.right++;R.streak++;R.times.push(performance.now()-R.t0);if(R.times.length>20)R.times.shift();if(R.streak>st.best){st.best=R.streak;save()}}else R.streak=0;
  const avg=R.times.length?(R.times.reduce((a,b)=>a+b,0)/R.times.length/1000).toFixed(1)+' s':'–';
  $('fbScore').innerHTML=`<span><b>${R.right}</b> / ${R.tries} right</span><span>Streak <b>${R.streak}</b></span><span>Best <b>${st.best}</b></span><span>Average <b>${avg}</b></span>`}
-function sound(s,f){if(typeof tone==='function')tone(OPEN[s]+f,0,1.1)}
+let muteTill=0,mic=null;
+function sound(s,f){if(typeof tone==='function')tone(OPEN[s]+f,0,1.1);muteTill=performance.now()+1300}
 function answer(ok,s,f,saidPc){const q=R.q;R.lock=true;score(ok);
  if(st.mode==='find'){if(ok)R.marks=[{s,f,c:'ok',t:R.name}];
   else{const all=[];const [a,b]=RANGES[st.rng];for(let k=a;k<=b;k++)if((OPEN[q.s]+k)%12===q.pc)all.push({s:q.s,f:k,c:'show',t:R.name});R.marks=[{s,f,c:'no',t:lab((OPEN[s]+f)%12).split('/')[0]}].concat(all)}}
@@ -56,6 +57,17 @@ function answer(ok,s,f,saidPc){const q=R.q;R.lock=true;score(ok);
  $('fbSay').textContent=fact;$('fbSay').className='fbsay '+(ok?'good':'bad');
  setTimeout(next,ok?700:1800)}
 
+// ---------- Find it on a real guitar: the microphone hears the note (FKTuner.micSwitch in tuner.js) ----------
+// The microphone cannot tell strings apart, so the heard pitch is marked at the closest matching fret on the string asked for.
+function spotFor(m){const q=R.q,[a,b]=RANGES[st.rng];let best=null;
+ for(let k=a;k<=b;k++)if((OPEN[q.s]+k)%12===m%12&&(best===null||Math.abs(OPEN[q.s]+k-m)<Math.abs(OPEN[q.s]+best-m)))best=k;return best}
+function target(){const q=R.q;if(!q)return 0;const [a,b]=RANGES[st.rng];for(let k=a;k<=b;k++)if((OPEN[q.s]+k)%12===q.pc)return OPEN[q.s]+k;return OPEN[q.s]+q.f}
+function heardNote(m){if(st.mode!=='find'||R.lock||!R.q)return;const nm=lab(m%12).split('/')[0];$('fbHeard').textContent='Heard '+nm;
+ const f=spotFor(m);if(f===null){$('fbSay').textContent='That was '+nm+'. It is not on the '+SNAME[R.q.s]+' string in these frets, so try again.';$('fbSay').className='fbsay';return}
+ answer(m%12===R.q.pc,R.q.s,f)}
+if(window.FKTuner&&FKTuner.micSwitch)mic=FKTuner.micSwitch($('fbMic'),$('fbHeard'),{onNote:heardNote,muted:()=>performance.now()<muteTill,
+ test:location.hash==='#fb-test',ready:'Listening. Play the note.',onStart:L=>{if(L.play&&R.q&&!R.lock)L.play(target())}});
+else $('fbMicRow').style.display='none';
 $('fbNeck').addEventListener('click',e=>{const c=e.target.closest('.fbcell');if(!c||c.classList.contains('off'))return;const s=+c.dataset.s,f=+c.dataset.f;sound(s,f);
  if(st.mode!=='find'||R.lock||!R.q)return;
  if(s!==R.q.s){$('fbSay').textContent='Use the '+SNAME[R.q.s]+' string.';$('fbSay').className='fbsay';return}
