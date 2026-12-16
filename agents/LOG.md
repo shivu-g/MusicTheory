@@ -199,3 +199,4 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Dec 16: Progression player gets a Down and up strum (D, DU, UDU); up strums hit the top strings high to low and softer, in the strumming page too.
 - Dec 16: New tool Slow down a song (slow.html + slow.js): open a recording, speed 30-125% with pitch kept, wave, loop by buttons or drag, pause before repeat, speed up each loop, example made from the site's guitar notes.
 - Dec 16: New tool Record yourself (record.html + record.js): mic recording with metronome count-in, optional click, level meter, takes list with play, save, delete; #record-test hook.
+- Dec 16: 30-minute routine ends with a Listen back step (Record yourself).

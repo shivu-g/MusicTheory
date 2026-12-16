@@ -13,9 +13,10 @@ const STEPS=[
  ['Strumming','Keep one pattern going over a progression without stopping, even if a chord goes wrong.','strum.html','Strumming patterns',[1,2,3]],
  ['Fretboard','Name notes on the neck until you can answer without counting up from the open string.','fretboard.html','Fretboard notes',[2,2,3]],
  ['Reading','Read notes on the staff and find each one on the neck, so sheet music and song books stop being a puzzle.','notereader.html?mode=find','Note reader',[0,0,2]],
- ['Scale','Play A minor pentatonic at the 5th fret up and down with the metronome, then make up a short phrase with it.','scale-finder.html?notes=0-2-4-7-9&home=9&pos=1','Open the scale',[0,3,5]],
+ ['Scale','Play A minor pentatonic at the 5th fret up and down with the metronome, then make up a short phrase with it.','scale-finder.html?notes=0-2-4-7-9&home=9&pos=1','Open the scale',[0,3,4]],
  ['Ear','Name a few chords by ear: major or minor first, sevenths once those feel easy.','ear-trainer.html?hear=c&lvl=0','Open the ear trainer',[1,2,3]],
- ['Theory','Do one drill from the list below. Pick the one for the chapter you are reading.','#prPick','Choose a drill',[0,2,4]]
+ ['Theory','Do one drill from the list below. Pick the one for the chapter you are reading.','#prPick','Choose a drill',[0,2,3]],
+ ['Listen back','Record a minute of something you worked on today, then play it back. Listen for late chord changes and buzzing strings.','record.html','Record yourself',[0,0,2]]
 ];
 const KEY='fk-routine';let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
 const LENS=[10,20,30];let len=[0,1,2].includes(S.len)?S.len:1;
