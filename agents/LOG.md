@@ -209,3 +209,4 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Dec 16: Play it on your guitar moved to one shared listener (FKTuner.micSwitch in tuner.js); added to Fretboard notes Find it (#fb-test).
 - Dec 16: home intro says where to change the guitar sound and room sound.
 - Dec 16: first notes wait for the recorded sound: tone() waits up to 0.7 s per note (common.js soundsIn/whenNote), riff and backing players wait up to 2.5 s with 'Loading the sound…' on the button (waitSounds); chord strums in play() taper and vary a little like a real hand.
+- Dec 16: Metronome ••• panel: Silent bars (2/2, 3/1, 4/4, 1/1 on/off) drops the click for some bars to test inner time; beat lights keep going.
