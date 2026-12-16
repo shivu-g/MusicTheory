@@ -20,8 +20,8 @@ registerProcessor('fk-onset',O);`;
 let modReady=null;
 function loadMod(c){if(!modReady){const u=URL.createObjectURL(new Blob([WORKLET],{type:'application/javascript'}));modReady=c.audioWorklet.addModule(u)}return modReady}
 
-let dbgOff=[],dbg=[],mode='',stream=null,src=null,node=null,sink=null,startedMetro=false,ticks=[],tickN=0,perBar=4,hits=[],cal=[],testOsc=null;
-const loopNow=c=>st.loop!=null?st.loop:Math.min(.4,(c.outputLatency||0)+(c.baseLatency||0)+.01);
+let mode='',stream=null,src=null,node=null,sink=null,startedMetro=false,ticks=[],tickN=0,perBar=4,hits=[],cal=[],testOsc=null;
+const loopNow=c=>TEST?0:st.loop!=null?st.loop:Math.min(.4,(c.outputLatency||0)+(c.baseLatency||0)+.01);
 
 function onTick(t,i,pb,dur){perBar=pb;tickN++;ticks.push(t);if(st.grid===1&&mode==='play')ticks.push(t+dur/2);if(ticks.length>64)ticks.splice(0,ticks.length-64);
  if(TEST&&src&&src._test)src._test(t,dur)}
@@ -33,8 +33,7 @@ function onMsg(e){const d=e.data;if(d.lv!=null){$('tmLv').style.width=Math.min(1
  if(mode!=='play'||tickN<=perBar)return;
  const tt=d.t-loopNow(c);let g=null;for(const t of ticks)if(g==null||Math.abs(tt-t)<Math.abs(tt-g))g=t;if(g==null)return;
  const step=GTHome.beatDur()/(st.grid===1?2:1),er=tt-g;if(Math.abs(er)>Math.min(.25,step*.5))return;
- hits.push(er);if(hits.length>400)hits.shift();show(er);
- if(TEST){const raw=d.t-g;dbg.push(Math.round(raw*1000));$('tmBest').textContent='Test: raw '+dbg.slice(-6).join(', ')+' ms; delay '+Math.round(loopNow(c)*1000)+'; sent '+dbgOff.join(',')+'; out '+Math.round((c.outputLatency||0)*1000)+' base '+Math.round((c.baseLatency||0)*1000)}}
+ hits.push(er);if(hits.length>400)hits.shift();show(er)}
 
 // ---------- display ----------
 const ms=e=>Math.round(Math.abs(e)*1000);
@@ -61,7 +60,7 @@ async function open(m){unlockAudio(true);const c=ctx();
  if(TEST){// test hook: a short burst on each beat, a little late and uneven, standing in for a player
   const g=c.createGain();g.gain.value=1;src=g;src._test=(t,dur)=>{if(mode==='play'&&Math.random()<.12)return;
    const off=mode==='cal'?0:.008+(Math.random()-.5)*.04,o=c.createOscillator(),e=c.createGain();o.type='square';o.frequency.value=220;
-   e.gain.setValueAtTime(0,t+off);e.gain.linearRampToValueAtTime(.6,t+off+.002);e.gain.exponentialRampToValueAtTime(.001,t+off+.08);o.connect(e);e.connect(g);o.start(t+off);dbgOff.push(Math.round(off*1000));if(dbgOff.length>6)dbgOff.shift();o.stop(t+off+.1)};
+   e.gain.setValueAtTime(0,t+off);e.gain.linearRampToValueAtTime(.6,t+off+.002);e.gain.exponentialRampToValueAtTime(.001,t+off+.08);o.connect(e);e.connect(g);o.start(t+off);o.stop(t+off+.1)};
   stream={getTracks:()=>[]}}
  else{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('tmStat').textContent='This browser cannot use the microphone.';return false}
   try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
@@ -79,7 +78,7 @@ async function go(){const b=$('tmGo');if(mode==='play'){stopPlay();return}if(mod
  b.textContent='■ Stop';b.setAttribute('aria-pressed','true');$('tmStat').textContent='Listen to one bar, then play along.';
  const wait=setInterval(()=>{if(mode!=='play'){clearInterval(wait);return}if(tickN>perBar){clearInterval(wait);$('tmStat').textContent='Listening. Play on every '+(st.grid?'8th note':'beat')+'.'}},100)}
 function stopPlay(){close();const b=$('tmGo');b.textContent='▶ Start';b.setAttribute('aria-pressed','false');
- $('tmStat').textContent=hits.length?'Stopped. Press Start for a new run.':'Nothing heard. Turn the sensitivity up in Settings, or play a little louder.'}
+ $('tmStat').textContent=hits.length?(st.loop==null&&!TEST?'Stopped. If every note reads late or early, measure the sound delay in Settings below.':'Stopped. Press Start for a new run.'):'Nothing heard. Turn the sensitivity up in Settings, or play a little louder.'}
 async function startCal(){if(mode==='play')stopPlay();if(mode)close();cal=[];$('tmCalOut').textContent='Starting…';
  if(!await open('cal'))return;$('tmCalOut').textContent='Listening… 0 of 8';setTimeout(()=>{if(mode==='cal')finishCal(false)},9000)}
 function finishCal(full){const got=cal.slice().sort((a,b)=>a-b);close();
@@ -93,4 +92,5 @@ pick();
 $('tmGo').onclick=go;$('tmCal').onclick=startCal;$('tmDm').onclick=()=>nudge(-.01);$('tmDp').onclick=()=>nudge(.01);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode){if(mode==='play')stopPlay();else close()}});
 showDelay();showBest();
+if(st.loop==null&&!TEST)$('tmStat').textContent='The metronome counts one bar first, then play. For fair readings, measure the sound delay once in Settings below.';
 })();
