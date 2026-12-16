@@ -36,7 +36,15 @@ const MAJ=[0,2,4,5,7,9,11];
 // ---------- sound ----------
 let ac;
 const AUD={nodes:new Set(),timer:null,btn:null};
-function ctx(){if(!ac){const C=window.AudioContext||window.webkitAudioContext;try{ac=new C({latencyHint:'interactive'})}catch(e){ac=new C()}AUD.bus=ac.createDynamicsCompressor();AUD.bus.threshold.value=-10;AUD.bus.ratio.value=4;AUD.bus.connect(ac.destination)}
+// a soft room around the recorded notes (not the metronome click): Dry, Room or Hall, saved in fk-room
+const ROOMS=[['dry','Dry',0],['room','Room',.16],['hall','Hall',.3]];
+let ROOM=(()=>{try{const v=localStorage.getItem('fk-room');return ROOMS.some(x=>x[0]===v)?v:'room'}catch(e){return 'room'}})();
+function makeRoom(c){try{AUD.inst=c.createGain();AUD.inst.connect(AUD.bus);
+ const sr=c.sampleRate,len=Math.floor(sr*1.9),pre=Math.floor(sr*.012),buf=c.createBuffer(2,len,sr);
+ for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);let lp=0;for(let i=pre;i<len;i++){const x=(i-pre)/sr,n=(Math.random()*2-1)*Math.exp(-x*3.4);lp+=(n-lp)*(.35-.25*Math.min(1,x/1.5));d[i]=lp}}
+ const cv=c.createConvolver();cv.buffer=buf;AUD.wet=c.createGain();AUD.inst.connect(cv);cv.connect(AUD.wet);AUD.wet.connect(AUD.bus);setRoom(ROOM)}catch(e){AUD.inst=null}}
+function setRoom(v){const r=ROOMS.find(x=>x[0]===v);if(!r)return;ROOM=v;try{localStorage.setItem('fk-room',v)}catch(e){}if(AUD.wet)AUD.wet.gain.value=r[2]*2.2}
+function ctx(){if(!ac){const C=window.AudioContext||window.webkitAudioContext;try{ac=new C({latencyHint:'interactive'})}catch(e){ac=new C()}AUD.bus=ac.createDynamicsCompressor();AUD.bus.threshold.value=-10;AUD.bus.ratio.value=4;AUD.bus.connect(ac.destination);makeRoom(ac)}
  if(ac.state!=='running'&&ac.state!=='closed'){try{const p=ac.resume();if(p&&p.catch)p.catch(()=>{})}catch(e){}}return ac}
 // ---------- audio unlock ----------
 // Phones only let a page make sound after a tap, and an iPhone on silent mutes Web Audio unless the page is in "playback" mode.
@@ -92,7 +100,7 @@ function sampleNote(inst,m,t,dur,o){o=o||{};if(!SMP.list[inst]){return null}
  try{const c=ctx(),src=c.createBufferSource(),g=c.createGain(),rate=Math.pow(2,(m-k)/12),lv=(SMP.lvl[inst]||.45)*(o.vel==null?1:o.vel);
   src.buffer=b;src.playbackRate.setValueAtTime(rate,t);
   g.gain.setValueAtTime(lv,t);const end=t+Math.max(.04,dur);g.gain.setValueAtTime(lv,end);g.gain.setTargetAtTime(.0001,end,o.rel||.07);
-  src.connect(g);g.connect(o.dest||AUD.bus||c.destination);src.start(t,SMP.off[inst+k]||0);src.stop(Math.min(end+.6,t+b.duration/rate+.05));
+  src.connect(g);g.connect(o.dest||AUD.inst||AUD.bus||c.destination);src.start(t,SMP.off[inst+k]||0);src.stop(Math.min(end+.6,t+b.duration/rate+.05));
   const n={o:src,g};AUD.nodes.add(n);src.onended=()=>AUD.nodes.delete(n);return {src,g,rate}}catch(e){return null}}
 // a guitar note with the moves players use: slide in from another note, bend, vibrato, palm-muted dead note.
 // Returns false when the recorded file is not ready, so the caller can play its own synth version.
@@ -158,5 +166,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  const s=document.createElement('select');s.setAttribute('data-voice-pick','');s.setAttribute('aria-label','Sound for the notes and chords');
  VOICES.forEach(([v,n])=>{const o=document.createElement('option');o.value=v;o.textContent=n;if(v===VOICE)o.selected=true;s.appendChild(o)});
  s.onchange=()=>{setVoice(s.value);try{unlockAudio(false);stopSound();tone(52,0,1.2);tone(56,.04,1.2);tone(59,.08,1.2);tone(64,.12,1.4)}catch(e){}};
- l.appendChild(s);const nt=document.createElement('small');nt.id='mVoiceNote';nt.className='mvnote';nt.setAttribute('aria-live','polite');l.appendChild(nt);ex.appendChild(l);voiceNote()};
+ l.appendChild(s);const nt=document.createElement('small');nt.id='mVoiceNote';nt.className='mvnote';nt.setAttribute('aria-live','polite');l.appendChild(nt);ex.appendChild(l);voiceNote();
+ const rl=document.createElement('label');rl.className='mlab mvoice';rl.textContent='Room ';const rs=document.createElement('select');rs.setAttribute('aria-label','How much room sound around the notes');
+ ROOMS.forEach(([v,n])=>{const o=document.createElement('option');o.value=v;o.textContent=n;if(v===ROOM)o.selected=true;rs.appendChild(o)});
+ rs.onchange=()=>{setRoom(rs.value);try{unlockAudio(false);stopSound();tone(52,0,1.2);tone(56,.04,1.2);tone(59,.08,1.2);tone(64,.12,1.4)}catch(e){}};rl.appendChild(rs);ex.appendChild(rl)};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add()})();

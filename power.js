@@ -81,7 +81,7 @@ const hz=m=>440*Math.pow(2,(m-69)/12);let curve=null;
 function getCurve(){if(curve)return curve;const n=1024,k=18;curve=new Float32Array(n);for(let i=0;i<n;i++){const x=i*2/n-1;curve[i]=(1+k)*x/(1+k*Math.abs(x))}return curve}
 function power(ms,t,dur,muted,acc){const c=ctx();
  // recorded overdriven guitar; a palm mute is the same note cut short and darkened
- if(VOICE!=='synth'&&ms.every(m=>SMP.buf['drive'+smpKey('drive',m)])){let dest=AUD.bus;if(muted){dest=c.createBiquadFilter();dest.type='lowpass';dest.frequency.value=900;dest.Q.value=.6;dest.connect(AUD.bus)}
+ if(VOICE!=='synth'&&ms.every(m=>SMP.buf['drive'+smpKey('drive',m)])){let dest=AUD.inst||AUD.bus;if(muted){dest=c.createBiquadFilter();dest.type='lowpass';dest.frequency.value=900;dest.Q.value=.6;dest.connect(AUD.inst||AUD.bus)}
   ms.forEach((m,i)=>sampleNote('drive',m,t+i*.006,muted?Math.min(dur,.11):dur,{vel:(muted?.8:.9)*(acc||1),dest,rel:muted?.03:.07}));return}
  loadVoice('drive');try{
  const pre=c.createGain(),sh=c.createWaveShaper(),lp=c.createBiquadFilter(),g=c.createGain(),oscs=[];
