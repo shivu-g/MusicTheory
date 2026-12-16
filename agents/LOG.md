@@ -208,3 +208,4 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Dec 16: Note reader Find it: 'Play it on your guitar' switch, mic checks the exact note incl. octave; #nr-test.
 - Dec 16: Play it on your guitar moved to one shared listener (FKTuner.micSwitch in tuner.js); added to Fretboard notes Find it (#fb-test).
 - Dec 16: home intro says where to change the guitar sound and room sound.
+- Dec 16: first notes wait for the recorded sound: tone() waits up to 0.7 s per note (common.js soundsIn/whenNote), riff and backing players wait up to 2.5 s with 'Loading the sound…' on the button (waitSounds); chord strums in play() taper and vary a little like a real hand.

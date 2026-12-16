@@ -116,6 +116,7 @@ function tick(t,i,pb,td,lv){if(!J.on||lv<0)return;
  for(let k=0;k<B.res;k++){const c=b*B.res+k,tt=t+k*step;light(c,tt);B.ns.filter(n=>n.c===c).forEach(n=>pluck(n,tt,Math.min(2.4,n.d*step*1.02)))}
  J.beat++}
 function go(){if(J.on){halt();return}
+ if(!waitSounds.ok){waitSounds(voiceFor('clean'),()=>{waitSounds.ok=1;go();waitSounds.ok=0},$('lkGo'));return}
  unlockAudio(true);const tp=parseInt(($('mTop')||{}).textContent,10),bt=parseInt(($('mBot')||{}).textContent,10);if(tp!==4||bt!==4)H.setMeter(4,4);
  J.on=true;J.ph='wait';J.beat=0;J.started=!H.metroRunning();H.onTick(tick);H.start();
  $('lkGo').textContent='■ Stop';$('lkGo').setAttribute('aria-pressed','true');root.classList.add('playing');

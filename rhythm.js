@@ -98,6 +98,7 @@ function halt(msg){R.timers.forEach(clearTimeout);R.timers=[];if(R.mine&&H.metro
  $('rhListen').setAttribute('aria-pressed','false');$('rhListen').textContent='▶ Listen';$('rhTry').setAttribute('aria-pressed','false');$('rhTry').textContent='Tap it';
  $('rhPad').classList.remove('live');ev.forEach((e,i)=>{const g=document.querySelector('#rhStaff .rn[data-k="'+i+'"]');if(g)g.classList.remove('now')});if(msg!=null)setStat(msg)}
 function go(mode){if(R.mode){const was=R.mode;halt('');if(was===mode)return}
+ if(mode==='listen'&&!waitSounds.ok){waitSounds(VOICE==='synth'?'synth':'mute',()=>{waitSounds.ok=1;go(mode);waitSounds.ok=0},$('rhListen'));return}
  unlockAudio(true);const m=meterNow();if(m.t!==4||m.b!==4)H.setMeter(4,4);
  draw();$('rhRes').innerHTML='';R.mode=mode;R.ph='wait';R.taps=[];R.barT=0;
  const b=$(mode==='listen'?'rhListen':'rhTry');b.setAttribute('aria-pressed','true');b.textContent='■ Stop';

@@ -87,6 +87,7 @@ function tick(t,i,pb,td,lv){if(!J.on||lv<0)return;
  for(let k=0;k<sp;k++){const idx=b*sp+k,c=p.s[idx],tt=t+o[k];light(idx,tt);
   if(c!=='-')stroke(c,tt,Math.min(1.4,beat*(c==='D'?.95:.6)))}}
 function go(){if(J.on){halt();return}
+ if(!waitSounds.ok){waitSounds([VOICE,VOICE==='synth'?'synth':'mute'],()=>{waitSounds.ok=1;go();waitSounds.ok=0},$('sGo'));return}
  const p=pat();if(!/[DUX]/.test(p.s)){$('sStat').textContent='Add at least one strum first.';return}
  unlockAudio(true);const m=meterNow();if(m.t!==p.b||m.b!==4)H.setMeter(p.b,4);
  J.P=p;J.on=true;J.ph='wait';J.b=0;J.started=!H.metroRunning();H.onTick(tick);H.start();

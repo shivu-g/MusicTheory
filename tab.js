@@ -108,6 +108,7 @@ function tick(t,i,pb,td,lv){if(!J.on||lv<0||J.ending)return;
  for(let q=0;q<st.cpb;q++){if(J.pos>=P.slots.length){if(st.loop)J.pos=J.start;else{J.ending=true;const at=t+q*step;J.timers.push(setTimeout(()=>halt(),Math.max(0,(at-ctx().currentTime)*1000)+700));return}}
   playSlot(J.pos,t+q*step,step);J.pos++}}
 function go(){if(J.on){halt();return}
+ if(!waitSounds.ok){waitSounds(voiceFor('clean'),()=>{waitSounds.ok=1;go();waitSounds.ok=0},$('tpGo'));return}
  if(!P||!P.slots.some(s=>s.notes.length)){$('tpStat').textContent='There are no notes to play yet.';return}
  unlockAudio(true);J.on=true;J.ending=false;J.pos=J.start;J.ph='wait';J.started=!H.metroRunning();
  $('tpGo').textContent='■ Stop';$('tpGo').setAttribute('aria-pressed','true');

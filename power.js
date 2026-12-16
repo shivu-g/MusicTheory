@@ -111,6 +111,7 @@ function tick(t,i,pb,td,lv){if(!J.on||lv<0)return;
   if(ch==='X'||ch==='m'){let n=1;while(k+n<16&&pat[k+n]==='-')n++;power(ms,tt,ch==='m'?Math.min(.12,n*sx*.9):n*sx*.95,ch==='m',ch==='X'?1.1:(j===0?1:.85))}}
  J.beat++}
 function go(){if(J.on){halt();return}
+ if(!waitSounds.ok){waitSounds(VOICE==='synth'?'synth':'drive',()=>{waitSounds.ok=1;go();waitSounds.ok=0},$('pwGo'));return}
  unlockAudio(true);const tp=parseInt(($('mTop')||{}).textContent,10),bt=parseInt(($('mBot')||{}).textContent,10);if(tp!==4||bt!==4)H.setMeter(4,4);
  J.on=true;J.ph='wait';J.beat=0;J.started=!H.metroRunning();H.onTick(tick);H.start();
  $('pwGo').textContent='■ Stop';$('pwGo').setAttribute('aria-pressed','true');

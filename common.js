@@ -113,14 +113,27 @@ function gtrNote(inst,n,t,dur,o){o=o||{};if(inst==='synth')return false;
    lg.gain.linearRampToValueAtTime(32,t+Math.min(.6,dur*.6));l.connect(lg);lg.connect(r.src.detune);l.start(t);l.stop(t+dur+.6)}}catch(e){}
  return true}
 function tone(m,when,dur,t0,inst,vel){try{ctx();const t=(t0!=null?t0:ac.currentTime+.03)+when,v=inst||VOICE;
-  if(v!=='synth'){const r=sampleNote(v,m,t,dur,{vel});if(r)return r}synthTone(m,when,dur,t0)}catch(e){}}
+  if(v!=='synth'){const r=sampleNote(v,m,t,dur,{vel});if(r)return r;
+   // the recorded note is still on its way: wait a moment for it rather than playing the plain tone
+   if(SMP.list[v]&&!soundsIn(v)){whenNote(v,m,700).then(()=>{const at=Math.max(t,ac.currentTime+.005);if(!sampleNote(v,m,at,dur,{vel}))synthTone(m,0,dur,at)});return}}
+  synthTone(m,when,dur,t0)}catch(e){}}
+// true once every recorded note of a sound has loaded (or failed), so nothing is left to wait for
+function soundsIn(inst){inst=inst||VOICE;if(inst==='synth'||!SMP.list[inst])return true;const r=SMP.list[inst],all=Math.floor((r[1]-r[0])/3)+1;return (SMP.ok[inst]||0)+(SMP.bad[inst]||0)>=all}
+// resolves when the recorded note nearest m is ready, or after ms
+function whenNote(inst,m,ms){loadVoice(inst);const k=smpKey(inst,m),t0=performance.now();
+ return new Promise(res=>{(function chk(){if(SMP.buf[inst+k]||soundsIn(inst)||performance.now()-t0>ms)return res();setTimeout(chk,30)})()})}
+// players that start a whole riff or backing call this first, so the opening notes use the recorded sound.
+// It shows a short loading word on the button, waits up to 2.5 s, then runs then().
+function waitSounds(insts,then,btn){insts=[].concat(insts).filter(i=>i&&i!=='synth'&&SMP.list[i]);if(insts.every(soundsIn)){then();return}
+ if(waitSounds.busy)return;waitSounds.busy=1;try{unlockAudio(true)}catch(e){}const lab=btn&&btn.textContent;if(btn)btn.textContent='Loading the sound…';
+ Promise.race([Promise.all(insts.map(loadVoice)),new Promise(r=>setTimeout(r,2500))]).then(()=>{waitSounds.busy=0;if(btn&&btn.textContent==='Loading the sound…')btn.textContent=lab;then()})}
 // start fetching the chosen sound soon after the page settles, and at the latest on the first tap
 (function(){const go=()=>{if(VOICE!=='synth')loadVoice(VOICE)};
  if(document.readyState==='complete')setTimeout(go,1200);else window.addEventListener('load',()=>setTimeout(go,1200));
  document.addEventListener('pointerdown',go,{once:true,capture:true,passive:true})})();
 function play(spec,t0){const [mode,list]=spec.split(':'),groups=list.split('|').map(g=>g.split(',').map(Number));let t=0;
  groups.forEach((ns,gi)=>{const m=mode.length>1?mode[gi%mode.length]:mode;
-  if(m==='m'){ns.forEach(n=>{tone(n,t,1.1,t0);t+=.42})}else{ns.forEach((n,i)=>tone(n,t+i*.025,1.9,t0));t+=1.2}
+  if(m==='m'){ns.forEach(n=>{tone(n,t,1.1,t0);t+=.42})}else{const k=ns.length;ns.forEach((n,i)=>tone(n,t+i*(.022+Math.random()*.006),1.9,t0,null,(1-.18*i/k)*(.92+Math.random()*.08)));t+=1.2}
   t+=.15})}
 // ---------- backing-track looper ----------
 // a progression spec has several groups and starts with c, e.g. "cccc:48,52,55|..."

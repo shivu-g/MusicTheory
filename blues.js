@@ -82,6 +82,7 @@ function tick(t,i,pb,td,lv){if(!J.on||lv<0)return;
  if(st.chords&&(beat===1||beat===3))stab(c,t,Math.min(.3,bd*.45));
  J.beat++}
 function go(){if(J.on){halt();return}
+ if(!waitSounds.ok){waitSounds(voiceFor('clean'),()=>{waitSounds.ok=1;go();waitSounds.ok=0},$('blGo'));return}
  unlockAudio(true);const tp=parseInt(($('mTop')||{}).textContent,10),bt=parseInt(($('mBot')||{}).textContent,10);if(tp!==4||bt!==4)H.setMeter(4,4);
  J.on=true;J.ph='wait';J.beat=0;J.started=!H.metroRunning();H.onTick(tick);H.start();
  $('blGo').textContent='■ Stop';$('blGo').setAttribute('aria-pressed','true');
