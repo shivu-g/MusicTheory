@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slow down a song · Fret &amp; Key</title>
+<meta name="description" content="Slow down any song on your phone or computer without changing its pitch, loop the hard part and speed it up a little each time. Your file stays on your device.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400;1,500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="home.css?v=27">
+<link rel="stylesheet" href="sage.css?v=33">
+<meta name="theme-color" content="#eef1ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+#sd .sdopen{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:4px 0 6px}
+#sd .sdfile{position:relative;overflow:hidden}
+#sd .sdfile input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+#sd .sddrop{border:1.5px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--muted);margin:8px 0}
+#sd .sddrop.over{border-color:var(--acc);color:var(--acc);background:var(--t-lilac,#f1ecf6)}
+#sd .sdname{font:500 1.25rem var(--display);margin:12px 0 2px;word-break:break-word}
+#sdWave{position:relative;height:96px;border-radius:12px;background:var(--t-green);margin:10px 0 4px;touch-action:none;cursor:pointer;overflow:hidden}
+#sdWave canvas{position:absolute;inset:0;width:100%;height:100%}
+#sd .sdtime{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+#sd .sdrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+#sd .sdrow .lab{font-weight:600;font-size:.9rem;min-width:4.5em}
+#sd .sdspeed{font:500 2rem var(--display);font-variant-numeric:tabular-nums;min-width:3.6em;text-align:center}
+#sd .sdab{font-variant-numeric:tabular-nums}
+#sd .sdab b{font-weight:600}
+#sd .sdhide{display:none}
+</style>
+</head>
+<body data-home="1" data-tool="1" data-theme="sage">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar" id="top">
+  <div class="tb-in">
+    <a class="brand" href="index.html" aria-label="Fret &amp; Key, all tools"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12.5h26M3 19.5h26" stroke="currentColor" stroke-width="1.2" opacity=".6"/><path d="M11.5 6v20M20.5 6v20" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="3.2" fill="var(--acc)"/></svg><span class="brand-word">Fret &amp; Key</span></a>
+    <div class="metro2" role="group" aria-label="Metronome">
+      <button type="button" class="mplay" id="mPlay" aria-pressed="false" aria-label="Start the metronome">▶</button>
+      <div class="mbpm">
+        <button type="button" id="mDn" aria-label="1 bpm slower">−</button>
+        <label class="mbpmnum"><input type="number" id="mBpm" min="30" max="260" inputmode="numeric" aria-label="Tempo in beats per minute"><span class="munit" id="mUnit">bpm</span></label>
+        <button type="button" id="mUp" aria-label="1 bpm faster">+</button>
+      </div>
+      <div class="msig" id="mSig" role="group" aria-label="Time signature"><div class="msrow"><button type="button" id="mTopDn" aria-label="Fewer beats in a bar">−</button><b id="mTop" title="Beats in a bar">4</b><button type="button" id="mTopUp" aria-label="More beats in a bar">+</button></div><div class="msrow"><button type="button" id="mBotDn" aria-label="Longer note gets the beat">−</button><b id="mBot" title="The note that gets the beat">4</b><button type="button" id="mBotUp" aria-label="Shorter note gets the beat">+</button></div></div>
+      <span class="mdots" id="mDots" aria-hidden="true"></span><span class="mcount" id="mCount" aria-live="off"></span>
+      <button type="button" class="mmore" id="mMore" aria-expanded="false" aria-controls="mExtra" aria-label="More metronome settings"><span aria-hidden="true">•••</span></button>
+      <div class="mextra" id="mExtra">
+        <span class="mstep"><button type="button" id="mDn5" aria-label="5 bpm slower">−5</button><button type="button" id="mUp5" aria-label="5 bpm faster">+5</button></span>
+        <input type="range" id="mSlide" min="30" max="260" aria-label="Tempo slider">
+        <span class="mtempo" id="mTempoName"></span>
+        <label class="mlab">Clicks <select id="mSub" aria-label="Clicks per beat"></select></label>
+        <button type="button" id="mAcc" aria-pressed="true" title="Louder click on beat 1 and on each group">Accent</button>
+        <button type="button" id="mTap" title="Tap this button in time to set the tempo">Tap tempo</button>
+        <button type="button" id="mRamp" aria-pressed="false" title="Practise getting faster: the tempo goes up a little every 4 bars">Speed up: off</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<main id="main" class="toolmain">
+<p class="crumb"><a href="index.html">All tools</a></p>
+<section class="toolsec toolpage xtool">
+  <div class="toolhead"><h1 class="tooltitle">Slow down a song</h1>
+  <p class="sub">Learning a song by ear? Open the recording, slow it down without making it lower, and loop the bar you are stuck on until you can play it. The file stays on your device; nothing is uploaded.</p></div>
+<div class="card" id="sd">
+  <div class="sdopen">
+    <label class="pbtn jgobtn sdfile">Open a song<input type="file" id="sdFile" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.flac"></label>
+    <button type="button" id="sdDemo">No song handy? Try an example</button>
+    <span class="muted">MP3, M4A, WAV and other audio files from your phone or computer.</span>
+  </div>
+  <div class="sddrop" id="sdDrop">Or drop a file here</div>
+  <div id="sdMain" class="sdhide">
+    <h2 class="sdname" id="sdName"></h2>
+    <div id="sdWave" role="slider" tabindex="0" aria-label="Position in the song" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><canvas id="sdCan"></canvas></div>
+    <div class="sdtime"><span id="sdNow">0:00</span><span id="sdDur">0:00</span></div>
+    <div class="jgo"><button type="button" class="pbtn jgobtn" id="sdGo" aria-pressed="false">▶ Play</button>
+      <button type="button" id="sdBack" aria-label="Back 5 seconds">−5 s</button><button type="button" id="sdFwd" aria-label="Forward 5 seconds">+5 s</button>
+      <span class="muted" id="sdStat" aria-live="polite"></span></div>
+    <h2 class="jh">Speed</h2>
+    <div class="sdrow"><button type="button" id="sdSlow" aria-label="5 percent slower">−5%</button><span class="sdspeed" id="sdSpeed">100%</span><button type="button" id="sdFast" aria-label="5 percent faster">+5%</button></div>
+    <div class="sdrow" id="sdPre" role="group" aria-label="Speed presets"></div>
+    <p class="muted">The pitch stays the same as you slow it down, so you can play along in the song's own key.</p>
+    <h2 class="jh">Loop the hard part</h2>
+    <p class="muted">Play the song and press Start of loop where the part begins and End of loop where it ends. You can also drag on the wave to mark it.</p>
+    <div class="sdrow sdloop">
+      <button type="button" id="sdA">Start of loop</button><button type="button" id="sdB">End of loop</button>
+      <button type="button" id="sdLoop" aria-pressed="false">Loop: off</button><button type="button" id="sdClear">Clear loop</button>
+    </div>
+    <div class="sdrow sdab" id="sdAB"></div>
+    <div class="sdrow sdab" id="sdNudge"></div>
+    <div class="sdrow">
+      <button type="button" id="sdGap" aria-pressed="false">Short pause before each repeat</button>
+      <button type="button" id="sdUp" aria-pressed="false">Speed up 5% each time round</button>
+    </div>
+  </div>
+</div>
+<div class="card tutips">
+  <h2>How to learn a song from a recording</h2>
+  <ul>
+    <li>Find the key first. Hum the note the song feels like it rests on, then tap the notes you hear into the <a href="scale-finder.html">Scale finder</a>.</li>
+    <li>Loop one or two bars at a time. Start around 60 or 70%, where you can hear every note, and turn on Speed up so it climbs back to full speed.</li>
+    <li>Sing the part before you look for it on the neck. If you can sing it, finding it is much easier. <a href="echo.html">Play it back</a> trains exactly this.</li>
+    <li>Bass notes tell you the chords. Find the lowest note on each chord change, then try a major and a minor chord on it and keep the one that matches.</li>
+    <li>Slowing below about 50% makes the sound smeary on most phones. That is normal; use it to hear a fast run, then go back up.</li>
+    <li>If the song sounds a little out of tune with your guitar, the recording may be tuned slightly off. Tune to the song using the notes you find, or use the <a href="tuner.html">tuner</a> with the song playing.</li>
+  </ul>
+</div>
+</section>
+<footer class="foot"><a href="index.html">All tools</a><a href="tab.html">Tab player</a><a href="#top">Back to top</a></footer>
+</main>
+<script src="common.js?v=18"></script>
+<script src="neck.js?v=4"></script>
+<script src="home.js?v=46"></script>
+<script src="slow.js?v=1"></script>
+<script src="midi.js?v=3"></script>
+</body>
+</html>
