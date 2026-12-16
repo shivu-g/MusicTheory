@@ -25,6 +25,7 @@
 #ec .ecdot.cur{border-style:solid;border-color:var(--acc);opacity:1}
 #ec .ecres{font-size:1.05rem;min-height:1.6em;margin:6px 0}
 #ecNeck .fbcell:focus:not(:focus-visible){outline:none}
+#ec .ecmic{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:2px 0 6px}#ec .ecmic .muted{font-size:.92rem}
 #ec .ecbig{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 </style>
 
@@ -74,6 +75,7 @@
   <div class="jpres" id="ecLv" role="group" aria-label="Level"></div>
   <p class="muted" id="ecWhere"></p>
   <div class="ecbig"><button type="button" class="pbtn jgobtn" id="ecHear">▶ Hear it</button><button type="button" id="ecSlow">Slower</button><button type="button" id="ecBoxHear">Hear the box</button><button type="button" id="ecBox" aria-pressed="true">Show the box</button></div>
+  <div class="ecmic"><button type="button" class="tusw" id="ecMic" role="switch" aria-checked="false"><span class="tuknob" aria-hidden="true"></span><span class="tuswlab">Play it on your guitar</span></button><span class="muted" id="ecHeard"></span></div>
   <div class="ecdots" id="ecDots" role="img"></div>
   <p class="ecres" id="ecRes" aria-live="polite"></p>
   <div id="ecNeck" class="fbneck"></div>
@@ -87,6 +89,7 @@
     <li>Ask one question per note: does it go up or down, and is it a small step or a jump? The hint after a wrong note answers the first one for you.</li>
     <li>Press Hear the box before you start. It plays every note in the box, low to high and back, so your ear knows the notes on offer.</li>
     <li>Filled dots on the neck are the home note of the key, and most melodies start or end on one. Rings are the other notes in the box.</li>
+    <li>Turn on Play it on your guitar to answer on your real guitar. The microphone hears each note you play, in any octave, and marks it on the neck. Play one clear note at a time and let it ring a moment. It stops listening while a melody plays.</li>
     <li>When it gets easy, turn off Show the box, move to another position, or go up a level.</li>
     <li>Sing scale degrees in the <a href="ear-trainer.html">Ear trainer</a>, and see each box whole in the <a href="scale-finder.html">Scale finder</a>.</li>
   </ul>
@@ -97,7 +100,8 @@
 <script src="common.js?v=19"></script>
 <script src="neck.js?v=4"></script>
 <script src="home.js?v=46"></script>
-<script src="echo.js?v=2"></script>
+<script src="tuner.js?v=4"></script>
+<script src="echo.js?v=3"></script>
 <script src="midi.js?v=3"></script>
 </body>
 </html>

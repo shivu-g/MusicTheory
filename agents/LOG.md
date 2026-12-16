@@ -204,3 +204,4 @@ Correction: the disable attempt was denied by permissions; the scheduled task 'G
 - Dec 16: Timing check (timing.html + timing.js): metronome plus mic onset detector (AudioWorklet on the shared clock) shows each note early or late as a dot, with notes heard, % within 20 ms, average and spread; every beat or 8th notes; measure the speaker-mic delay once per device or set it by hand; sensitivity; best saved (fk-timing); #timing-test demo. Linked from home, Rhythm reader and Strumming patterns.
 - Dec 16: Timing check average reads "On time" when within 3 ms.
 - Dec 16: soft room sound around recorded notes (Room picker Dry/Room/Hall in the ••• panel, fk-room, default Room); metronome and synth tones stay dry.
+- Dec 16: Play it back: 'Play it on your guitar' switch, the microphone hears each note (any octave) and marks it; mutes while melodies play; #echo-test.

@@ -33,10 +33,10 @@ function melody(){const L=LV[st.lv],homes=P.map((d,i)=>mod12(d.m-st.r)===0?i:-1)
 function newRound(){R.mel=melody();R.at=1;R.wrong=0;R.first=true;R.done=false;R.marks=[{s:R.mel[0].s,f:R.mel[0].f,c:'',t:noteName(R.mel[0].m)}];
  $('ecRes').textContent='It starts on the lit note, '+noteName(R.mel[0].m)+'. Tap the other '+(R.mel.length-1)+' notes in order.';
  $('ecShow').hidden=true;$('ecNext').hidden=true;drawNeck();drawProgress();setTimeout(()=>hear(1),250)}
-function hear(speed){const d=speed>1?.75:.5;stopSound();R.mel.forEach((n,k)=>tone(n.m,k*d,d*1.6))}
+function hear(speed){const d=speed>1?.75:.5;stopSound();R.mel.forEach((n,k)=>tone(n.m,k*d,d*1.6));hush(R.mel.length*d+d*1.6)}
 function drawProgress(){$('ecDots').innerHTML=R.mel.map((n,k)=>'<span class="ecdot'+(k<R.at?' got':'')+(k===R.at&&!R.done?' cur':'')+'">'+(k<R.at||R.done?noteName(n.m):'')+'</span>').join('');
  $('ecDots').setAttribute('aria-label',R.done?'The melody: '+R.mel.map(n=>noteName(n.m)).join(', '):'Note '+(R.at+1)+' of '+R.mel.length)}
-function tap(s,f){const m=LOWM[s]+f;tone(m,0,.7);if(R.done)return;const want=R.mel[R.at];
+function tap(s,f,quiet){const m=LOWM[s]+f;if(!quiet)tone(m,0,.7);if(R.done)return;const want=R.mel[R.at];
  if(m===want.m){R.marks=R.marks.filter(k=>k.c!=='no');R.marks.push({s,f,c:'ok',t:noteName(m)});R.at++;
   if(R.at>=R.mel.length){R.done=true;R.tries++;if(R.first){R.score++;R.streak++}else R.streak=0;
    const k=st.s+':'+st.lv;if(R.streak>(st.best[k]||0)){st.best[k]=R.streak;save()}
@@ -83,7 +83,41 @@ function drawOpts(){btns('ecScale',SCALES.map(x=>x.n),st.s,i=>{st.s=i;st.pos=1;r
 function restart(){save();place();R.score=0;R.tries=0;R.streak=0;drawOpts();newRound();drawScore()}
 $('ecBox').onclick=()=>{st.box=!st.box;save();drawOpts();drawNeck()};
 $('ecHear').onclick=()=>hear(1);$('ecSlow').onclick=()=>hear(2);$('ecShow').onclick=showMe;$('ecNext').onclick=newRound;
-$('ecBoxHear').onclick=()=>{stopSound();const up=P.map(d=>d.m);up.concat(up.slice(0,-1).reverse()).forEach((m,k)=>tone(m,k*.28,.5))};
+$('ecBoxHear').onclick=()=>{stopSound();const up=P.map(d=>d.m),all=up.concat(up.slice(0,-1).reverse());all.forEach((m,k)=>tone(m,k*.28,.5));hush(all.length*.28+.5)};
+// ---------- answering on a real guitar: the microphone hears each new note (pitch by the tuner's FKTuner.yin) ----------
+let mic=null,muteTill=0,lastM=-1,quietN=9,micHist=[];
+function hush(sec){muteTill=performance.now()+sec*1000+350;micHist=[];lastM=-1}
+function heardNote(m){if(R.done)return;const want=R.mel[R.at];
+ $('ecHeard').textContent='Heard '+(noteName(m)||['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'][mod12(m)]);
+ if(m===want.m||(mod12(m)===mod12(want.m)&&Math.abs(m-want.m)===12)){tap(want.s,want.f,true);return}
+ let p=P.find(d=>d.m===m);if(!p)for(let s=0;s<6&&!p;s++){const f=m-LOWM[s];if(f>=WIN[0]&&f<=WIN[1])p={s,f}}
+ if(!p){const k=m+(m<want.m?12:-12);p=P.find(d=>d.m===k);if(!p)for(let s=0;s<6&&!p;s++){const f=k-LOWM[s];if(f>=WIN[0]&&f<=WIN[1])p={s,f}}}
+ if(p)tap(p.s,p.f,true)}
+function micLoop(){if(!mic)return;mic.raf=requestAnimationFrame(micLoop);
+ mic.an.getFloatTimeDomainData(mic.buf);const T=window.FKTuner,r=T.yin(mic.buf,mic.an.context.sampleRate,.15),now=performance.now();
+ if(now<muteTill)return;
+ if(!(r.f>0)||r.rms<.012){if(++quietN>=4){micHist=[];lastM=-1}return}
+ let m=Math.round(T.midiOf(r.f));while(m<38)m+=12;while(m>90)m-=12;
+ micHist.push(m);if(micHist.length>3)micHist.shift();
+ if(micHist.length<3||micHist.some(x=>x!==m))return;
+ if(m!==lastM||quietN>=4){lastM=m;quietN=0;heardNote(m)}else quietN=0}
+async function micOn(){const b=$('ecMic');if(mic){micOff();return}
+ if(!window.FKTuner){$('ecHeard').textContent='Listening is not available here.';return}
+ unlockAudio(true);const c=ctx(),m={};
+ if(location.hash==='#echo-test'){// test hook: plays the rest of the melody into the listener only, one clean note at a time
+  const o=c.createOscillator(),g=c.createGain();o.type='triangle';g.gain.value=0;o.connect(g);m.an=c.createAnalyser();m.an.fftSize=2048;g.connect(m.an);
+  const t0=c.currentTime+.6;R.mel.slice(R.at).forEach((n,k)=>{const t=t0+k*.7;o.frequency.setValueAtTime(440*Math.pow(2,(n.m-69)/12),t);g.gain.setValueAtTime(.3,t);g.gain.setValueAtTime(0,t+.5)});
+  o.start();m.stop=()=>{try{o.stop()}catch(e){}}}
+ else{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('ecHeard').textContent='This browser cannot use the microphone.';return}
+  b.disabled=true;$('ecHeard').textContent='Waiting for the microphone…';let st0;
+  try{st0=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+  catch(e){b.disabled=false;$('ecHeard').textContent=e&&e.name==='NotAllowedError'?'The microphone is blocked. Allow it for this site in the browser settings, then try again.':'No microphone was found.';return}
+  const src=c.createMediaStreamSource(st0);m.an=c.createAnalyser();m.an.fftSize=2048;src.connect(m.an);m.stop=()=>{try{src.disconnect()}catch(e){}st0.getTracks().forEach(t=>t.stop())}}
+ m.buf=new Float32Array(m.an.fftSize);mic=m;b.disabled=false;b.setAttribute('aria-checked','true');quietN=9;micHist=[];lastM=-1;
+ $('ecHeard').textContent='Listening. Play the next note.';micLoop()}
+function micOff(){if(!mic)return;cancelAnimationFrame(mic.raf);mic.stop();mic=null;$('ecMic').setAttribute('aria-checked','false');$('ecHeard').textContent=''}
+$('ecMic').onclick=micOn;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)micOff()});
 place();drawOpts();R.mel=melody();R.at=1;R.marks=[{s:R.mel[0].s,f:R.mel[0].f,c:'',t:noteName(R.mel[0].m)}];drawNeck();drawProgress();drawScore();
 $('ecRes').textContent='Press Hear it, then tap the notes on the neck. It starts on the lit note, '+noteName(R.mel[0].m)+'.';
 })();
