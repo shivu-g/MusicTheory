@@ -19,6 +19,7 @@
 #rc .rcrec span{display:block;width:34px;height:34px;border-radius:50%;background:var(--acc);transition:border-radius .15s,width .15s,height .15s}
 #rc .rcrec[aria-pressed="true"]{background:#fff;border-color:var(--acc)}
 #rc .rcrec[aria-pressed="true"] span{border-radius:6px;width:28px;height:28px}
+#rc .rcbig>div{flex:1;min-width:12em}
 #rc .rctime{font:500 2.2rem var(--display);font-variant-numeric:tabular-nums}
 #rc .rcmeter{height:10px;border-radius:6px;background:var(--t-green);overflow:hidden;margin:10px 0 2px}
 #rc .rcmeter i{display:block;height:100%;width:0;background:var(--acc);transition:width .06s linear}
@@ -68,7 +69,7 @@
 <div class="card" id="rc">
   <div class="rcbig">
     <button type="button" class="rcrec" id="rcGo" aria-pressed="false" aria-label="Start recording"><span aria-hidden="true"></span></button>
-    <div><div class="rctime" id="rcTime">0:00</div><div class="muted" id="rcStat" aria-live="polite">Press the red button to record. Your browser will ask to use the microphone.</div></div>
+    <div><div class="rctime" id="rcTime">0:00</div><div class="muted" id="rcStat" aria-live="polite">Press the round button to record. Your browser will ask to use the microphone.</div></div>
   </div>
   <div class="rcmeter" aria-hidden="true"><i id="rcLvl"></i></div>
   <div class="rcopts">
@@ -97,7 +98,7 @@
 <script src="common.js?v=18"></script>
 <script src="neck.js?v=4"></script>
 <script src="home.js?v=46"></script>
-<script src="record.js?v=1"></script>
+<script src="record.js?v=2"></script>
 <script src="midi.js?v=3"></script>
 </body>
 </html>
